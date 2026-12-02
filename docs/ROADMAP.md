@@ -1,0 +1,16 @@
+# Delivery roadmap
+Version 0.2 | Proposed; dependent on capacity and validation
+
+| Phase | Dates | Outcomes / release gate |
+|---|---|---|
+| 0 Discovery and prototype | Dec 2026 | Evidence dictionary, national overview, investment history, four sector profiles, source explorer, basic scenario tool. Private or reviewed public demo; no unverified numbers. |
+| 1 Foundation and public alpha | Jan–Mar 2027 | Reproducible official data adapters; regional schemas; accessible public explorer; corrections; privacy/security/licence review; user research; monitored release process. |
+| 2 National development beta | Apr–Jun 2027 | Well-being, jobs, housing, infrastructure, regional equity and policy delivery; peer benchmarks; stakeholder usability tests; publish only comparable measures. |
+| 3 Decision support and collaboration | Jul–Dec 2027 | Partner discovery with documented evidence; scenario uncertainty; validated forecasting where feasible; research export/API; potential pilots subject to consent. |
+| 4 Sustainable service | 2028+ | Independent methodology review, operational SLAs, funding and governance model, interoperability and service reliability. |
+
+## Workstreams and roles
+Product manager / business analyst: discovery and prioritisation. Economist / policy analyst: definitions and evaluation. Sector and partnership researchers: evidence and ecosystem. Data architect / engineer: contracts and ingestion. Data scientist / ML / AI engineer: validated analytics. UX / full-stack / DevOps: accessible delivery. QA / security / governance: release gates. Project manager: dependencies, decisions and Asana tracking. Communications: public documentation and stakeholder feedback.
+
+## Operating cadence
+Daily source discovery; release-driven statistics; weekly validation and issue triage; monthly product review; quarterly strategy review; annual reconciliation. These schedules are proposed until infrastructure is implemented.
