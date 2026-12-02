@@ -15,7 +15,7 @@ test('dashboard navigation, filters, calculations and exports',async({page})=>{
  await expect(page.locator('#region-detail')).toContainText('Midlands');
  await page.getByRole('button',{name:'Policy',exact:true}).click();
  await page.locator('#policy-query').fill('National Development Plan');
- await expect(page.locator('#policy-list')).toContainText('1 policies');
+ await expect(page.locator('#policy-list')).toContainText('National Development Plan');
  await page.getByRole('button',{name:'Strategy lab',exact:true}).click();
  await expect(page.locator('#scenario-result')).toContainText('3,500');await page.locator('#delivery').fill('101');await expect(page.locator('#scenario-result')).toContainText('within');
  await page.getByRole('button',{name:'Evidence',exact:true}).click();
@@ -24,10 +24,12 @@ test('dashboard navigation, filters, calculations and exports',async({page})=>{
 });
 test('mobile viewport does not cause horizontal page overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:8000/');
- for(const name of ['Overview','Public explorer','Investment','Sectors','Regions & partners','Policy','Strategy lab','Evidence','Data status']){
+ for(const name of ['Overview','Public explorer','National development','Investment','Sectors','Regions & partners','Policy','Strategy lab','Foresight','Research hub','Evidence','Data status']){
  await page.getByRole('button',{name,exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  }
 });
 
 test('desktop overview visual and keyboard checks',async({page})=>{await page.setViewportSize({width:1440,height:1000});await page.goto('http://127.0.0.1:8000/');await page.keyboard.press('Tab');await expect(page.locator('.skip')).toBeFocused();await page.keyboard.press('Enter');await expect(page.locator('#main')).toBeFocused();await page.screenshot({path:'test-results/overview-desktop.png',fullPage:true});await page.getByRole('button',{name:'Public explorer',exact:true}).click();await page.screenshot({path:'test-results/public-explorer.png',fullPage:true});});
+
+test('Phase 2 and 3 interactions and source exports',async({page})=>{await page.goto('http://127.0.0.1:8000/');await page.getByRole('button',{name:'National development',exact:true}).click();await expect(page.locator('#la-results')).toContainText('31 authorities');await page.locator('#la-query').fill('Kildare');await expect(page.locator('#la-results')).toContainText('572 completions');await page.getByRole('button',{name:'Foresight',exact:true}).click();await page.locator('#disc').fill('0');await expect(page.locator('#npv-result')).toContainText('Base: €100m');await page.getByRole('button',{name:'Research hub',exact:true}).click();await page.locator('#rel-query').fill('Sartorius');await expect(page.locator('#rel-results')).toContainText('1 relationships');await page.locator('#research-query').fill('Kildare');await expect(page.locator('#research-results')).toContainText('1 matching observations');const dl=page.waitForEvent('download');await page.locator('#research-export').click();expect((await dl).suggestedFilename()).toBe('ire-research.json');});

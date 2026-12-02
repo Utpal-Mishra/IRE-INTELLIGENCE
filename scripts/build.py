@@ -22,6 +22,11 @@ def validate(d):
     m={r[0]:r[4] for r in d["metrics"]}
     if sum(m[k] for k in ("homeSingle","homeScheme","homeApt"))!=m["home26q3"]: raise ValueError("Dwelling reconciliation")
     if m["invest25"]+m["invest26"]!=d["targets"][0][1] or m["reg25"]+m["reg26"]!=d["targets"][1][1] or m["planned25"]+m["planned26"]!=d["targets"][2][1]: raise ValueError("Strategy arithmetic")
+    if len(d.get("authorities",[]))!=31 or len({r["id"] for r in d["authorities"]})!=31: raise ValueError("Local authority coverage")
+    for k,id in (("single","homeSingle"),("scheme","homeScheme"),("apartment","homeApt"),("total","home26q3")):
+        if sum(r[k] for r in d["authorities"])!=m[id]: raise ValueError("Local authority reconciliation "+k)
+    if any(r["source"] not in d["sources"] or r["total"]!=r["single"]+r["scheme"]+r["apartment"] for r in d["authorities"]): raise ValueError("Invalid authority record")
+    if any(r[4] not in d["sources"] for r in d["relationships"]): raise ValueError("Invalid relationship source")
     return len(seen)
 def run(check=False):
     raw=DATA.read_bytes(); d=json.loads(raw); n=validate(d)
@@ -34,6 +39,12 @@ def run(check=False):
         payload=json.dumps(d,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
         updated=PATTERN.sub(lambda _: '<script id="dataset" type="application/json">'+payload+'</script>',html,count=1)
         HTML.write_text(updated,encoding="utf-8")
+    api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"]}
+    api_path=ROOT/"api"/"v1"/"observations.json"
+    if check:
+        if json.loads(api_path.read_text(encoding="utf-8"))!=api: raise ValueError("Static API snapshot mismatch")
+    else:
+        api_path.parent.mkdir(parents=True,exist_ok=True); api_path.write_text(json.dumps(api,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     manifest={"version":d.get("version"),"snapshot":d.get("snapshot"),"observations":n,"sources":len(d["sources"]),"snapshot_sha256":hashlib.sha256(raw).hexdigest(),"html_sha256":hashlib.sha256(HTML.read_bytes()).hexdigest(),"validation":"schema_and_reconciliation_passed","release_status":"preview_candidate"}
     print(json.dumps(manifest,indent=2))
 if __name__=="__main__":

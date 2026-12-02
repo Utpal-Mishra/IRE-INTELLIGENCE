@@ -210,6 +210,72 @@
       "Labour Market Churn Q3 2026",
       "2026-11-26",
       "https://www.cso.ie/en/releasesandpublications/fp/fp-lmc/labourmarketchurnq32026/"
+    ],
+    "AJ": [
+      "EPA",
+      "Provisional greenhouse gas emissions 2025",
+      "2026-07-08",
+      "https://www.epa.ie/news-releases/news-releases-2026/irelands-greenhouse-gas-emissions-decrease-by-22-in-2025-.php"
+    ],
+    "AK": [
+      "SEAI",
+      "Energy in Ireland 2026",
+      "2026",
+      "https://www.seai.ie/data-and-insights/seai-statistics/key-publications/energy-in-ireland"
+    ],
+    "AL": [
+      "Government of Ireland",
+      "Climate Action Plan 2025",
+      "2025",
+      "https://www.gov.ie/en/department-of-climate-energy-and-the-environment/press-releases/government-approves-climate-action-plan-2025/"
+    ],
+    "AM": [
+      "Government of Ireland",
+      "Revised National Planning Framework",
+      "2025-04",
+      "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/press-releases/revised-national-planning-framework-now-approved-by-oireachtas/"
+    ],
+    "AN": [
+      "CSO",
+      "Well-being SILC 2025 key findings",
+      "2026-03-25",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-wbsilc/well-being-surveyonincomeandlivingconditionssilc2025/keyfindings/"
+    ],
+    "AO": [
+      "NTPF",
+      "October 2026 public hospital waiting list",
+      "2026-11-13",
+      "https://www.ntpf.ie/news_and_events/ntpf-publishes-october-2026-national-public-hospital-waiting-list-data/"
+    ],
+    "AP": [
+      "CSO",
+      "Well-being SILC 2025 state indicators",
+      "2026-03-25",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-wbsilc/well-being-surveyonincomeandlivingconditionssilc2025/introductionandwell-beingindicatorsatstatelevel/"
+    ],
+    "AQ": [
+      "Tyndall",
+      "I-C3 Ireland's Chips Competence Centre",
+      "2026 snapshot",
+      "https://www.tyndall.ie/projects/i-c3/"
+    ],
+    "AR": [
+      "NIBRT",
+      "Sartorius and NIBRT partnership announcement",
+      "2026",
+      "https://www.nibrt.ie/press-release-sartorius-and-nibrt-announce-partnership/"
+    ],
+    "AS": [
+      "NIBRT",
+      "Annual Report 2024 announcement",
+      "2025-02-11",
+      "https://www.nibrt.ie/nibrt-publish-annual-report-2024/"
+    ],
+    "AT": [
+      "CSO",
+      "Measuring Ireland's Progress 2026 methodology",
+      "2026",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-mip/measuringirelandsprogress2026/backgroundnotes/"
     ]
   },
   "metrics": [
@@ -1059,6 +1125,721 @@
       "Observed",
       "AI",
       "Revenue PMOD-based labour market churn; different source population from LFS."
+    ],
+    [
+      "dw2015",
+      "New dwellings completed",
+      "Housing",
+      "2015",
+      7219,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2016",
+      "New dwellings completed",
+      "Housing",
+      "2016",
+      9726,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2017",
+      "New dwellings completed",
+      "Housing",
+      "2017",
+      14223,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2018",
+      "New dwellings completed",
+      "Housing",
+      "2018",
+      17782,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2019",
+      "New dwellings completed",
+      "Housing",
+      "2019",
+      21023,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2020",
+      "New dwellings completed",
+      "Housing",
+      "2020",
+      20487,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2021",
+      "New dwellings completed",
+      "Housing",
+      "2021",
+      20451,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2022",
+      "New dwellings completed",
+      "Housing",
+      "2022",
+      29614,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2023",
+      "New dwellings completed",
+      "Housing",
+      "2023",
+      32473,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2024",
+      "New dwellings completed",
+      "Housing",
+      "2024",
+      30136,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "dw2025",
+      "New dwellings completed",
+      "Housing",
+      "2025",
+      36246,
+      "dwellings",
+      "Observed",
+      "T",
+      "Annual total, Table 2.20, single 2026 publication vintage."
+    ],
+    [
+      "la1",
+      "Housing completions — Cavan",
+      "Local housing",
+      "2026 Q3",
+      95,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la2",
+      "Housing completions — Donegal",
+      "Local housing",
+      "2026 Q3",
+      220,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la3",
+      "Housing completions — Leitrim",
+      "Local housing",
+      "2026 Q3",
+      22,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la4",
+      "Housing completions — Monaghan",
+      "Local housing",
+      "2026 Q3",
+      67,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la5",
+      "Housing completions — Sligo",
+      "Local housing",
+      "2026 Q3",
+      77,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la6",
+      "Housing completions — Galway City",
+      "Local housing",
+      "2026 Q3",
+      216,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la7",
+      "Housing completions — Galway County",
+      "Local housing",
+      "2026 Q3",
+      334,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la8",
+      "Housing completions — Mayo",
+      "Local housing",
+      "2026 Q3",
+      145,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la9",
+      "Housing completions — Roscommon",
+      "Local housing",
+      "2026 Q3",
+      82,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la10",
+      "Housing completions — Clare",
+      "Local housing",
+      "2026 Q3",
+      162,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la11",
+      "Housing completions — Limerick",
+      "Local housing",
+      "2026 Q3",
+      236,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la12",
+      "Housing completions — Tipperary",
+      "Local housing",
+      "2026 Q3",
+      148,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la13",
+      "Housing completions — Carlow",
+      "Local housing",
+      "2026 Q3",
+      57,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la14",
+      "Housing completions — Kilkenny",
+      "Local housing",
+      "2026 Q3",
+      158,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la15",
+      "Housing completions — Waterford",
+      "Local housing",
+      "2026 Q3",
+      241,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la16",
+      "Housing completions — Wexford",
+      "Local housing",
+      "2026 Q3",
+      314,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la17",
+      "Housing completions — Cork City",
+      "Local housing",
+      "2026 Q3",
+      643,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la18",
+      "Housing completions — Cork County",
+      "Local housing",
+      "2026 Q3",
+      698,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la19",
+      "Housing completions — Kerry",
+      "Local housing",
+      "2026 Q3",
+      154,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la20",
+      "Housing completions — Dublin City",
+      "Local housing",
+      "2026 Q3",
+      1214,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la21",
+      "Housing completions — Dún Laoghaire–Rathdown",
+      "Local housing",
+      "2026 Q3",
+      741,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la22",
+      "Housing completions — Fingal",
+      "Local housing",
+      "2026 Q3",
+      972,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la23",
+      "Housing completions — South Dublin",
+      "Local housing",
+      "2026 Q3",
+      793,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la24",
+      "Housing completions — Louth",
+      "Local housing",
+      "2026 Q3",
+      370,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la25",
+      "Housing completions — Kildare",
+      "Local housing",
+      "2026 Q3",
+      572,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la26",
+      "Housing completions — Meath",
+      "Local housing",
+      "2026 Q3",
+      584,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la27",
+      "Housing completions — Wicklow",
+      "Local housing",
+      "2026 Q3",
+      266,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la28",
+      "Housing completions — Laois",
+      "Local housing",
+      "2026 Q3",
+      160,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la29",
+      "Housing completions — Longford",
+      "Local housing",
+      "2026 Q3",
+      67,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la30",
+      "Housing completions — Offaly",
+      "Local housing",
+      "2026 Q3",
+      122,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "la31",
+      "Housing completions — Westmeath",
+      "Local housing",
+      "2026 Q3",
+      224,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Local authority, Table 3; absolute completions, not a population-normalised rate."
+    ],
+    [
+      "ghg",
+      "National GHG emissions incl. LULUCF",
+      "Climate",
+      "2025",
+      55.16,
+      "MtCO₂e",
+      "Observed",
+      "AJ",
+      "Provisional estimate; includes land use."
+    ],
+    [
+      "ghgReduction",
+      "GHG reduction versus 2018",
+      "Climate",
+      "2025",
+      14.5,
+      "%",
+      "Observed",
+      "AJ",
+      "Provisional, national climate objective basis incl. LULUCF."
+    ],
+    [
+      "ghgTarget",
+      "GHG reduction versus 2018",
+      "Climate",
+      "2030",
+      51,
+      "%",
+      "Target",
+      "AL",
+      "Statutory target, not an outcome."
+    ],
+    [
+      "renewables",
+      "Renewable energy share (RES-Overall)",
+      "Energy",
+      "2025",
+      17.3,
+      "%",
+      "Observed",
+      "AK",
+      "Renewable energy share under SEAI RES definition."
+    ],
+    [
+      "renewables24",
+      "Renewable energy share (RES-Overall)",
+      "Energy",
+      "2024",
+      16.1,
+      "%",
+      "Observed",
+      "AK",
+      "Same report vintage."
+    ],
+    [
+      "renewElec",
+      "Renewable electricity (RES-E)",
+      "Energy",
+      "2025",
+      41.8,
+      "%",
+      "Observed",
+      "AK",
+      "RES-E result, not gross generation share."
+    ],
+    [
+      "electricity",
+      "Electricity demand",
+      "Energy",
+      "2025",
+      34.1,
+      "TWh",
+      "Observed",
+      "AK",
+      "Electricity demand, not grid connection capacity."
+    ],
+    [
+      "dcShare",
+      "Data centre share of electricity demand",
+      "Energy",
+      "2025",
+      22.5,
+      "%",
+      "Observed",
+      "AK",
+      "Share of electricity demand, not all energy."
+    ],
+    [
+      "dcIncrease",
+      "Data centres' share of net electricity increase",
+      "Energy",
+      "2015–2025",
+      78,
+      "%",
+      "Observed",
+      "AK",
+      "Contribution to net electricity increase."
+    ],
+    [
+      "lifeLow24",
+      "Low overall life satisfaction",
+      "Well-being",
+      "SILC 2024",
+      10.6,
+      "%",
+      "Observed",
+      "AP",
+      "Respondents reporting 0–5 on scale of 0–10."
+    ],
+    [
+      "lifeLow25",
+      "Low overall life satisfaction",
+      "Well-being",
+      "SILC 2025",
+      10.8,
+      "%",
+      "Observed",
+      "AP",
+      "Respondents reporting 0–5 on scale of 0–10."
+    ],
+    [
+      "finHigh25",
+      "High household financial satisfaction",
+      "Well-being",
+      "SILC 2025",
+      17.7,
+      "%",
+      "Observed",
+      "AN",
+      "Respondents reporting 9–10."
+    ],
+    [
+      "opwait",
+      "Waiting for first outpatient consultation",
+      "Health access",
+      "2026 Oct",
+      699992,
+      "patients",
+      "Observed",
+      "AO",
+      "NTPF public hospital outpatient list, not unique across other lists."
+    ],
+    [
+      "housingTarget",
+      "Indicative annual housing planning requirement",
+      "Policy",
+      "to 2040",
+      50000,
+      "dwellings",
+      "Target",
+      "AM",
+      "Approximately 50,000 units annually for planning; not an annual delivery promise."
+    ],
+    [
+      "popLow",
+      "Planning population lower bound",
+      "Policy",
+      "2040",
+      6.1,
+      "million people",
+      "Target",
+      "AM",
+      "Planning range, not realised population."
+    ],
+    [
+      "popHigh",
+      "Planning population upper bound",
+      "Policy",
+      "2040",
+      6.3,
+      "million people",
+      "Target",
+      "AM",
+      "Planning range, not realised population."
+    ],
+    [
+      "empIE",
+      "Employment rate — Ireland",
+      "Competitiveness",
+      "2025",
+      74.6,
+      "%",
+      "Observed",
+      "T",
+      "Population 15–64, Table 2.14."
+    ],
+    [
+      "empEU",
+      "Employment rate — EU27",
+      "Competitiveness",
+      "2025",
+      71,
+      "%",
+      "Observed",
+      "T",
+      "Population 15–64, Table 2.14."
+    ],
+    [
+      "empNL",
+      "Employment rate — Netherlands",
+      "Competitiveness",
+      "2025",
+      82.3,
+      "%",
+      "Observed",
+      "T",
+      "Population 15–64, Table 2.14."
+    ],
+    [
+      "empDK",
+      "Employment rate — Denmark",
+      "Competitiveness",
+      "2025",
+      76.9,
+      "%",
+      "Observed",
+      "T",
+      "Population 15–64, Table 2.14."
+    ],
+    [
+      "empDE",
+      "Employment rate — Germany",
+      "Competitiveness",
+      "2025",
+      77.2,
+      "%",
+      "Observed",
+      "T",
+      "Population 15–64, Table 2.14."
+    ],
+    [
+      "empSE",
+      "Employment rate — Sweden",
+      "Competitiveness",
+      "2025",
+      76.4,
+      "%",
+      "Observed",
+      "T",
+      "Population 15–64, Table 2.14."
+    ],
+    [
+      "home25q3",
+      "New dwellings completed",
+      "Housing",
+      "2025 Q3",
+      9197,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Same Q3 2026 vintage; unadjusted."
     ]
   ],
   "region": [
@@ -1407,16 +2188,429 @@
       "Published",
       "E-health access indicator 44% in 2025",
       "Track comparable official indicator vintages."
+    ],
+    [
+      "Climate Action Plan 2025",
+      "Government of Ireland",
+      "2030 / 2050",
+      "Climate",
+      "AL",
+      "Published",
+      "51% GHG reduction versus 2018 by 2030",
+      "2025 provisional national reduction 14.5%; gap 36.5 percentage points, no causal attribution."
+    ],
+    [
+      "Revised National Planning Framework",
+      "Government of Ireland",
+      "2040",
+      "Housing and spatial planning",
+      "AM",
+      "Published",
+      "Approximately 50,000 units annually for planning",
+      "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.6.0",
+  "version": "0.9.0",
   "deadline": "2026-12-13",
-  "releaseStatus": "Preview candidate — not certified public alpha",
+  "releaseStatus": "Phase 2/3 preview — not certified public alpha",
   "rights": {
     "CSO": "CC BY 4.0 unless otherwise noted; https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/",
     "IDA": "Public sector information reuse subject to PSI licence and third-party rights; https://www.idaireland.com/corporate-governance",
     "DETE": "PSI licence; https://enterprise.gov.ie/en/re-use-of-public-service-info/",
     "PSI": "https://data.gov.ie/pages/re-useofpublicsectorinformation",
     "other": "Only short factual measurements and original summaries; verify third-party rights before redistribution. No publisher logos or copied charts."
-  }
+  },
+  "authorities": [
+    {
+      "id": "la1",
+      "region": "Border",
+      "authority": "Cavan",
+      "period": "2026 Q3",
+      "single": 26,
+      "scheme": 65,
+      "apartment": 4,
+      "total": 95,
+      "source": "AE"
+    },
+    {
+      "id": "la2",
+      "region": "Border",
+      "authority": "Donegal",
+      "period": "2026 Q3",
+      "single": 118,
+      "scheme": 95,
+      "apartment": 7,
+      "total": 220,
+      "source": "AE"
+    },
+    {
+      "id": "la3",
+      "region": "Border",
+      "authority": "Leitrim",
+      "period": "2026 Q3",
+      "single": 20,
+      "scheme": 0,
+      "apartment": 2,
+      "total": 22,
+      "source": "AE"
+    },
+    {
+      "id": "la4",
+      "region": "Border",
+      "authority": "Monaghan",
+      "period": "2026 Q3",
+      "single": 44,
+      "scheme": 20,
+      "apartment": 3,
+      "total": 67,
+      "source": "AE"
+    },
+    {
+      "id": "la5",
+      "region": "Border",
+      "authority": "Sligo",
+      "period": "2026 Q3",
+      "single": 32,
+      "scheme": 45,
+      "apartment": 0,
+      "total": 77,
+      "source": "AE"
+    },
+    {
+      "id": "la6",
+      "region": "West",
+      "authority": "Galway City",
+      "period": "2026 Q3",
+      "single": 11,
+      "scheme": 59,
+      "apartment": 146,
+      "total": 216,
+      "source": "AE"
+    },
+    {
+      "id": "la7",
+      "region": "West",
+      "authority": "Galway County",
+      "period": "2026 Q3",
+      "single": 154,
+      "scheme": 134,
+      "apartment": 46,
+      "total": 334,
+      "source": "AE"
+    },
+    {
+      "id": "la8",
+      "region": "West",
+      "authority": "Mayo",
+      "period": "2026 Q3",
+      "single": 79,
+      "scheme": 65,
+      "apartment": 1,
+      "total": 145,
+      "source": "AE"
+    },
+    {
+      "id": "la9",
+      "region": "West",
+      "authority": "Roscommon",
+      "period": "2026 Q3",
+      "single": 33,
+      "scheme": 47,
+      "apartment": 2,
+      "total": 82,
+      "source": "AE"
+    },
+    {
+      "id": "la10",
+      "region": "Mid-West",
+      "authority": "Clare",
+      "period": "2026 Q3",
+      "single": 72,
+      "scheme": 68,
+      "apartment": 22,
+      "total": 162,
+      "source": "AE"
+    },
+    {
+      "id": "la11",
+      "region": "Mid-West",
+      "authority": "Limerick",
+      "period": "2026 Q3",
+      "single": 60,
+      "scheme": 150,
+      "apartment": 26,
+      "total": 236,
+      "source": "AE"
+    },
+    {
+      "id": "la12",
+      "region": "Mid-West",
+      "authority": "Tipperary",
+      "period": "2026 Q3",
+      "single": 52,
+      "scheme": 91,
+      "apartment": 5,
+      "total": 148,
+      "source": "AE"
+    },
+    {
+      "id": "la13",
+      "region": "South-East",
+      "authority": "Carlow",
+      "period": "2026 Q3",
+      "single": 18,
+      "scheme": 13,
+      "apartment": 26,
+      "total": 57,
+      "source": "AE"
+    },
+    {
+      "id": "la14",
+      "region": "South-East",
+      "authority": "Kilkenny",
+      "period": "2026 Q3",
+      "single": 47,
+      "scheme": 109,
+      "apartment": 2,
+      "total": 158,
+      "source": "AE"
+    },
+    {
+      "id": "la15",
+      "region": "South-East",
+      "authority": "Waterford",
+      "period": "2026 Q3",
+      "single": 32,
+      "scheme": 191,
+      "apartment": 18,
+      "total": 241,
+      "source": "AE"
+    },
+    {
+      "id": "la16",
+      "region": "South-East",
+      "authority": "Wexford",
+      "period": "2026 Q3",
+      "single": 74,
+      "scheme": 191,
+      "apartment": 49,
+      "total": 314,
+      "source": "AE"
+    },
+    {
+      "id": "la17",
+      "region": "South-West",
+      "authority": "Cork City",
+      "period": "2026 Q3",
+      "single": 10,
+      "scheme": 235,
+      "apartment": 398,
+      "total": 643,
+      "source": "AE"
+    },
+    {
+      "id": "la18",
+      "region": "South-West",
+      "authority": "Cork County",
+      "period": "2026 Q3",
+      "single": 188,
+      "scheme": 496,
+      "apartment": 14,
+      "total": 698,
+      "source": "AE"
+    },
+    {
+      "id": "la19",
+      "region": "South-West",
+      "authority": "Kerry",
+      "period": "2026 Q3",
+      "single": 66,
+      "scheme": 60,
+      "apartment": 28,
+      "total": 154,
+      "source": "AE"
+    },
+    {
+      "id": "la20",
+      "region": "Dublin",
+      "authority": "Dublin City",
+      "period": "2026 Q3",
+      "single": 26,
+      "scheme": 127,
+      "apartment": 1061,
+      "total": 1214,
+      "source": "AE"
+    },
+    {
+      "id": "la21",
+      "region": "Dublin",
+      "authority": "Dún Laoghaire–Rathdown",
+      "period": "2026 Q3",
+      "single": 11,
+      "scheme": 226,
+      "apartment": 504,
+      "total": 741,
+      "source": "AE"
+    },
+    {
+      "id": "la22",
+      "region": "Dublin",
+      "authority": "Fingal",
+      "period": "2026 Q3",
+      "single": 22,
+      "scheme": 564,
+      "apartment": 386,
+      "total": 972,
+      "source": "AE"
+    },
+    {
+      "id": "la23",
+      "region": "Dublin",
+      "authority": "South Dublin",
+      "period": "2026 Q3",
+      "single": 10,
+      "scheme": 423,
+      "apartment": 360,
+      "total": 793,
+      "source": "AE"
+    },
+    {
+      "id": "la24",
+      "region": "Mid-East",
+      "authority": "Louth",
+      "period": "2026 Q3",
+      "single": 33,
+      "scheme": 302,
+      "apartment": 35,
+      "total": 370,
+      "source": "AE"
+    },
+    {
+      "id": "la25",
+      "region": "Mid-East",
+      "authority": "Kildare",
+      "period": "2026 Q3",
+      "single": 45,
+      "scheme": 361,
+      "apartment": 166,
+      "total": 572,
+      "source": "AE"
+    },
+    {
+      "id": "la26",
+      "region": "Mid-East",
+      "authority": "Meath",
+      "period": "2026 Q3",
+      "single": 80,
+      "scheme": 411,
+      "apartment": 93,
+      "total": 584,
+      "source": "AE"
+    },
+    {
+      "id": "la27",
+      "region": "Mid-East",
+      "authority": "Wicklow",
+      "period": "2026 Q3",
+      "single": 41,
+      "scheme": 194,
+      "apartment": 31,
+      "total": 266,
+      "source": "AE"
+    },
+    {
+      "id": "la28",
+      "region": "Midlands",
+      "authority": "Laois",
+      "period": "2026 Q3",
+      "single": 32,
+      "scheme": 128,
+      "apartment": 0,
+      "total": 160,
+      "source": "AE"
+    },
+    {
+      "id": "la29",
+      "region": "Midlands",
+      "authority": "Longford",
+      "period": "2026 Q3",
+      "single": 14,
+      "scheme": 44,
+      "apartment": 9,
+      "total": 67,
+      "source": "AE"
+    },
+    {
+      "id": "la30",
+      "region": "Midlands",
+      "authority": "Offaly",
+      "period": "2026 Q3",
+      "single": 35,
+      "scheme": 82,
+      "apartment": 5,
+      "total": 122,
+      "source": "AE"
+    },
+    {
+      "id": "la31",
+      "region": "Midlands",
+      "authority": "Westmeath",
+      "period": "2026 Q3",
+      "single": 42,
+      "scheme": 167,
+      "apartment": 15,
+      "total": 224,
+      "source": "AE"
+    }
+  ],
+  "relationships": [
+    [
+      "I-C3",
+      "Tyndall National Institute",
+      "Semiconductors",
+      "Consortium lead / partner",
+      "AQ",
+      "Documented consortium"
+    ],
+    [
+      "I-C3",
+      "MIDAS Ireland",
+      "Semiconductors",
+      "Consortium partner",
+      "AQ",
+      "Documented consortium"
+    ],
+    [
+      "I-C3",
+      "University College Dublin",
+      "Semiconductors",
+      "Consortium partner",
+      "AQ",
+      "Documented consortium"
+    ],
+    [
+      "I-C3",
+      "MCCI",
+      "Semiconductors",
+      "Consortium partner",
+      "AQ",
+      "Documented consortium"
+    ],
+    [
+      "NIBRT",
+      "Sartorius",
+      "Health & Life Sciences",
+      "Bioprocess training technology partnership",
+      "AR",
+      "Documented announcement"
+    ],
+    [
+      "NIBRT",
+      "Institut Pasteur de Dakar",
+      "Health & Life Sciences",
+      "Training partner",
+      "AS",
+      "Documented in 2024 report"
+    ]
+  ]
 }
