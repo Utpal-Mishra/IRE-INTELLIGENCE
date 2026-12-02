@@ -29,3 +29,7 @@ D03: public-interest KPIs include household outcomes, not just FDI. No causal in
 
 ## Open deliverables
 Confirm workflow execution, source retrieval, browser screenshot review and site URL; full source-by-source audit, automated semantic mapping, multi-source publication, accessible geographic boundary data, county coverage, stakeholder research, advanced models and sustained operations. Long-term programme remains post-alpha.
+
+## Hosted runs — 2026-12-02
+- CSO candidate refresh run 46991833445 passed: 4,415 QLF01 and 500 NDQ01 numeric observations; no failures. Artifact 15665845242. Candidate only, not published statistics.
+- Build, 23 scripted interaction tests and five Python tests passed in runs 46991833528 and 46991833550. Chromium installation failed on Ubuntu 26.04 because pinned Playwright 1.51.1 did not support it. Ubuntu 24.04 pinned in commit e00a9edd9900d8433a5537b5e84da30575d15413. Browser tests must pass before publishing.

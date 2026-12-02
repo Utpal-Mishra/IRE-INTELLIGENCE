@@ -1,0 +1,21 @@
+{
+  "run_id": 46991833445,
+  "artifact_id": 15665845242,
+  "retrieved_at": "2026-12-02T23:08:46.449502+00:00",
+  "status": "schema_validated_pending_semantic_review",
+  "datasets": [
+    {
+      "id": "QLF01",
+      "source_updated": "2026-11-19T11:00:00.000Z",
+      "numeric_observations": 4415,
+      "sha256": "4c3ff98a069421c3f618d070be9454b2ed255a8e41274915cd1267833edd8182"
+    },
+    {
+      "id": "NDQ01",
+      "source_updated": "2026-10-29T11:00:00.000Z",
+      "numeric_observations": 500,
+      "sha256": "d702e0387800c040d3c02deacc4954410e31fc3855de97572b6c5cc1d0b294b4"
+    }
+  ],
+  "published": false
+}
