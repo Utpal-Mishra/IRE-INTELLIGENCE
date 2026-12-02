@@ -1,8 +1,10 @@
 import json, hashlib, pathlib, urllib.request, datetime, math, sys, re, os, tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-URL="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/QLF01/JSON-stat/2.0/en"
-def fetch():
-    req=urllib.request.Request(URL,headers={"User-Agent":"IRE-Intelligence/0.5 public research","Accept":"application/json"})
+DATASETS={"QLF01":"Labour force","NDQ01":"Housing completions"}
+BASE="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{}/JSON-stat/2.0/en"
+def fetch(dataset="QLF01"):
+    if dataset not in DATASETS: raise ValueError("Unsupported dataset")
+    req=urllib.request.Request(BASE.format(dataset),headers={"User-Agent":"IRE-Intelligence/0.5 public research","Accept":"application/json"})
     with urllib.request.urlopen(req,timeout=60) as r:
         raw=r.read(25_000_001)
     if len(raw)>25_000_000: raise ValueError("Response exceeds limit")
@@ -38,11 +40,21 @@ def atomic(path,content):
     with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
         f.write(content); temp=f.name
     os.replace(temp,path)
-def main():
-    raw=fetch(); d,checks=validate(raw); digest=hashlib.sha256(raw).hexdigest()
-    folder=ROOT/"data"/"candidates"
+def acquire(dataset):
+    raw=fetch(dataset); d,checks=validate(raw); digest=hashlib.sha256(raw).hexdigest()
+    folder=ROOT/"data"/"candidates"/dataset
     atomic(folder/(digest+".json"),raw)
-    manifest={"dataset":"QLF01","publisher":"CSO","source":URL,"retrieved_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_updated":d.get("updated"),"sha256":digest,"status":"schema_validated_pending_semantic_review","checks":checks,"published":False}
+    manifest={"dataset":dataset,"publisher":"CSO","source":BASE.format(dataset),"retrieved_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_updated":d.get("updated"),"sha256":digest,"status":"schema_validated_pending_semantic_review","checks":checks,"published":False}
     atomic(folder/"latest.json",(json.dumps(manifest,indent=2)+"\n").encode())
-    print(json.dumps(manifest))
+    return manifest
+
+def main():
+    results=[]; failures=[]
+    for dataset in DATASETS:
+        try: results.append(acquire(dataset))
+        except Exception as exc: failures.append({"dataset":dataset,"error":type(exc).__name__+": "+str(exc)[:300]})
+    summary={"retrieved_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"results":results,"failures":failures,"published":False}
+    atomic(ROOT/"data"/"candidates"/"run.json",(json.dumps(summary,indent=2)+"\n").encode())
+    print(json.dumps(summary))
+    if failures: raise SystemExit(1)
 if __name__=="__main__":main()
