@@ -3,7 +3,7 @@ Ireland's Economic, Innovation & National Development Intelligence Platform
 
 An independent public-interest initiative to connect Ireland's economic performance, investment, innovation, infrastructure, environmental sustainability and societal well-being with transparent, reproducible evidence.
 
-**Status:** planning / pre-MVP. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
+**Status:** Phase 0 research prototype (v0.1.0), awaiting review and browser QA. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
 
 ## Mission
 Help residents, policymakers, enterprises, researchers and prospective investors understand Ireland's past, present and possible futures, and assess development opportunities and trade-offs.
@@ -28,4 +28,6 @@ Official data first; distinguish actuals, announcements, commitments, targets an
 See [product charter](docs/PRODUCT_CHARTER.md), [architecture and governance](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), [source register](docs/SOURCES.md).
 
 ## Development
-Code and data ingestion are not implemented yet. Licensing of software and each dataset is subject to review. Contributions and corrections will be supported through GitHub after publication guidelines are established.
+Open `index.html` directly in any modern browser after downloading it; no installation, API credentials, server, or internet connection required for dashboard interactions. Internet access is needed for original source links. Alternatively run `python -m http.server 8000` from the repository root and open `http://localhost:8000/`.
+
+Phase 0 includes six views, 41 observations, nine selected public announcements, eight regional growth rates, 20 sources, a strategy target monitor and two illustrative scenario tools. All data are curated as of 2026-12-02. `data/phase0-snapshot.json` is the reviewable snapshot embedded in the HTML; edits must update both and pass reconciliation checks. Run `node tests/smoke.mjs` for source checks and mock-DOM interaction tests. No continuous ingestion or live deployment yet. Licensing of software and each dataset remains subject to review. See [Phase 0 release notes](docs/PHASE_0.md).
