@@ -174,6 +174,42 @@
       "National Digital and AI Strategy announcement",
       "2026-02-18",
       "https://www.gov.ie/en/department-of-the-taoiseach/press-releases/government-publishes-new-digital-ai-strategy-90-actions-to-strengthen-irelands-position-as-a-digital-leader-and-ai-hub/"
+    ],
+    "AD": [
+      "CSO",
+      "Survey on Income and Living Conditions 2025",
+      "2026-03-11",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-silc/surveyonincomeandlivingconditionssilc2025/keyfindings/"
+    ],
+    "AE": [
+      "CSO",
+      "New Dwelling Completions Q3 2026",
+      "2026-10-29",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-ndc/newdwellingcompletionsq32026/"
+    ],
+    "AF": [
+      "DETE",
+      "Annual Employment Survey 2025 and ABSEI 2024 results",
+      "2026-02-12",
+      "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/february/202602124.html"
+    ],
+    "AG": [
+      "Enterprise Ireland",
+      "2025 employment results",
+      "2026",
+      "https://www.enterprise-ireland.com/en/news/origina-to-create-350-new-jobs-as-part-of-global-expansion-supported-by-enterprise-ireland"
+    ],
+    "AH": [
+      "Enterprise Ireland",
+      "2025 annual business results",
+      "2026",
+      "https://www.enterprise-ireland.com/en/news/bmc-manufacturing-to-create-over-500-new-jobs-in-ireland"
+    ],
+    "AI": [
+      "CSO",
+      "Labour Market Churn Q3 2026",
+      "2026-11-26",
+      "https://www.cso.ie/en/releasesandpublications/fp/fp-lmc/labourmarketchurnq32026/"
     ]
   },
   "metrics": [
@@ -781,6 +817,248 @@
       "Observed",
       "Z",
       "Digital Decade indicator; consult definition."
+    ],
+    [
+      "ida21",
+      "IDA client employment",
+      "Employment",
+      "2021",
+      275384,
+      "people",
+      "Observed",
+      "H",
+      "Original annual result vintage."
+    ],
+    [
+      "ida22",
+      "IDA client employment",
+      "Employment",
+      "2022",
+      301475,
+      "people",
+      "Observed",
+      "I",
+      "Original annual result vintage."
+    ],
+    [
+      "ida23",
+      "IDA client employment",
+      "Employment",
+      "2023",
+      300583,
+      "people",
+      "Observed",
+      "J",
+      "Original annual report vintage."
+    ],
+    [
+      "ida24",
+      "IDA client employment",
+      "Employment",
+      "2024",
+      302566,
+      "people",
+      "Observed",
+      "K",
+      "Original 2024 annual report vintage; not directly comparable to revised 2025 baseline."
+    ],
+    [
+      "hhIncome",
+      "Median nominal household disposable income",
+      "Living standards",
+      "SILC 2025",
+      61666,
+      "€",
+      "Observed",
+      "AD",
+      "Income received in calendar 2024; survey estimate."
+    ],
+    [
+      "hhReal",
+      "Real median household disposable income",
+      "Living standards",
+      "SILC 2025",
+      51624,
+      "€",
+      "Observed",
+      "AD",
+      "Inflation adjusted; 2019 base year."
+    ],
+    [
+      "poverty23",
+      "At risk of poverty",
+      "Living standards",
+      "SILC 2023",
+      10.6,
+      "%",
+      "Observed",
+      "AD",
+      "Share of people; same SILC 2025 release vintage."
+    ],
+    [
+      "poverty24",
+      "At risk of poverty",
+      "Living standards",
+      "SILC 2024",
+      11.7,
+      "%",
+      "Observed",
+      "AD",
+      "Share of people; same SILC 2025 release vintage."
+    ],
+    [
+      "poverty25",
+      "At risk of poverty",
+      "Living standards",
+      "SILC 2025",
+      12.6,
+      "%",
+      "Observed",
+      "AD",
+      "Share of people below 60% of median equivalised disposable income."
+    ],
+    [
+      "consPoverty25",
+      "Consistent poverty",
+      "Living standards",
+      "SILC 2025",
+      4.7,
+      "%",
+      "Observed",
+      "AD",
+      "People at risk of poverty and experiencing enforced deprivation."
+    ],
+    [
+      "deprive25",
+      "Enforced deprivation",
+      "Living standards",
+      "SILC 2025",
+      15.1,
+      "%",
+      "Observed",
+      "AD",
+      "Experiencing two or more types of enforced deprivation."
+    ],
+    [
+      "home26q3",
+      "New dwellings completed",
+      "Housing",
+      "2026 Q3",
+      10154,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Unadjusted quarterly completions; not commencements or affordability."
+    ],
+    [
+      "homeSingle",
+      "Single dwellings completed",
+      "Housing",
+      "2026 Q3",
+      1527,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Part of total."
+    ],
+    [
+      "homeScheme",
+      "Scheme dwellings completed",
+      "Housing",
+      "2026 Q3",
+      5163,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Part of total."
+    ],
+    [
+      "homeApt",
+      "Apartments completed",
+      "Housing",
+      "2026 Q3",
+      3464,
+      "dwellings",
+      "Observed",
+      "AE",
+      "Part of total."
+    ],
+    [
+      "agencyJobs",
+      "Enterprise agency client employment",
+      "Domestic enterprise",
+      "2025",
+      554608,
+      "jobs",
+      "Observed",
+      "AF",
+      "Total clients of EI, IDA and Údarás; includes foreign-owned and Irish-owned firms. Do not add to IDA/EI employment."
+    ],
+    [
+      "agencyExports",
+      "Enterprise agency client exports",
+      "Domestic enterprise",
+      "2024",
+      513.6,
+      "€bn",
+      "Observed",
+      "AF",
+      "Agency-assisted companies; not all Irish exports."
+    ],
+    [
+      "agencyForeignShare",
+      "Foreign-owned share of agency client exports",
+      "Domestic enterprise",
+      "2024",
+      92.5,
+      "%",
+      "Observed",
+      "AF",
+      "Share of agency client exports; not national exports."
+    ],
+    [
+      "eiJobs",
+      "Enterprise Ireland client employment",
+      "Domestic enterprise",
+      "2025",
+      232425,
+      "people",
+      "Observed",
+      "AG",
+      "Agency client population, not all Irish-owned firms."
+    ],
+    [
+      "eiGrossJobs",
+      "New jobs created by EI clients",
+      "Domestic enterprise",
+      "2025",
+      12608,
+      "jobs",
+      "Observed",
+      "AG",
+      "Gross new jobs, not net change."
+    ],
+    [
+      "eiExports",
+      "Enterprise Ireland client exports",
+      "Domestic enterprise",
+      "2025",
+      38.86,
+      "€bn",
+      "Observed",
+      "AH",
+      "Agency client exports; do not add to ABSEI total across periods."
+    ],
+    [
+      "churn",
+      "Job churn rate",
+      "Employment",
+      "2026 Q3",
+      11.9,
+      "%",
+      "Observed",
+      "AI",
+      "Revenue PMOD-based labour market churn; different source population from LFS."
     ]
   ],
   "region": [
@@ -1131,6 +1409,14 @@
       "Track comparable official indicator vintages."
     ]
   ],
-  "version": "0.4.0",
-  "deadline": "2026-12-13"
+  "version": "0.6.0",
+  "deadline": "2026-12-13",
+  "releaseStatus": "Preview candidate — not certified public alpha",
+  "rights": {
+    "CSO": "CC BY 4.0 unless otherwise noted; https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/",
+    "IDA": "Public sector information reuse subject to PSI licence and third-party rights; https://www.idaireland.com/corporate-governance",
+    "DETE": "PSI licence; https://enterprise.gov.ie/en/re-use-of-public-service-info/",
+    "PSI": "https://data.gov.ie/pages/re-useofpublicsectorinformation",
+    "other": "Only short factual measurements and original summaries; verify third-party rights before redistribution. No publisher logos or copied charts."
+  }
 }
