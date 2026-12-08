@@ -1,5 +1,5 @@
 # Investment forecasting & global investor discovery — delivery plan
-Decision date: 2026-12-08. Horizons: calendar years 2027–2031 and 2027–2036. Status: planned, with a reproducible illustrative scenario seed and preliminary public research leads. Not an official IDA forecast, client pipeline, endorsed investment recommendation or statement of company intent. Existing Public Alpha deadline 2026-12-13 unchanged; comprehensive model validation is post-alpha if data gates cannot be met.
+Decision date: 2026-12-08. Horizons: calendar years 2027–2031 and 2027–2036. Status: planned, with a reproducible illustrative scenario seed and preliminary public research leads. Not an official IDA forecast, client pipeline, endorsed investment recommendation or statement of company intent. Existing Public Alpha deadline 2026-12-13 unchanged. Revised four-day development sprint 2026-12-09 to 2026-12-12; implementation and deployment targeted by 12 December. Empirical validation is evidence-gated.
 
 ## Product objectives
 1. National annual/cumulative forecasts: IDA first-time, expansion and transformation project counts; actual annual client capex; separate new-project committed value, realised expenditure, RD&I commitments, greenfield project value, directional FDI flows/positions, and employment. Never treat these as interchangeable or sum overlaps. Real and nominal series separate, stated price base and vintages. Distinct company counts separate from project counts.
@@ -28,10 +28,10 @@ Proposed opportunity rubric (not official IDA): growth and financial resilience 
 New Investment Outlook view with horizon selector (5/10), downside/base/upside, annual/cumulative toggle, project counts versus committed/actual capital clearly distinguished, sector and region drilldown, source/assumption/model cards, forecast vs actual, downloadable forecast CSV/JSON; separate Global Investor Discovery view with filters for sector, geography, mandate, Irish presence and evidence age. Link eligible company to existing group and project lifecycle only when validated. Read-only API /api/v1/forecasts.json and /api/v1/prospects.json only after review; no personal contact data, outreach, or probability guesses. Integrate with Foresight, Investment Performance, Policy, Research and Service Assurance. Preserve existing live release while developing.
 Acceptance: exact cumulative arithmetic, sector totals reconcile, no duplicate groups/amounts, no invented commitments, explicit unknowns and sources, versioned backtest, scenario labels and accessibility, tests, human review and verified deployment. CI and Asana link to commit/run and model report.
 
-## Delivery sequence (proposed)
-- Dec 8: plan and seed assumptions/lead list recorded.
-- Dec 9–13: historical source coverage audit, model contract, illustrative UI prototype only if gated; Irish presence screening initial sample. Do not block existing Public Alpha on unvalidated decade forecasts.
-- Jan 4–22 2027: harmonise national/sector historical tables, deflators, release vintages, candidate entity matching and presence audit.
-- Jan 25–Feb 12: national count/capex baseline models, rolling backtests, constraints and scenario evaluation.
-- Feb 8–26: sector reconciliation and opportunity scoring, 5/10-year sensitivity, independent review, UI/API/tests and integration if acceptance passes.
-- Mar 1–31: wider US/Canada then UK/EU discovery, approved shortlist, quarterly monitoring and strategy evaluation. No outreach or institutional affiliation implied.
+## Delivery sequence — revised 2026-12-08
+The former January–March 2027 implementation schedule is superseded by the four-day sprint in [INVESTMENT_OUTLOOK_SPRINT.md](INVESTMENT_OUTLOOK_SPRINT.md).
+- Dec 9: evidence audit, historical pipeline, model contract, initial Irish presence checks.
+- Dec 10: national models/scenarios, rolling-origin evaluation, sector allocation and constraints.
+- Dec 11: investor discovery, scoring gates, both dashboard modules, exports/API and monitoring configuration.
+- Dec 12: source/model checks, browser regression, verified deployment and Asana/GitHub release evidence.
+- Dec 13: existing Public Alpha acceptance; independently reviewed research, wider source coverage and recurring operational evidence remain conditional residual work, not deferred core implementation.

@@ -17,3 +17,6 @@ Hosting: after review, merge PR #2, enable Settings > Pages > Source: GitHub Act
 
 ## 8 December release checkpoint
 v0.10.0 previous release verified: CI 48081813309, acquisition 48081813451, deployment 48081813508. v0.11.0 Phase 4 operational foundation added: source rights inventory, coverage disclosure, service monitoring and correction runbook. Formal gate remains 13 December; independent rights and accessibility review, scheduled monitoring evidence and review/acceptance remain open. No certification claimed.
+
+## Forecasting sprint revision — 2026-12-08
+Target deployment of Investment Outlook and Global Investor Discovery by 12 December after data, model-status, browser, API and deployment checks. Four-day sprint 9–12 December. Formal Public Alpha acceptance remains 13 December. See [sprint](INVESTMENT_OUTLOOK_SPRINT.md); unsupported estimates and unverified company presence must not be published as established facts.

@@ -20,3 +20,6 @@ Public Alpha deadline: 2026-12-13, not the original Q1 2027 planning window. Pha
 
 ## Investment outlook and investor discovery — 2026-12-08
 New 2027–2031/2036 workstream: national count and monetary models, sector allocation, prospective investor due diligence, UI/API, validation and monitoring. Plan and scenario seeds recorded; illustrative prototype targeted before 13 December if gated, validated models and wider shortlist post-alpha through March 2027. See docs/INVESTMENT_OUTLOOK_PLAN.md. Existing Public Alpha deadline unchanged.
+
+## Four-day investment outlook sprint — revised 2026-12-08
+The investment outlook and investor discovery implementation dates in the preceding entry are superseded. Four calendar days, 9–12 December 2026; target tested live release 12 December, with Public Alpha 13 December unchanged. See [sprint plan](INVESTMENT_OUTLOOK_SPRINT.md). Data and independent review gates remain mandatory.

@@ -49,3 +49,6 @@ See [service governance and runbook](docs/PHASE_4.md). The Service assurance vie
 
 ## Planned: investment outlook 2027–2036
 [Development plan](docs/INVESTMENT_OUTLOOK_PLAN.md), [illustrative assumptions](data/planning/investment_outlook_seed.json), [preliminary investor research leads](data/planning/investor_watchlist_seed.json). Reproduce the illustrative scenarios with `python scripts/investment_outlook_seed.py`. These are planning artifacts, not deployed forecast modules, validated estimates or confirmed investor pipeline.
+
+### Accelerated investment outlook delivery
+[Four-day delivery sprint, 9–12 December 2026](docs/INVESTMENT_OUTLOOK_SPRINT.md) supersedes the earlier 2027 implementation dates. Target: integrated and tested Investment Outlook and Global Investor Discovery modules; empirical forecasts only where supported, otherwise labelled scenarios. Existing Public Alpha target 13 December remains unchanged. This is a plan update, not a claim of implementation.
