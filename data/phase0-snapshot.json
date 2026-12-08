@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-02",
+  "snapshot": "2026-12-08",
   "sources": {
     "A": [
       "IDA Ireland",
@@ -276,6 +276,78 @@
       "Measuring Ireland's Progress 2026 methodology",
       "2026",
       "https://www.cso.ie/en/releasesandpublications/ep/p-mip/measuringirelandsprogress2026/backgroundnotes/"
+    ],
+    "AU": [
+      "CSO",
+      "Foreign Direct Investment Annual 2024",
+      "2025-12-18",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-fdia/foreigndirectinvestmentannual2024/"
+    ],
+    "AV": [
+      "CSO",
+      "Ultimate Investment, FDI in Ireland 2024",
+      "2026-06-18",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-fdi/foreigndirectinvestmentinireland2024/ultimateinvestment/"
+    ],
+    "AW": [
+      "CSO",
+      "International Accounts Q3 2026 — Balance of International Payments",
+      "2026-12-04",
+      "https://www.cso.ie/en/releasesandpublications/ep/p-ia/internationalaccountsq32026/balanceofinternationalpayments/"
+    ],
+    "AX": [
+      "Eli Lilly",
+      "Limerick expansion and Kinsale opening",
+      "2024-09-12",
+      "https://investor.lilly.com/news-releases/news-release-details/lilly-expands-manufacturing-footprint-ireland-18-billion"
+    ],
+    "AY": [
+      "IDA Ireland",
+      "ADI Catalyst investment",
+      "2022-03-04",
+      "https://www.idaireland.com/latest-news/press-release/analog-devices-invests-%E2%82%AC100-million-in-europe-operations-with-adi-catalyst-launch"
+    ],
+    "AZ": [
+      "IDA Ireland",
+      "Janssen Cork expansion",
+      "2022-03-25",
+      "https://www.idaireland.com/latest-news/press-release/janssen-announces-%E2%82%AC150m-investment-in-cork-to-expand-biopharmaceutical-supply-chain-footprint"
+    ],
+    "BA": [
+      "IDA Ireland",
+      "J&J Vision Care Limerick expansion",
+      "2022-09-16",
+      "https://www.idaireland.com/latest-news/press-release/johnson-johnson-vision-announces-100m-investment-in-limerick"
+    ],
+    "BB": [
+      "IDA Ireland",
+      "CERENOVUS Galway investment",
+      "2022-02-14",
+      "https://www.idaireland.com/latest-news/press-release/cerenovus-announces-%E2%82%AC50m-investment-in-galway"
+    ],
+    "BC": [
+      "IDA Ireland",
+      "J&J MedTech Galway follow-on expansion",
+      "2025-11-24",
+      "https://www.idaireland.com/latest-news/press-release/j-j-expands-r-d-activities-in-galway-c8fd7b9f322b981628aa56e93119f37f"
+    ],
+    "BD": [
+      "IDA Ireland",
+      "Qualcomm Technologies Cork investment",
+      "2026-01-16",
+      "https://www.idaireland.com/latest-news/press-release/qualcomm-announces-125m-investment"
+    ],
+    "BE": [
+      "DETE",
+      "2023 ABSEI results",
+      "2025-02-18",
+      "https://enterprise.gov.ie/en/news-and-events/department-news/2025/february/18022025.html"
+    ],
+    "BF": [
+      "DETE",
+      "2024 ABSEI results",
+      "2026-02-12",
+      "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/february/202602124.html"
     ]
   },
   "metrics": [
@@ -1840,6 +1912,677 @@
       "Observed",
       "AE",
       "Same Q3 2026 vintage; unadjusted."
+    ],
+    [
+      "inroi2014",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2014",
+      12.27,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2014",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2014",
+      3.99,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2015",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2015",
+      8.47,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2015",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2015",
+      2.03,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2016",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2016",
+      7.83,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2016",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2016",
+      2.52,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2017",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2017",
+      8.53,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2017",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2017",
+      2.84,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2018",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2018",
+      9.55,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2018",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2018",
+      2.62,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2019",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2019",
+      8.81,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2019",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2019",
+      2.18,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2020",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2020",
+      9.47,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2020",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2020",
+      1.95,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2021",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2021",
+      12.25,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2021",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2021",
+      2.68,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2022",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2022",
+      14.17,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2022",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2022",
+      3.2,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2023",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2023",
+      16.65,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2023",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2023",
+      5.85,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "inroi2024",
+      "Inward FDI rate of return",
+      "Investment performance",
+      "2024",
+      19.31,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "outroi2024",
+      "Outward FDI rate of return",
+      "Investment performance",
+      "2024",
+      6.23,
+      "%",
+      "Observed",
+      "AV",
+      "CSO Figure 2.13: annual FDI income divided by year-end FDI position; includes debt income; not project ROI or IRR."
+    ],
+    [
+      "fdiflow2017",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2017",
+      46.77,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2018",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2018",
+      -10.176,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2019",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2019",
+      133.485,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2020",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2020",
+      90,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2021",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2021",
+      -9.805,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2022",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2022",
+      -53.035,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2023",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2023",
+      -100.586,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "fdiflow2024",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2024",
+      -34.305,
+      "€bn",
+      "Observed",
+      "AU",
+      "Historical annual release Figure 4 vintage; net transactions, not greenfield capex."
+    ],
+    [
+      "equity2023",
+      "Net equity flows",
+      "Investment performance",
+      "2023",
+      -112.338,
+      "€bn",
+      "Observed",
+      "AU",
+      "Table 4, annual 2024 release vintage; signed net directional investment."
+    ],
+    [
+      "equity2024",
+      "Net equity flows",
+      "Investment performance",
+      "2024",
+      20.43,
+      "€bn",
+      "Observed",
+      "AU",
+      "Table 4, annual 2024 release vintage; signed net directional investment."
+    ],
+    [
+      "reinvest2023",
+      "Reinvested earnings flows",
+      "Investment performance",
+      "2023",
+      -7.499,
+      "€bn",
+      "Observed",
+      "AU",
+      "Table 4, annual 2024 release vintage; signed net directional investment."
+    ],
+    [
+      "reinvest2024",
+      "Reinvested earnings flows",
+      "Investment performance",
+      "2024",
+      43.967,
+      "€bn",
+      "Observed",
+      "AU",
+      "Table 4, annual 2024 release vintage; signed net directional investment."
+    ],
+    [
+      "other2023",
+      "Other capital flows",
+      "Investment performance",
+      "2023",
+      19.251,
+      "€bn",
+      "Observed",
+      "AU",
+      "Table 4, annual 2024 release vintage; signed net directional investment."
+    ],
+    [
+      "other2024",
+      "Other capital flows",
+      "Investment performance",
+      "2024",
+      -98.702,
+      "€bn",
+      "Observed",
+      "AU",
+      "Table 4, annual 2024 release vintage; signed net directional investment."
+    ],
+    [
+      "fdistock23",
+      "Inward FDI stock",
+      "Investment performance",
+      "2023",
+      1186.567,
+      "€bn",
+      "Observed",
+      "AU",
+      "End-year position, 2024 release vintage."
+    ],
+    [
+      "fdistock24",
+      "Inward FDI stock",
+      "Investment performance",
+      "2024",
+      1089.152,
+      "€bn",
+      "Observed",
+      "AU",
+      "End-year position; not cumulative gross spending."
+    ],
+    [
+      "fdiflowLatest24",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2024",
+      -39.443,
+      "€bn",
+      "Observed",
+      "AW",
+      "Q3 2026 revised quarterly release vintage; do not splice with historical series."
+    ],
+    [
+      "fdiflowLatest25",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2025",
+      47.802,
+      "€bn",
+      "Observed",
+      "AW",
+      "Q3 2026 revised quarterly release vintage."
+    ],
+    [
+      "fdiflowLatest25YTD",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2025 Q1–Q3",
+      43.144,
+      "€bn",
+      "Observed",
+      "AW",
+      "Calculated sum of first three quarters, same Q3 2026 release vintage."
+    ],
+    [
+      "fdiflowLatest26YTD",
+      "Net inward FDI transactions",
+      "Investment performance",
+      "2026 Q1–Q3",
+      21.201,
+      "€bn",
+      "Observed",
+      "AW",
+      "Calculated sum of 25.167, −17.466, 13.500; not full year."
+    ],
+    [
+      "greenfield24",
+      "Greenfield FDI",
+      "Investment performance",
+      "2024",
+      46,
+      "€bn",
+      "Observed",
+      "E",
+      "CSO greenfield estimate; not IDA capital expenditure."
+    ],
+    [
+      "usImm24",
+      "US immediate inward FDI position",
+      "Investment performance",
+      "2024",
+      388.425,
+      "€bn",
+      "Observed",
+      "AV",
+      "Immediate investor country."
+    ],
+    [
+      "usUlt24",
+      "US ultimate inward FDI position",
+      "Investment performance",
+      "2024",
+      780.94,
+      "€bn",
+      "Observed",
+      "AV",
+      "Ultimate controlling parent country; alternative view of same stock."
+    ],
+    [
+      "usIncome24",
+      "FDI income accruing to US ultimate investors",
+      "Investment performance",
+      "2024",
+      185.354,
+      "€bn",
+      "Observed",
+      "AV",
+      "Income earned, not necessarily cash remitted."
+    ],
+    [
+      "spend23",
+      "IDA client Irish expenditure",
+      "Investment performance",
+      "2023",
+      38.6,
+      "€bn",
+      "Observed",
+      "K",
+      "Reported 2023 ABSEI vintage; payroll, Irish materials and services."
+    ],
+    [
+      "capex23",
+      "IDA client capital investment",
+      "Investment performance",
+      "2023",
+      13.2,
+      "€bn",
+      "Observed",
+      "K",
+      "Actual annual capital expenditure as reported by IDA."
+    ],
+    [
+      "exports23",
+      "IDA client exports",
+      "Investment performance",
+      "2023",
+      421,
+      "€bn",
+      "Observed",
+      "K",
+      "Gross exports, not domestic value added."
+    ],
+    [
+      "research23",
+      "IDA client in-house R&D",
+      "Investment performance",
+      "2023",
+      9,
+      "€bn",
+      "Observed",
+      "K",
+      "Actual reported spending, not new commitments."
+    ],
+    [
+      "foreignSpend23",
+      "Foreign-owned agency client direct expenditure",
+      "Investment performance",
+      "2023",
+      40.9,
+      "€bn",
+      "Observed",
+      "BE",
+      "ABSEI 2023 published vintage; wider population than IDA."
+    ],
+    [
+      "foreignSpend24",
+      "Foreign-owned agency client direct expenditure",
+      "Investment performance",
+      "2024",
+      43.3,
+      "€bn",
+      "Observed",
+      "BF",
+      "ABSEI 2024 published vintage; not additive with IDA spending."
+    ],
+    [
+      "irishSpend23",
+      "Irish-owned agency client direct expenditure",
+      "Investment performance",
+      "2023",
+      37.5,
+      "€bn",
+      "Observed",
+      "BE",
+      "ABSEI 2023 published vintage."
+    ],
+    [
+      "irishSpend24",
+      "Irish-owned agency client direct expenditure",
+      "Investment performance",
+      "2024",
+      40.5,
+      "€bn",
+      "Observed",
+      "BF",
+      "ABSEI 2024 published vintage."
+    ],
+    [
+      "new24",
+      "IDA first-time investment projects",
+      "Investment performance",
+      "2024",
+      69,
+      "projects",
+      "Observed",
+      "K",
+      "Project count, not monetary value."
+    ],
+    [
+      "expand24",
+      "IDA expansion projects",
+      "Investment performance",
+      "2024",
+      56,
+      "projects",
+      "Observed",
+      "K",
+      "Existing-client expansions."
+    ],
+    [
+      "transform24",
+      "IDA transformation projects",
+      "Investment performance",
+      "2024",
+      109,
+      "projects",
+      "Observed",
+      "K",
+      "Not necessarily distinct firms."
+    ],
+    [
+      "new25",
+      "IDA first-time investment projects",
+      "Investment performance",
+      "2025",
+      78,
+      "projects",
+      "Observed",
+      "S",
+      "Project count."
+    ],
+    [
+      "expand25",
+      "IDA expansion projects",
+      "Investment performance",
+      "2025",
+      68,
+      "projects",
+      "Observed",
+      "S",
+      "Existing-client expansions."
+    ],
+    [
+      "other25",
+      "IDA projects excluding new names and expansions",
+      "Investment performance",
+      "2025",
+      177,
+      "projects",
+      "Observed",
+      "S",
+      "Calculated remainder 323−78−68; not classified as transformation without direct confirmation."
+    ],
+    [
+      "rdi23",
+      "New RD&I commitments",
+      "Investment performance",
+      "2023",
+      1.4,
+      "€bn",
+      "Observed",
+      "J",
+      "Reported more than €1.4bn; lower-bound rounded value. Do not sum with actual R&D spend."
     ]
   ],
   "region": [
@@ -2210,9 +2953,9 @@
       "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.9.0",
+  "version": "0.10.0",
   "deadline": "2026-12-13",
-  "releaseStatus": "Phase 2/3 preview — not certified public alpha",
+  "releaseStatus": "Investment performance preview — not certified public alpha",
   "rights": {
     "CSO": "CC BY 4.0 unless otherwise noted; https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/",
     "IDA": "Public sector information reuse subject to PSI licence and third-party rights; https://www.idaireland.com/corporate-governance",
@@ -2612,5 +3355,261 @@
       "AS",
       "Documented in 2024 report"
     ]
-  ]
+  ],
+  "groupInvestments": [
+    {
+      "id": "lilly-lim-2023",
+      "group": "Eli Lilly and Company",
+      "entity": "Limerick manufacturing operation",
+      "relation": "Group operating site; legal entity not verified",
+      "location": "Limerick",
+      "year": 2023,
+      "currency": "USD",
+      "amount": 1000,
+      "kind": "Initial announced site budget",
+      "status": "Groundbreaking reported in March 2023",
+      "source": "AX",
+      "asOf": "2024-09-12",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "2024 issuer release confirms previous $1bn budget; 2022 initial announcement not added."
+    },
+    {
+      "id": "lilly-lim-2024",
+      "group": "Eli Lilly and Company",
+      "entity": "Limerick manufacturing operation",
+      "relation": "Group operating site; legal entity not verified",
+      "location": "Limerick",
+      "year": 2024,
+      "currency": "USD",
+      "amount": 1000,
+      "kind": "Incremental announced expansion",
+      "status": "Announced; planning approval required at source date",
+      "source": "AX",
+      "asOf": "2024-09-12",
+      "jobs": 150,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Revised total site commitment $2bn includes 2023 $1bn. Not a separate additional $2bn. 150 additional planned jobs, 450 total planned."
+    },
+    {
+      "id": "lilly-kinsale-2024",
+      "group": "Eli Lilly and Company",
+      "entity": "Kinsale manufacturing operation",
+      "relation": "Group operating site; legal entity not verified",
+      "location": "Cork",
+      "year": 2024,
+      "currency": "USD",
+      "amount": 800,
+      "kind": "Reported project value at opening",
+      "status": "Expansion officially opened; production began in 2023",
+      "source": "AX",
+      "asOf": "2024-09-12",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "$800m project value; expenditure by year not disclosed; not a new commitment in 2024."
+    },
+    {
+      "id": "adi-2022",
+      "group": "Analog Devices",
+      "entity": "ADI Catalyst",
+      "relation": "Group innovation facility; legal entity not verified",
+      "location": "Limerick",
+      "year": 2022,
+      "currency": "EUR",
+      "amount": 100,
+      "kind": "Announced commitment",
+      "status": "Facility launch announced; expenditure unverified",
+      "source": "AY",
+      "asOf": "2022-03-04",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Three-year commitment; distinct project from wafer manufacturing."
+    },
+    {
+      "id": "adi-2023",
+      "group": "Analog Devices",
+      "entity": "Raheen wafer manufacturing and R&D facility",
+      "relation": "Group operating site; legal entity not verified",
+      "location": "Limerick",
+      "year": 2023,
+      "currency": "EUR",
+      "amount": 630,
+      "kind": "Announced commitment",
+      "status": "Announced; current delivery unverified",
+      "source": "L",
+      "asOf": "2023-05-15",
+      "jobs": 600,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Separate reported project; planned jobs, not realised."
+    },
+    {
+      "id": "jj-janssen-2022",
+      "group": "Johnson & Johnson",
+      "entity": "Janssen Sciences Ireland",
+      "relation": "Documented group company; immediate legal parent unverified",
+      "location": "Cork",
+      "year": 2022,
+      "currency": "EUR",
+      "amount": 150,
+      "kind": "Announced commitment",
+      "status": "Expansion announced",
+      "source": "AZ",
+      "asOf": "2022-03-25",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Part of J&J family; no assumption of direct legal ownership."
+    },
+    {
+      "id": "jj-vision-2022",
+      "group": "Johnson & Johnson",
+      "entity": "Johnson & Johnson Vision Care Ireland UC",
+      "relation": "Documented group company within MedTech; immediate parent unverified",
+      "location": "Limerick",
+      "year": 2022,
+      "currency": "EUR",
+      "amount": 100,
+      "kind": "Announced commitment",
+      "status": "Construction underway at source date",
+      "source": "BA",
+      "asOf": "2022-09-16",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Separate facility from Janssen and CERENOVUS."
+    },
+    {
+      "id": "jj-cerenovus-2022",
+      "group": "Johnson & Johnson",
+      "entity": "CERENOVUS Galway",
+      "relation": "Documented group business; legal entity unverified",
+      "location": "Galway",
+      "year": 2022,
+      "currency": "EUR",
+      "amount": 50,
+      "kind": "Announced commitment",
+      "status": "2025 report confirms innovation centre completion",
+      "source": "BB",
+      "asOf": "2022-02-14",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Over 30 planned roles; exact number unknown. 2025 follow-up confirms centre completion, not full spend or jobs."
+    },
+    {
+      "id": "jj-cerenovus-2025",
+      "group": "Johnson & Johnson",
+      "entity": "J&J MedTech Neurovascular Galway",
+      "relation": "Same group business / follow-on site expansion",
+      "location": "Galway",
+      "year": 2025,
+      "currency": "EUR",
+      "amount": null,
+      "kind": "Additional expansion; value undisclosed",
+      "status": "2022 innovation centre completed; additional RD&I expansion announced",
+      "source": "BC",
+      "asOf": "2025-11-24",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": false,
+      "note": "Follow-up not assigned previous €50m again."
+    },
+    {
+      "id": "qcom-2026",
+      "group": "Qualcomm Incorporated",
+      "entity": "Qualcomm Technologies, Inc.",
+      "relation": "Wholly owned subsidiary (issuer announcement)",
+      "location": "Cork",
+      "year": 2026,
+      "currency": "EUR",
+      "amount": 125,
+      "kind": "Announced commitment",
+      "status": "Three-year expansion announced",
+      "source": "BD",
+      "asOf": "2026-01-16",
+      "jobs": null,
+      "actualSpend": null,
+      "annualRevenue": null,
+      "annualProfit": null,
+      "include": true,
+      "note": "Irish site of named subsidiary; exact incremental headcount undisclosed."
+    }
+  ],
+  "performance": {
+    "historyYears": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "returnYears": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "impactRows": [
+      [
+        "Irish expenditure",
+        "spend23",
+        "spend"
+      ],
+      [
+        "Capital expenditure",
+        "capex23",
+        "capex"
+      ],
+      [
+        "Gross exports",
+        "exports23",
+        "exports"
+      ],
+      [
+        "In-house R&D expenditure",
+        "research23",
+        "research"
+      ]
+    ],
+    "recentFlows": [
+      "fdiflowLatest24",
+      "fdiflowLatest25",
+      "fdiflowLatest25YTD",
+      "fdiflowLatest26YTD"
+    ],
+    "notes": "National FDI income rates are not corporate profitability; agency impacts not causal attribution. Group records are selected announced amounts and project values, not annual realised capital expenditure. Missing is null."
+  }
 }

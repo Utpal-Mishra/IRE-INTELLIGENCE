@@ -27,6 +27,14 @@ def validate(d):
         if sum(r[k] for r in d["authorities"])!=m[id]: raise ValueError("Local authority reconciliation "+k)
     if any(r["source"] not in d["sources"] or r["total"]!=r["single"]+r["scheme"]+r["apartment"] for r in d["authorities"]): raise ValueError("Invalid authority record")
     if any(r[4] not in d["sources"] for r in d["relationships"]): raise ValueError("Invalid relationship source")
+    groups=d["groupInvestments"]
+    if len({r["id"] for r in groups})!=len(groups): raise ValueError("Duplicate group project")
+    for r in groups:
+        if r["source"] not in d["sources"] or r["currency"] not in ("EUR","USD") or (r["amount"] is None and r["include"]): raise ValueError("Invalid group evidence")
+        if r["amount"] is not None and (type(r["amount"]) not in (int,float) or r["amount"]<0 or not math.isfinite(r["amount"])): raise ValueError("Invalid reported project amount")
+    for year in (2023,2024):
+        if abs(sum(m[k+str(year)] for k in ("equity","reinvest","other"))-m["fdiflow"+str(year)])>0.002: raise ValueError("FDI component reconciliation")
+    if sum(r["amount"] for r in groups if r["group"]=="Eli Lilly and Company" and r["include"])!=2800: raise ValueError("Lilly incremental amount reconciliation")
     return len(seen)
 def run(check=False):
     raw=DATA.read_bytes(); d=json.loads(raw); n=validate(d)
@@ -39,7 +47,7 @@ def run(check=False):
         payload=json.dumps(d,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
         updated=PATTERN.sub(lambda _: '<script id="dataset" type="application/json">'+payload+'</script>',html,count=1)
         HTML.write_text(updated,encoding="utf-8")
-    api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"]}
+    api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"]}
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
         if json.loads(api_path.read_text(encoding="utf-8"))!=api: raise ValueError("Static API snapshot mismatch")

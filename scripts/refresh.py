@@ -1,6 +1,6 @@
 import json, hashlib, pathlib, urllib.request, datetime, math, sys, re, os, tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-DATASETS={"QLF01":"Labour force","NDQ01":"Housing completions","NDQ06":"Local authority housing","NDA02":"Annual housing"}
+DATASETS={"QLF01":"Labour force","NDQ01":"Housing completions","NDQ06":"Local authority housing","NDA02":"Annual housing","BPA33":"Direct investment flows","BPA34":"Direct investment positions","BPA37":"Direct investment income"}
 BASE="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{}/JSON-stat/2.0/en"
 def fetch(dataset="QLF01"):
     if dataset not in DATASETS: raise ValueError("Unsupported dataset")
