@@ -17,3 +17,6 @@ Daily source discovery; release-driven statistics; weekly validation and issue t
 
 ## Accelerated delivery update — 2026-12-08
 Public Alpha deadline: 2026-12-13, not the original Q1 2027 planning window. Phase 2/3 and investment preview v0.10.0 deployed; Phase 4 operational foundation v0.11.0 added early. Long-term institutional work remains post-alpha. See docs/PHASE_4.md and docs/ALPHA_RELEASE.md.
+
+## Investment outlook and investor discovery — 2026-12-08
+New 2027–2031/2036 workstream: national count and monetary models, sector allocation, prospective investor due diligence, UI/API, validation and monitoring. Plan and scenario seeds recorded; illustrative prototype targeted before 13 December if gated, validated models and wider shortlist post-alpha through March 2027. See docs/INVESTMENT_OUTLOOK_PLAN.md. Existing Public Alpha deadline unchanged.

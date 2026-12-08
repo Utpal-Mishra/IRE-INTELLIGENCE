@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-12-08",
+  "status": "preliminary research only; no absence or intent verified",
+  "records": [
+    {
+      "name": "Lightmatter",
+      "hq": "United States",
+      "sector": "Semiconductors and photonics",
+      "signal": "Company announced $400m Series D in October 2024; listed offices in Mountain View, Boston and Toronto.",
+      "evidence": [
+        "https://lightmatter.com/press-release/lightmatter-raises-400m-series-d-quadruples-valuation-to-4-4b-as-photonics-leader-for-next-gen-ai-data-centers/",
+        "https://lightmatter.com/contact-us/"
+      ],
+      "presence": "No Irish office on reviewed location page; legal entity and actual activity unverified",
+      "hypothesis": "European photonics design, validation and packaging R&D; explore Tyndall/I-C3 fit",
+      "risk": "Specialised talent, foundry dependencies and competing locations",
+      "status": "research lead; not qualified",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Sierra",
+      "hq": "United States",
+      "sector": "AI, digital and cybersecurity",
+      "signal": "Company reports international expansion, enterprise adoption and May 2026 financing for growth; existing European offices include London, Madrid, Munich and Paris.",
+      "evidence": [
+        "https://sierra.ai/about",
+        "https://sierra.ai/uk/blog/better-customer-experiences-built-on-sierra",
+        "https://sierra.ai/blog/theres-an-agent-for-that-and-it-runs-on-sierra"
+      ],
+      "presence": "Ireland not on reviewed company office list; legal entity and operations unverified",
+      "hypothesis": "European agent engineering, evaluation and regulated-industry delivery",
+      "risk": "Existing European footprint reduces additionality; verify Irish activities",
+      "status": "research lead; not qualified",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Sila",
+      "hq": "United States",
+      "sector": "Clean energy and circularity",
+      "signal": "Started operations at Moses Lake silicon-anode plant in 2025; announced $300m funding in July 2026.",
+      "evidence": [
+        "https://www.silanano.com/press/press-releases/sila-opens-nations-first-automotive-scale-silicon-anode-plant-ushering-in-a-new-era-for-u-s-battery-manufacturing",
+        "https://www.silanano.com/press/press-releases/sila-secures-300-million-in-private-funding-to-ramp-gigascale-anode-manufacturing-and-strengthen-americas-technology-sovereignty",
+        "https://www.silanano.com/contact"
+      ],
+      "presence": "No Irish site verified in reviewed public sources; legal entity and activity unverified",
+      "hypothesis": "Battery-materials applications lab or European technical support before capital-intensive manufacturing",
+      "risk": "US scale-up commitments, energy and supply-chain needs",
+      "status": "research lead; not qualified",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Abridge",
+      "hq": "United States",
+      "sector": "MedTech and digital health",
+      "signal": "Company announced $250m Series D in February 2025 and selection for a US VA ambient AI enterprise contract in September 2026.",
+      "evidence": [
+        "https://www.abridge.com/press-release/series-d",
+        "https://www.abridge.com/press-release/va-enterprise-contract",
+        "https://www.abridge.com/life-at-abridge"
+      ],
+      "presence": "No Irish site verified in reviewed public sources; legal entity and activity unverified",
+      "hypothesis": "EU clinical AI engineering, model assurance, localisation and health-system integration",
+      "risk": "Clinical evidence, GDPR, EU AI Act and medical-device classification where applicable; procurement",
+      "status": "research lead; not qualified",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Cellares",
+      "hq": "United States",
+      "sector": "Pharma and biopharma",
+      "signal": "Announced European Smart Factory site in Leiden in January 2026 and $327m Series D in June 2026; Reuters subsequently reported BMS ended a blood-cancer therapy partnership in August 2026.",
+      "evidence": [
+        "https://www.cellares.com/news/cellares-expands-global-smart-factory-network-with-european-headquarters-in-the-netherlands/",
+        "https://www.cellares.com/news/cellares-grows-series-d-to-327-million-with-50-million-prime-radiant-partners-investment/",
+        "https://www.reuters.com/legal/litigation/bristol-myers-ends-blood-cancer-drug-deal-with-cell-therapy-maker-cellares-2026-08-25/"
+      ],
+      "presence": "No Irish operation verified in reviewed public sources; Leiden EU HQ established as announced; registry and activity unverified",
+      "hypothesis": "Explore complementary training, validation or process development with Irish ecosystem, not a duplicate EU headquarters",
+      "risk": "Existing Dutch commitment, customer concentration and reported partnership termination",
+      "status": "conditional research lead; not qualified",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Fervo Energy",
+      "hq": "United States",
+      "sector": "Clean energy and circularity",
+      "signal": "SEC filing records first power at Utah Cape Station in September 2026; 2025 company announcement reported $462m Series E.",
+      "evidence": [
+        "https://www.sec.gov/Archives/edgar/data/1853868/000162828026072482/frvo-20260930.htm",
+        "https://fervoenergy.com/fervo-energy-raises-462-million-series-e-to-accelerate-geothermal-development-and-meet-surging-energy-demand-with-clean-firm-power/"
+      ],
+      "presence": "No Irish operation verified in reviewed sources; legal entity and activity unverified",
+      "hypothesis": "Research European subsurface analytics or engineering collaboration subject to geological feasibility",
+      "risk": "Geological resource, licensing, grid, capital intensity and US pipeline; do not assume project feasibility",
+      "status": "conditional research lead; not qualified",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Form Energy",
+      "hq": "United States",
+      "sector": "Clean energy and circularity",
+      "signal": "Issuer announced international deployment with FuturEnergy Ireland and $750m Series G in August 2026.",
+      "evidence": [
+        "https://formenergy.com/about/",
+        "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/"
+      ],
+      "presence": "Announced Irish commercial project; separate legal/operating presence check still required",
+      "hypothesis": "Potential follow-on European engineering, service or manufacturing mandate",
+      "risk": "Irish deployment already announced; do not count as first-entry prospect",
+      "status": "existing Irish project / expansion track; excluded from first-entry list",
+      "checked": "2026-12-08"
+    }
+  ]
+}

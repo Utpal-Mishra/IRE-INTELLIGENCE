@@ -46,3 +46,6 @@ Annual FDI transactions and income-to-position rates, actual IDA client expendit
 
 ## Phase 4 service foundation
 See [service governance and runbook](docs/PHASE_4.md). The Service assurance view exposes source review status and missing financial evidence. A daily service probe checks published HTML, manifest and API parity; no uptime guarantee or institutional endorsement. Formal Alpha still pending acceptance.
+
+## Planned: investment outlook 2027–2036
+[Development plan](docs/INVESTMENT_OUTLOOK_PLAN.md), [illustrative assumptions](data/planning/investment_outlook_seed.json), [preliminary investor research leads](data/planning/investor_watchlist_seed.json). Reproduce the illustrative scenarios with `python scripts/investment_outlook_seed.py`. These are planning artifacts, not deployed forecast modules, validated estimates or confirmed investor pipeline.

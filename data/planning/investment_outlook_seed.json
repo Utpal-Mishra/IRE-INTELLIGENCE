@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.1",
+  "as_of": "2026-12-08",
+  "status": "illustrative_planning_assumptions_not_validated_forecast",
+  "start_year": 2027,
+  "end_year": 2036,
+  "price_base_year": 2024,
+  "scope": "Republic of Ireland; IDA investment project counts and client annual capital expenditure are separate series; capex is not new FDI",
+  "historical_anchors": [
+    {
+      "metric": "IDA projects secured",
+      "period": "2024",
+      "value": 234,
+      "source": "https://www.idaireland.com/annual-reports/annual-report-2024"
+    },
+    {
+      "metric": "IDA projects secured",
+      "period": "2025",
+      "value": 323,
+      "source": "https://www.idaireland.com/latest-news/press-release/strength-and-resilience-of-fdi-propels-growth%2C-innovation%2C-and-competitiveness"
+    },
+    {
+      "metric": "IDA projects secured",
+      "period": "2026 H1",
+      "value": 190,
+      "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026"
+    },
+    {
+      "metric": "IDA client capital expenditure EUR bn",
+      "period": "2024",
+      "value": 12.8,
+      "source": "https://www.idaireland.com/latest-news/press-release/joint-committee-on-infrastructure-and-national-development-plan-delivery-opening-statement"
+    }
+  ],
+  "official_targets": {
+    "period": "2025–2029",
+    "projects": 1000,
+    "jobs": 75000,
+    "rdi_eur_bn": 7,
+    "source": "https://www.idaireland.com/ida-ireland-strategy-2025-2029"
+  },
+  "assumptions": [
+    {
+      "id": "downside",
+      "projects": 180,
+      "project_growth": 0,
+      "capex_eur_bn": 10,
+      "capex_real_growth": 0
+    },
+    {
+      "id": "base",
+      "projects": 250,
+      "project_growth": 0.015,
+      "capex_eur_bn": 13,
+      "capex_real_growth": 0.02
+    },
+    {
+      "id": "upside",
+      "projects": 320,
+      "project_growth": 0.03,
+      "capex_eur_bn": 16,
+      "capex_real_growth": 0.04
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Pharma and biopharma",
+      "share_pct": 25
+    },
+    {
+      "name": "Semiconductors and photonics",
+      "share_pct": 25
+    },
+    {
+      "name": "AI, digital and cybersecurity",
+      "share_pct": 18
+    },
+    {
+      "name": "MedTech and digital health",
+      "share_pct": 12
+    },
+    {
+      "name": "Engineering and advanced manufacturing",
+      "share_pct": 10
+    },
+    {
+      "name": "Clean energy and circularity",
+      "share_pct": 7
+    },
+    {
+      "name": "Finance and other services",
+      "share_pct": 3
+    }
+  ],
+  "sector_allocation_status": "Illustrative allocation of total real client capex only; not observed shares, estimates of sector demand, or project count shares. Assign each project to one primary sector; cross-cutting technologies are tags. Replace with harmonised sector data before forecast publication.",
+  "sources": {
+    "strategy": "https://www.idaireland.com/ida-ireland-strategy-2025-2029",
+    "annual2024": "https://www.idaireland.com/annual-reports/annual-report-2024",
+    "annual2025": "https://www.idaireland.com/latest-news/press-release/strength-and-resilience-of-fdi-propels-growth%2C-innovation%2C-and-competitiveness",
+    "h12026": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026",
+    "capex2024": "https://www.idaireland.com/latest-news/press-release/joint-committee-on-infrastructure-and-national-development-plan-delivery-opening-statement",
+    "silicon": "https://enterprise.gov.ie/en/publications/silicon-island-a-national-semiconductor-strategy.html",
+    "energy": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/press-releases/government-publishes-large-energy-user-action-plan-leap-laying-the-foundation-for-future-investments-in-energy-intensive-sectors/",
+    "cro": "https://opendata.cro.ie/dataset/companies",
+    "croSearch": "https://cro.ie/post-registration/company-search/"
+  }
+}
