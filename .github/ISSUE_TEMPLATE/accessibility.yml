@@ -1,0 +1,19 @@
+name: Accessibility or usability
+description: Report a barrier in the public application
+title: "[Accessibility] "
+body:
+  - type: markdown
+    attributes:
+      value: Public issue. Do not share personal or confidential information.
+  - type: input
+    id: page
+    attributes:
+      label: Page or module
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Barrier and steps to reproduce
+    validations:
+      required: true

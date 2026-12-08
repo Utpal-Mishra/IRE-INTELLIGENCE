@@ -14,3 +14,6 @@ Implemented: 55 observations, 29 sources, 10 case records, five policies, seven 
 Refresh: python scripts/refresh.py reads CSO QLF01 and validates JSON-stat dimensions and numeric observations, hashes raw response, writes atomic candidate snapshot and manifest. Candidate artifacts are not public dashboard data; human review must confirm semantic mappings and licensing. Schedule runs from default branch only after merge. No live update of approved metrics until review and snapshot regeneration.
 
 Hosting: after review, merge PR #2, enable Settings > Pages > Source: GitHub Actions, then manually run Publish reviewed dashboard on main. Verify resulting URL, browser/mobile and accessibility. No live URL or completed release asserted. If any gate fails, retain last validated snapshot, record blocker, and do not label v1.0.0 released.
+
+## 8 December release checkpoint
+v0.10.0 previous release verified: CI 48081813309, acquisition 48081813451, deployment 48081813508. v0.11.0 Phase 4 operational foundation added: source rights inventory, coverage disclosure, service monitoring and correction runbook. Formal gate remains 13 December; independent rights and accessibility review, scheduled monitoring evidence and review/acceptance remain open. No certification claimed.

@@ -1,0 +1,23 @@
+name: Evidence correction
+description: Report a source, measurement or definition discrepancy
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include personal, confidential or restricted information. Public GitHub issues are visible to everyone.
+  - type: input
+    id: observation
+    attributes:
+      label: Observation ID or page
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public evidence URL
+  - type: textarea
+    id: details
+    attributes:
+      label: Reporting period, discrepancy and suggested correction
+    validations:
+      required: true

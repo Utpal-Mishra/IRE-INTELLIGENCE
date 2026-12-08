@@ -3,7 +3,7 @@ Ireland's Economic, Innovation & National Development Intelligence Platform
 
 An independent public-interest initiative to connect Ireland's economic performance, investment, innovation, infrastructure, environmental sustainability and societal well-being with transparent, reproducible evidence.
 
-**Status:** Phase 2/3 public preview candidate (v0.10.0); Public Alpha deadline 13 December 2026. Hosted browser and acquisition runs remain subject to verification. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
+**Status:** Phase 4 operational preview candidate (v0.11.0); Public Alpha deadline 13 December 2026. Previous v0.10.0 browser, acquisition and deployment runs passed; check current release evidence. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
 
 ## Mission
 Help residents, policymakers, enterprises, researchers and prospective investors understand Ireland's past, present and possible futures, and assess development opportunities and trade-offs.
@@ -30,7 +30,7 @@ See [product charter](docs/PRODUCT_CHARTER.md), [architecture and governance](do
 ## Development
 Open `index.html` directly in any modern browser after downloading it; no installation, API credentials, server, or internet connection required for dashboard interactions. Internet access is needed for original source links. Alternatively run `python -m http.server 8000` from the repository root and open `http://localhost:8000/`.
 
-Current preview includes thirteen views, 203 observations, ten selected announcements, eight regional growth rates, 58 source records, seven policy entries, citizen outcomes and domestic enterprise, a strategy target monitor, and two scenario tools. All data are curated as of 2026-12-02. `data/phase0-snapshot.json` is the reviewable snapshot embedded in the HTML; edits must update both and pass reconciliation checks. Run `node tests/smoke.mjs` for source checks and mock-DOM interaction tests. CSO QLF01 and NDQ01 candidate ingestion, reproducible snapshot build, browser test suite and GitHub Actions workflows are implemented but hosted runs must be verified. Candidate data must pass semantic review before publication. Previous v0.6.0 Pages workflow succeeded; verify each new release in Actions. Licensing of software and each dataset remains subject to review. See [Phase 0 release notes](docs/PHASE_0.md).
+Current preview includes fourteen views, 203 observations, ten selected announcements, eight regional growth rates, 58 source records, seven policy entries, citizen outcomes and domestic enterprise, a strategy target monitor, and two scenario tools. Evidence snapshot is 2026-12-08; reporting periods vary. `data/phase0-snapshot.json` is the reviewable snapshot embedded in the HTML; edits must update both and pass reconciliation checks. Run `node tests/smoke.mjs` for source checks and mock-DOM interaction tests. Seven CSO dataset candidate ingestion, reproducible snapshot build, browser test suite and GitHub Actions workflows are implemented but hosted runs must be verified. Candidate data must pass semantic review before publication. Previous v0.6.0 Pages workflow succeeded; verify each new release in Actions. Licensing of software and each dataset remains subject to review. See [Phase 0 release notes](docs/PHASE_0.md).
 
 ## Accelerated release deadline — 13 December 2026
 See [release plan](docs/ALPHA_RELEASE.md). Public Alpha is a gated delivery milestone, not a claim that all subsequent national-development features are complete.
@@ -43,3 +43,6 @@ National development includes all 31 local authorities' Q3 2026 housing completi
 
 ## Investment performance
 Annual FDI transactions and income-to-position rates, actual IDA client expenditure, exports, R&D and capex, retention and expansion, immediate/ultimate investor comparison and corporate group evidence with annual filters. Announced values and actual audited spending are separate; project values not additive across currencies. See [methodology](docs/INVESTMENT_PERFORMANCE.md).
+
+## Phase 4 service foundation
+See [service governance and runbook](docs/PHASE_4.md). The Service assurance view exposes source review status and missing financial evidence. A daily service probe checks published HTML, manifest and API parity; no uptime guarantee or institutional endorsement. Formal Alpha still pending acceptance.

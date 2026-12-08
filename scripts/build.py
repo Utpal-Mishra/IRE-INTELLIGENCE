@@ -35,6 +35,14 @@ def validate(d):
     for year in (2023,2024):
         if abs(sum(m[k+str(year)] for k in ("equity","reinvest","other"))-m["fdiflow"+str(year)])>0.002: raise ValueError("FDI component reconciliation")
     if sum(r["amount"] for r in groups if r["group"]=="Eli Lilly and Company" and r["include"])!=2800: raise ValueError("Lilly incremental amount reconciliation")
+    a=d["assurance"]; audit=a["sourceAudit"]
+    if len(audit)!=len(d["sources"]) or {r["id"] for r in audit}!=set(d["sources"]): raise ValueError("Source audit coverage")
+    for r in audit:
+        s=d["sources"][r["id"]]
+        if [r["publisher"],r["release"],r["date"],r["url"]]!=s or r["metric_count"]!=sum(x[7]==r["id"] for x in d["metrics"]): raise ValueError("Source audit mismatch")
+    if a["candidateTotal"]!=sum(x[1] for x in a["candidateCounts"]): raise ValueError("Candidate count mismatch")
+    for r in a["coverage"]:
+        if r["total"]!=len(groups) or r["reported"]!=sum(x[r["field"]] is not None for x in groups): raise ValueError("Group coverage mismatch")
     return len(seen)
 def run(check=False):
     raw=DATA.read_bytes(); d=json.loads(raw); n=validate(d)
@@ -47,7 +55,7 @@ def run(check=False):
         payload=json.dumps(d,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
         updated=PATTERN.sub(lambda _: '<script id="dataset" type="application/json">'+payload+'</script>',html,count=1)
         HTML.write_text(updated,encoding="utf-8")
-    api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"]}
+    api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"],"assurance":d["assurance"]}
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
         if json.loads(api_path.read_text(encoding="utf-8"))!=api: raise ValueError("Static API snapshot mismatch")
