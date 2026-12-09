@@ -45,10 +45,17 @@ test('Day 1 outlook and prospect evidence',async({page})=>{await page.goto('http
 test('Sector allocation target, constraints, horizons and export',async({page})=>{
  await page.goto('http://127.0.0.1:8000/');
  await page.getByRole('button',{name:'Investment outlook',exact:true}).click();
+ await expect(page.locator('#alloc-results')).toContainText('€13.53bn');
+ await page.locator('#alloc-slider').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#alloc-growth')).toHaveValue('21');
+ await page.locator('#alloc-reset').click();
+ await page.getByRole('button',{name:'10 years',exact:true}).click();await expect(page.locator('#alloc-period')).toHaveText('2027–2036');
+ await page.getByRole('button',{name:'5 years',exact:true}).click();
+ await expect(page.locator('.alloc-chart .alloc-sector')).toHaveCount(7);
+ await page.screenshot({path:'test-results/investment-outlook-desktop.png',fullPage:true});
  await page.locator('#go-allocation').click();
  await expect(page.locator('#alloc-results')).toContainText('€13.53bn');
  await expect(page.locator('#alloc-results')).toContainText('2 active sectors');
- await page.locator('#alloc-horizon').selectOption('10');
+ await page.getByRole('button',{name:'10 years',exact:true}).click();
  await expect(page.locator('#alloc-results')).toContainText('2036');
  await page.locator('#alloc-growth').fill('200');
  await expect(page.locator('#alloc-results')).toContainText('Target not met');
@@ -60,5 +67,5 @@ test('Sector allocation target, constraints, horizons and export',async({page})=
  await page.locator('#alloc-reset').click();
  await expect(page.locator('#alloc-results')).toContainText('€13.53bn');
  const dl=page.waitForEvent('download');await page.locator('#alloc-export').click();expect((await dl).suggestedFilename()).toBe('ire-sector-allocation.json');
- await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await page.screenshot({path:'test-results/sector-allocation-mobile.png',fullPage:true});
 });
