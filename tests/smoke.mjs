@@ -1,5 +1,6 @@
 import fs from "node:fs";
 const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+for(const path of ["sector-allocation.js","sector-allocation-view.js"]){const source=fs.readFileSync(new URL("../scripts/"+path,import.meta.url),"utf8");if(!html.includes(source))throw Error("Embedded allocation source drift: "+path)}
 const data=JSON.parse(html.match(/<script id="dataset" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const mirror=JSON.parse(fs.readFileSync(new URL("../data/phase0-snapshot.json",import.meta.url),"utf8"));
