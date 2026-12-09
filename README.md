@@ -52,3 +52,6 @@ See [service governance and runbook](docs/PHASE_4.md). The Service assurance vie
 
 ### Accelerated investment outlook delivery
 [Four-day delivery sprint, 9–12 December 2026](docs/INVESTMENT_OUTLOOK_SPRINT.md) supersedes the earlier 2027 implementation dates. Target: integrated and tested Investment Outlook and Global Investor Discovery modules; empirical forecasts only where supported, otherwise labelled scenarios. Existing Public Alpha target 13 December remains unchanged. This is a plan update, not a claim of implementation.
+
+## 9 December sprint checkpoint (v0.11.1)
+Day 1 evidence and conditional scenario preview: Investment outlook and Investor discovery views; see [execution log](docs/SPRINT_DAY_1_2026-12-09.md). Model fitting, exact sector data and registry matching remain pending.

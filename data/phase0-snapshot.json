@@ -2953,9 +2953,9 @@
       "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.11.0",
+  "version": "0.11.1",
   "deadline": "2026-12-13",
-  "releaseStatus": "Phase 4 operational preview — formal Public Alpha pending",
+  "releaseStatus": "Day 1 investment evidence and scenario preview — empirical models pending",
   "rights": {
     "CSO": "CC BY 4.0 unless otherwise noted; https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/",
     "IDA": "Public sector information reuse subject to PSI licence and third-party rights; https://www.idaireland.com/corporate-governance",
@@ -4369,5 +4369,675 @@
         "Pending acceptance"
       ]
     ]
+  },
+  "outlookEvidence": {
+    "schema_version": "1.0",
+    "as_of": "2026-12-09",
+    "status": "day1_evidence_and_illustrative_scenarios_not_validated_forecast",
+    "projects": [
+      {
+        "year": 2015,
+        "value": 213,
+        "source": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2017/january/03012017.html"
+      },
+      {
+        "year": 2016,
+        "value": 244,
+        "source": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2017/january/03012017.html"
+      },
+      {
+        "year": 2017,
+        "value": 237,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-end-of-year-results-2017"
+      },
+      {
+        "year": 2018,
+        "value": 265,
+        "source": "https://www.ida-ireland.es/getmedia/2e04ca9f-47ab-496f-b4e8-247b4b3b1f94/IDA_Annual_Report_2018.pdf"
+      },
+      {
+        "year": 2019,
+        "value": 250,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-achieves-all-targets-in-%E2%80%98winning-%E2%80%93-foreign-direct-investment-2015-2019%E2%80%99-strategy"
+      },
+      {
+        "year": 2020,
+        "value": 246,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-announces-results-for-2020-and-tanaiste-launches-new-ida-strategy-for-next-four-years"
+      },
+      {
+        "year": 2021,
+        "value": 249,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-announces-results-for-2021-with-highest-increase-in-fdi-employment-in-a-single-year"
+      },
+      {
+        "year": 2022,
+        "value": 242,
+        "source": "https://www.idaireland.com/latest-news/press-release/highest-increase-in-fdi-employment-ever?hss_channel=tw-44889752"
+      },
+      {
+        "year": 2023,
+        "value": 248,
+        "source": "https://www.idaireland.com/annual-reports/ida-ireland-annual-report-2024"
+      },
+      {
+        "year": 2024,
+        "value": 234,
+        "source": "https://www.idaireland.com/annual-reports/annual-report-2024"
+      },
+      {
+        "year": 2025,
+        "value": 323,
+        "source": "https://www.idaireland.com/annual-reports/annual-report-2025"
+      }
+    ],
+    "partial": {
+      "period": "2026 H1",
+      "value": 190,
+      "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026"
+    },
+    "capex": [
+      {
+        "year": 2016,
+        "value": 4.735,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-2018-results-highest-number-ever-employed-in-multinational-sector-229%2C057"
+      },
+      {
+        "year": 2017,
+        "value": 5.669,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-2018-results-highest-number-ever-employed-in-multinational-sector-229%2C057"
+      },
+      {
+        "year": 2023,
+        "value": 13.2,
+        "source": "https://www.idaireland.com/annual-reports/annual-report-2024"
+      },
+      {
+        "year": 2024,
+        "value": 12.8,
+        "source": "https://www.idaireland.com/annual-reports/annual-report-2025"
+      }
+    ],
+    "expenditure": [
+      {
+        "year": 2000,
+        "payroll": 6.3,
+        "irish_materials": 5.3,
+        "irish_services": 5.1,
+        "rounded_component_sum": 16.7
+      },
+      {
+        "year": 2001,
+        "payroll": 6.8,
+        "irish_materials": 5.6,
+        "irish_services": 4.7,
+        "rounded_component_sum": 17.1
+      },
+      {
+        "year": 2002,
+        "payroll": 6.5,
+        "irish_materials": 5,
+        "irish_services": 4.5,
+        "rounded_component_sum": 16
+      },
+      {
+        "year": 2003,
+        "payroll": 6.6,
+        "irish_materials": 4.6,
+        "irish_services": 4.7,
+        "rounded_component_sum": 15.9
+      },
+      {
+        "year": 2004,
+        "payroll": 7,
+        "irish_materials": 4,
+        "irish_services": 4.6,
+        "rounded_component_sum": 15.6
+      },
+      {
+        "year": 2005,
+        "payroll": 7.4,
+        "irish_materials": 3.3,
+        "irish_services": 4.5,
+        "rounded_component_sum": 15.2
+      },
+      {
+        "year": 2006,
+        "payroll": 7.9,
+        "irish_materials": 3.2,
+        "irish_services": 4.8,
+        "rounded_component_sum": 15.9
+      },
+      {
+        "year": 2007,
+        "payroll": 8.4,
+        "irish_materials": 3.3,
+        "irish_services": 5.3,
+        "rounded_component_sum": 17
+      },
+      {
+        "year": 2008,
+        "payroll": 8.8,
+        "irish_materials": 3.3,
+        "irish_services": 5,
+        "rounded_component_sum": 17.1
+      },
+      {
+        "year": 2009,
+        "payroll": 8.4,
+        "irish_materials": 2.5,
+        "irish_services": 4.6,
+        "rounded_component_sum": 15.5
+      },
+      {
+        "year": 2010,
+        "payroll": 8.4,
+        "irish_materials": 2.5,
+        "irish_services": 4.8,
+        "rounded_component_sum": 15.7
+      },
+      {
+        "year": 2011,
+        "payroll": 8.9,
+        "irish_materials": 2.8,
+        "irish_services": 5.1,
+        "rounded_component_sum": 16.8
+      },
+      {
+        "year": 2012,
+        "payroll": 9.1,
+        "irish_materials": 3,
+        "irish_services": 5,
+        "rounded_component_sum": 17.1
+      },
+      {
+        "year": 2013,
+        "payroll": 9.7,
+        "irish_materials": 3,
+        "irish_services": 5.3,
+        "rounded_component_sum": 18
+      },
+      {
+        "year": 2014,
+        "payroll": 10.4,
+        "irish_materials": 3.2,
+        "irish_services": 5.3,
+        "rounded_component_sum": 18.9
+      },
+      {
+        "year": 2015,
+        "payroll": 11.5,
+        "irish_materials": 3.2,
+        "irish_services": 5.1,
+        "rounded_component_sum": 19.8
+      },
+      {
+        "year": 2016,
+        "payroll": 12.4,
+        "irish_materials": 3.5,
+        "irish_services": 5.4,
+        "rounded_component_sum": 21.3
+      },
+      {
+        "year": 2017,
+        "payroll": 13.3,
+        "irish_materials": 3.6,
+        "irish_services": 6,
+        "rounded_component_sum": 22.9
+      },
+      {
+        "year": 2018,
+        "payroll": 14.7,
+        "irish_materials": 3.6,
+        "irish_services": 6.5,
+        "rounded_component_sum": 24.8
+      },
+      {
+        "year": 2019,
+        "payroll": 16.3,
+        "irish_materials": 3.8,
+        "irish_services": 8.2,
+        "rounded_component_sum": 28.3
+      },
+      {
+        "year": 2020,
+        "payroll": 18.4,
+        "irish_materials": 3.8,
+        "irish_services": 8.7,
+        "rounded_component_sum": 30.9
+      },
+      {
+        "year": 2021,
+        "payroll": 20.2,
+        "irish_materials": 4,
+        "irish_services": 9.3,
+        "rounded_component_sum": 33.5
+      },
+      {
+        "year": 2022,
+        "payroll": 22.8,
+        "irish_materials": 4.5,
+        "irish_services": 11.2,
+        "rounded_component_sum": 38.5
+      },
+      {
+        "year": 2023,
+        "payroll": 24.9,
+        "irish_materials": 4.8,
+        "irish_services": 11.7,
+        "rounded_component_sum": 41.4
+      },
+      {
+        "year": 2024,
+        "payroll": 26,
+        "irish_materials": 5.1,
+        "irish_services": 12.2,
+        "rounded_component_sum": 43.3
+      }
+    ],
+    "expenditure_source": "https://enterprise.gov.ie/en/publications/publication-files/annual-business-survey-of-economic-impact-absei-2024-.pdf",
+    "expenditure_note": "ABSEI 2024 Figure 3.12, rounded chart labels in current prices. Sums of rounded components may differ from published totals; population is foreign-owned agency clients, not IDA-only. Source-specific review ongoing.",
+    "published_endpoints": {
+      "year2000": 16.7,
+      "year2024": 43.3
+    },
+    "coverage": [
+      [
+        "IDA secured projects",
+        "2015–2025 (11 full years); H1 2026 separately",
+        "Provisional model input: original release vintages",
+        "2000–2014 not ingested; check classification changes and 2026 full-year release"
+      ],
+      [
+        "IDA client capital expenditure",
+        "2016–17 and 2023–24 (4 years)",
+        "Descriptive only; nominal EUR bn",
+        "Missing 2000–15, 2018–22, 2025–26 and validated deflator; no fitted capex forecast"
+      ],
+      [
+        "ABSEI foreign-owned agency-client direct expenditure",
+        "2000–2024 (25 years)",
+        "Rounded published chart components; nominal EUR bn",
+        "Not IDA-only capex; exact CSV and sector tables require separate validation"
+      ],
+      [
+        "ABSEI sector / ownership",
+        "2000–2024 official CSV and XLSX located",
+        "Source discovered; not harmonised",
+        "Sector mapping and numeric CSV ingestion pending"
+      ],
+      [
+        "AES employment",
+        "2016–2025 official tables located",
+        "Source discovered; not harmonised",
+        "Sector/county crosswalk and historical expansion pending"
+      ],
+      [
+        "CSO directional FDI transactions",
+        "2017–24 annual vintage; 2024–25 and matched 2025/26 YTD revised vintage",
+        "Existing separate evidence series",
+        "Signed net flows not physical capital; no mixed vintage model"
+      ],
+      [
+        "New committed capital / greenfield",
+        "2024 greenfield estimate; selected announcements",
+        "Insufficient for fitted model",
+        "No comprehensive annual project-level committed values or delivery history"
+      ],
+      [
+        "Sector project counts and regional capex",
+        "Selected evidence only",
+        "Scenario allocation only",
+        "No empirical shares; no fabricated regional forecasts"
+      ],
+      [
+        "Irish company presence",
+        "7 public-source screening records",
+        "Six unknown, one announced project",
+        "CRO registry and legal group crosswalk pending"
+      ]
+    ],
+    "contracts": [
+      [
+        "projects",
+        "IDA investment projects",
+        "count",
+        "Annual flow; distinct projects, not firms"
+      ],
+      [
+        "unique_companies",
+        "Unique investor groups",
+        "count",
+        "Deduplicate ultimate group; unavailable without entity register"
+      ],
+      [
+        "committed_capital",
+        "New project commitments",
+        "EUR bn",
+        "Announced amounts, increment only; currency and announcement date"
+      ],
+      [
+        "client_capex",
+        "Actual client capital expenditure",
+        "EUR bn",
+        "Annual reported nominal spend; deflate only with approved deflator"
+      ],
+      [
+        "greenfield",
+        "Greenfield FDI estimate",
+        "EUR bn",
+        "Separate statistical measure; not client capex"
+      ],
+      [
+        "net_fdi",
+        "Net directional inward FDI",
+        "EUR bn",
+        "Signed annual financial flow; retain release vintage"
+      ],
+      [
+        "rdi",
+        "RD&I commitments or actual R&D",
+        "EUR bn",
+        "Separate status and period, never sum"
+      ],
+      [
+        "jobs",
+        "Planned versus realised employment",
+        "count",
+        "Annual flows vs stock separately"
+      ]
+    ],
+    "source_links": [
+      [
+        "ABSEI 2024 report and CSV",
+        "https://enterprise.gov.ie/en/publications/annual-business-survey-of-economic-impact-2024.html"
+      ],
+      [
+        "ABSEI ABS03 PxStat",
+        "https://data.gov.ie/en_GB/dataset/abs03-annual-business-survey-of-economic-impact-indicators"
+      ],
+      [
+        "AES 2025 tables",
+        "https://enterprise.gov.ie/en/publications/annual-employment-survey-2025.html"
+      ],
+      [
+        "CRO daily company register",
+        "https://data.gov.ie/dataset/companies/resource/3fef41bc-b8f4-4b10-8434-ce51c29b1bba"
+      ]
+    ],
+    "prospects": [
+      {
+        "name": "Lightmatter",
+        "hq": "United States",
+        "sector": "Semiconductors and photonics",
+        "signal": "Company announced $400m Series D in October 2024; listed offices in Mountain View, Boston and Toronto.",
+        "evidence": [
+          "https://lightmatter.com/press-release/lightmatter-raises-400m-series-d-quadruples-valuation-to-4-4b-as-photonics-leader-for-next-gen-ai-data-centers/",
+          "https://lightmatter.com/contact-us/"
+        ],
+        "presence": "No Irish office on reviewed location page; legal entity and actual activity unverified",
+        "hypothesis": "European photonics design, validation and packaging R&D; explore Tyndall/I-C3 fit",
+        "risk": "Specialised talent, foundry dependencies and competing locations",
+        "status": "research lead; not qualified",
+        "checked": "2026-12-09",
+        "presence_class": "unknown",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://lightmatter.com/people/careers/",
+        "review_result": "Company careers locations list Mountain View, Boston and Toronto; contact-page retrieval failed. No Irish legal-entity conclusion.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      },
+      {
+        "name": "Sierra",
+        "hq": "United States",
+        "sector": "AI, digital and cybersecurity",
+        "signal": "Company reports international expansion, enterprise adoption and May 2026 financing for growth; existing European offices include London, Madrid, Munich and Paris.",
+        "evidence": [
+          "https://sierra.ai/about",
+          "https://sierra.ai/uk/blog/better-customer-experiences-built-on-sierra",
+          "https://sierra.ai/blog/theres-an-agent-for-that-and-it-runs-on-sierra"
+        ],
+        "presence": "Ireland not on reviewed company office list; legal entity and operations unverified",
+        "hypothesis": "European agent engineering, evaluation and regulated-industry delivery",
+        "risk": "Existing European footprint reduces additionality; verify Irish activities",
+        "status": "research lead; not qualified",
+        "checked": "2026-12-09",
+        "presence_class": "unknown",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://sierra.ai/careers",
+        "review_result": "Reviewed hiring locations in multiple US, European and other cities; Ireland not identified on reviewed list. A job page is not an exhaustive footprint.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      },
+      {
+        "name": "Sila",
+        "hq": "United States",
+        "sector": "Clean energy and circularity",
+        "signal": "Started operations at Moses Lake silicon-anode plant in 2025; announced $300m funding in July 2026.",
+        "evidence": [
+          "https://www.silanano.com/press/press-releases/sila-opens-nations-first-automotive-scale-silicon-anode-plant-ushering-in-a-new-era-for-u-s-battery-manufacturing",
+          "https://www.silanano.com/press/press-releases/sila-secures-300-million-in-private-funding-to-ramp-gigascale-anode-manufacturing-and-strengthen-americas-technology-sovereignty",
+          "https://www.silanano.com/contact"
+        ],
+        "presence": "No Irish site verified in reviewed public sources; legal entity and activity unverified",
+        "hypothesis": "Battery-materials applications lab or European technical support before capital-intensive manufacturing",
+        "risk": "US scale-up commitments, energy and supply-chain needs",
+        "status": "research lead; not qualified",
+        "checked": "2026-12-09",
+        "presence_class": "unknown",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://www.silanano.com/contact",
+        "review_result": "Official contact page lists Alameda headquarters and Moses Lake manufacturing plant.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      },
+      {
+        "name": "Abridge",
+        "hq": "United States",
+        "sector": "MedTech and digital health",
+        "signal": "Company announced $250m Series D in February 2025 and selection for a US VA ambient AI enterprise contract in September 2026.",
+        "evidence": [
+          "https://www.abridge.com/press-release/series-d",
+          "https://www.abridge.com/press-release/va-enterprise-contract",
+          "https://www.abridge.com/life-at-abridge"
+        ],
+        "presence": "No Irish site verified in reviewed public sources; legal entity and activity unverified",
+        "hypothesis": "EU clinical AI engineering, model assurance, localisation and health-system integration",
+        "risk": "Clinical evidence, GDPR, EU AI Act and medical-device classification where applicable; procurement",
+        "status": "research lead; not qualified",
+        "checked": "2026-12-09",
+        "presence_class": "unknown",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://www.abridge.com/life-at-abridge",
+        "review_result": "Company describes San Francisco and New York builder hubs; not an exhaustive corporate footprint.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      },
+      {
+        "name": "Cellares",
+        "hq": "United States",
+        "sector": "Pharma and biopharma",
+        "signal": "Announced European Smart Factory site in Leiden in January 2026 and $327m Series D in June 2026; Reuters subsequently reported BMS ended a blood-cancer therapy partnership in August 2026.",
+        "evidence": [
+          "https://www.cellares.com/news/cellares-expands-global-smart-factory-network-with-european-headquarters-in-the-netherlands/",
+          "https://www.cellares.com/news/cellares-grows-series-d-to-327-million-with-50-million-prime-radiant-partners-investment/",
+          "https://www.reuters.com/legal/litigation/bristol-myers-ends-blood-cancer-drug-deal-with-cell-therapy-maker-cellares-2026-08-25/"
+        ],
+        "presence": "No Irish operation verified in reviewed public sources; Leiden EU HQ established as announced; registry and activity unverified",
+        "hypothesis": "Explore complementary training, validation or process development with Irish ecosystem, not a duplicate EU headquarters",
+        "risk": "Existing Dutch commitment, customer concentration and reported partnership termination",
+        "status": "conditional research lead; not qualified",
+        "checked": "2026-12-09",
+        "presence_class": "unknown",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://www.cellares.com/news/cellares-expands-global-smart-factory-network-with-european-headquarters-in-the-netherlands/",
+        "review_result": "January 2026 announcement describes Leiden lease and planned fit-out, US sites and Japan development. Operational status in Leiden not independently established.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      },
+      {
+        "name": "Fervo Energy",
+        "hq": "United States",
+        "sector": "Clean energy and circularity",
+        "signal": "SEC filing records first power at Utah Cape Station in September 2026; 2025 company announcement reported $462m Series E.",
+        "evidence": [
+          "https://www.sec.gov/Archives/edgar/data/1853868/000162828026072482/frvo-20260930.htm",
+          "https://fervoenergy.com/fervo-energy-raises-462-million-series-e-to-accelerate-geothermal-development-and-meet-surging-energy-demand-with-clean-firm-power/"
+        ],
+        "presence": "No Irish operation verified in reviewed sources; legal entity and activity unverified",
+        "hypothesis": "Research European subsurface analytics or engineering collaboration subject to geological feasibility",
+        "risk": "Geological resource, licensing, grid, capital intensity and US pipeline; do not assume project feasibility",
+        "status": "conditional research lead; not qualified",
+        "checked": "2026-12-09",
+        "presence_class": "unknown",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://ir.fervoenergy.com/news-releases/news-release-details/fervo-energy-reports-third-quarter-2026-results",
+        "review_result": "Issuer Q3 results located, direct company article retrieval failed; geographic absence not established. Reported operating loss $43.7m in Q3; growth does not equal profitability.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      },
+      {
+        "name": "Form Energy",
+        "hq": "United States",
+        "sector": "Clean energy and circularity",
+        "signal": "Issuer announced international deployment with FuturEnergy Ireland and $750m Series G in August 2026.",
+        "evidence": [
+          "https://formenergy.com/about/",
+          "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/"
+        ],
+        "presence": "Announced Irish commercial project; separate legal/operating presence check still required",
+        "hypothesis": "Potential follow-on European engineering, service or manufacturing mandate",
+        "risk": "Irish deployment already announced; do not count as first-entry prospect",
+        "status": "existing Irish project / expansion track; excluded from first-entry list",
+        "checked": "2026-12-09",
+        "presence_class": "announced_irish_project",
+        "registry_status": "CRO dataset identified; direct name/alias match not yet verified",
+        "group_status": "Immediate and ultimate legal ownership not verified",
+        "review_url": "https://formenergy.com/form-energy-and-futurenergy-ireland-announce-agreement-to-deploy-first-iron-air-battery-storage-project-in-ireland/",
+        "review_result": "Irish commercial project announced March 2026, anticipated 2029 operation. Exclude first-entry cohort; no assertion of Irish legal entity.",
+        "suitability_score": null,
+        "investment_probability": null,
+        "qualified": false
+      }
+    ],
+    "scenario": {
+      "schema_version": "0.1",
+      "as_of": "2026-12-08",
+      "status": "illustrative_planning_assumptions_not_validated_forecast",
+      "start_year": 2027,
+      "end_year": 2036,
+      "price_base_year": 2024,
+      "scope": "Republic of Ireland; IDA investment project counts and client annual capital expenditure are separate series; capex is not new FDI",
+      "historical_anchors": [
+        {
+          "metric": "IDA projects secured",
+          "period": "2024",
+          "value": 234,
+          "source": "https://www.idaireland.com/annual-reports/annual-report-2024"
+        },
+        {
+          "metric": "IDA projects secured",
+          "period": "2025",
+          "value": 323,
+          "source": "https://www.idaireland.com/latest-news/press-release/strength-and-resilience-of-fdi-propels-growth%2C-innovation%2C-and-competitiveness"
+        },
+        {
+          "metric": "IDA projects secured",
+          "period": "2026 H1",
+          "value": 190,
+          "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026"
+        },
+        {
+          "metric": "IDA client capital expenditure EUR bn",
+          "period": "2024",
+          "value": 12.8,
+          "source": "https://www.idaireland.com/latest-news/press-release/joint-committee-on-infrastructure-and-national-development-plan-delivery-opening-statement"
+        }
+      ],
+      "official_targets": {
+        "period": "2025–2029",
+        "projects": 1000,
+        "jobs": 75000,
+        "rdi_eur_bn": 7,
+        "source": "https://www.idaireland.com/ida-ireland-strategy-2025-2029"
+      },
+      "assumptions": [
+        {
+          "id": "downside",
+          "projects": 180,
+          "project_growth": 0,
+          "capex_eur_bn": 10,
+          "capex_real_growth": 0
+        },
+        {
+          "id": "base",
+          "projects": 250,
+          "project_growth": 0.015,
+          "capex_eur_bn": 13,
+          "capex_real_growth": 0.02
+        },
+        {
+          "id": "upside",
+          "projects": 320,
+          "project_growth": 0.03,
+          "capex_eur_bn": 16,
+          "capex_real_growth": 0.04
+        }
+      ],
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3
+        }
+      ],
+      "sector_allocation_status": "Illustrative allocation of total real client capex only; not observed shares, estimates of sector demand, or project count shares. Assign each project to one primary sector; cross-cutting technologies are tags. Replace with harmonised sector data before forecast publication.",
+      "sources": {
+        "strategy": "https://www.idaireland.com/ida-ireland-strategy-2025-2029",
+        "annual2024": "https://www.idaireland.com/annual-reports/annual-report-2024",
+        "annual2025": "https://www.idaireland.com/latest-news/press-release/strength-and-resilience-of-fdi-propels-growth%2C-innovation%2C-and-competitiveness",
+        "h12026": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026",
+        "capex2024": "https://www.idaireland.com/latest-news/press-release/joint-committee-on-infrastructure-and-national-development-plan-delivery-opening-statement",
+        "silicon": "https://enterprise.gov.ie/en/publications/silicon-island-a-national-semiconductor-strategy.html",
+        "energy": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/press-releases/government-publishes-large-energy-user-action-plan-leap-laying-the-foundation-for-future-investments-in-energy-intensive-sectors/",
+        "cro": "https://opendata.cro.ie/dataset/companies",
+        "croSearch": "https://cro.ie/post-registration/company-search/"
+      }
+    }
   }
 }

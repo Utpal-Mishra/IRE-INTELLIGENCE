@@ -1,6 +1,6 @@
 import json, hashlib, pathlib, urllib.request, datetime, math, sys, re, os, tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-DATASETS={"QLF01":"Labour force","NDQ01":"Housing completions","NDQ06":"Local authority housing","NDA02":"Annual housing","BPA33":"Direct investment flows","BPA34":"Direct investment positions","BPA37":"Direct investment income"}
+DATASETS={"QLF01":"Labour force","NDQ01":"Housing completions","NDQ06":"Local authority housing","NDA02":"Annual housing","BPA33":"Direct investment flows","BPA34":"Direct investment positions","BPA37":"Direct investment income","ABS03":"Annual Business Survey of Economic Impact indicators"}
 BASE="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{}/JSON-stat/2.0/en"
 def fetch(dataset="QLF01"):
     if dataset not in DATASETS: raise ValueError("Unsupported dataset")
@@ -44,7 +44,7 @@ def acquire(dataset):
     raw=fetch(dataset); d,checks=validate(raw); digest=hashlib.sha256(raw).hexdigest()
     folder=ROOT/"data"/"candidates"/dataset
     atomic(folder/(digest+".json"),raw)
-    manifest={"dataset":dataset,"publisher":"CSO","source":BASE.format(dataset),"retrieved_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_updated":d.get("updated"),"sha256":digest,"status":"schema_validated_pending_semantic_review","checks":checks,"published":False}
+    manifest={"dataset":dataset,"publisher":"DETE via PxStat" if dataset=="ABS03" else "CSO","source":BASE.format(dataset),"retrieved_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_updated":d.get("updated"),"sha256":digest,"status":"schema_validated_pending_semantic_review","checks":checks,"published":False}
     atomic(folder/"latest.json",(json.dumps(manifest,indent=2)+"\n").encode())
     return manifest
 

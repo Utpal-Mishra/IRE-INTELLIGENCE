@@ -57,4 +57,4 @@ jobs:
           curl --fail --silent --show-error --retry 5 --retry-delay 5 "$SITE" -o deployed.html
           grep -q 'IRE INTELLIGENCE' deployed.html
           curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/observations.json" -o deployed-api.json
-          python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.11.0" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"])'
+          python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.11.1" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"]) and len(d["outlook_evidence"]["projects"])==11 and len(d["outlook_evidence"]["prospects"])==7'

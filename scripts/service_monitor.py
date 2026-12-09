@@ -17,7 +17,7 @@ def validate(html,manifest,api):
     if not (d["snapshot"]==manifest["snapshot"]==api["snapshot"]): raise ValueError("Snapshot date mismatch")
     expected=[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]]
     if api["observations"]!=expected or api["sources"]!=d["sources"] or len(expected)!=manifest["observations"] or len(d["sources"])!=manifest["sources"]: raise ValueError("Evidence mismatch")
-    for k,j in (("local_authorities","authorities"),("relationships","relationships"),("group_investments","groupInvestments"),("investment_performance","performance"),("assurance","assurance")):
+    for k,j in (("local_authorities","authorities"),("relationships","relationships"),("group_investments","groupInvestments"),("investment_performance","performance"),("assurance","assurance"),("outlook_evidence","outlookEvidence")):
         if j in d and api.get(k)!=d[j]: raise ValueError("API mismatch: "+k)
     return {"release":d["version"],"snapshot":d["snapshot"],"observations":len(expected),"sources":len(d["sources"])}
 def main():
