@@ -2,6 +2,8 @@ name: Publish validated dashboard preview
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +12,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -34,9 +35,11 @@ jobs:
           if-no-files-found: ignore
       - run: mkdir -p site && cp index.html release-manifest.json site/ && cp -r api site/ && touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-24.04
     permissions:
@@ -57,4 +60,4 @@ jobs:
           curl --fail --silent --show-error --retry 5 --retry-delay 5 "$SITE" -o deployed.html
           grep -q 'IRE INTELLIGENCE' deployed.html
           curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/observations.json" -o deployed-api.json
-          python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.11.1" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"]) and len(d["outlook_evidence"]["projects"])==11 and len(d["outlook_evidence"]["prospects"])==7'
+          python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.11.1" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"]) and len(d["outlook_evidence"]["projects"])==11 and len(d["outlook_evidence"]["prospects"])==7 and len(d["investment_lifecycle"]["startups"])==7 and len(d["investment_lifecycle"]["events"])==5'

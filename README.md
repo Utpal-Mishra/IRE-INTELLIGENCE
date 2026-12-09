@@ -55,3 +55,6 @@ See [service governance and runbook](docs/PHASE_4.md). The Service assurance vie
 
 ## 9 December sprint checkpoint (v0.11.1)
 Day 1 evidence and conditional scenario preview: Investment outlook and Investor discovery views; see [execution log](docs/SPRINT_DAY_1_2026-12-09.md). Model fitting, exact sector data and registry matching remain pending.
+
+## Investment lifecycle layout (9 December 2026 candidate)
+Grouped decision-first navigation, sector timeline and opportunity explorer, investment-year filtering, indigenous startup directory, retention/exit and Brexit evidence and three-year scenario horizon. See [layout contract and implementation log](docs/INVESTMENT_LIFECYCLE_LAYOUT.md). The supplemental evidence is separate from the original 58-source core inventory, with independent source identifiers in the canonical snapshot and static API. Selected records only; no verified company-level delivery gaps, validated sector forecasts or qualified investor pipeline yet. Release remains subject to tests and deployment evidence.

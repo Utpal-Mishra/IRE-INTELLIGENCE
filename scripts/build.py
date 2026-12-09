@@ -51,6 +51,15 @@ def validate(d):
     if sum(x["share_pct"] for x in o["scenario"]["sectors"])!=100: raise ValueError("Scenario allocation")
     if len({r["name"] for r in o["prospects"]})!=7 or any(r["qualified"] or r["suitability_score"] is not None or r["investment_probability"] is not None for r in o["prospects"]): raise ValueError("Invalid Day 1 prospect claims")
     if sum(r["presence_class"]=="announced_irish_project" for r in o["prospects"])!=1: raise ValueError("Project exclusion")
+    life=d.get("lifecycle")
+    if life:
+        ls=life["sources"]
+        if any(len(s)!=4 or not s[3].startswith("https://") for s in ls.values()): raise ValueError("Lifecycle source schema")
+        for key in ("startup_years","startups","events"):
+            if any(r["source"] not in ls for r in life[key]): raise ValueError("Lifecycle source reference")
+        if life["brexit"]["source"] not in ls: raise ValueError("Brexit source reference")
+        if len({r["name"] for r in life["startups"]})!=len(life["startups"]): raise ValueError("Duplicate startup")
+        if any(r["planned"] is not None or r["actual"] is not None for r in life["events"]): raise ValueError("Unreviewed lifecycle outcome")
     return len(seen)
 def run(check=False):
     raw=DATA.read_bytes(); d=json.loads(raw); n=validate(d)
@@ -64,6 +73,7 @@ def run(check=False):
         updated=PATTERN.sub(lambda _: '<script id="dataset" type="application/json">'+payload+'</script>',html,count=1)
         HTML.write_text(updated,encoding="utf-8")
     api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"],"assurance":d["assurance"],"outlook_evidence":d["outlookEvidence"]}
+    if "lifecycle" in d: api["investment_lifecycle"]=d["lifecycle"]
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
         if json.loads(api_path.read_text(encoding="utf-8"))!=api: raise ValueError("Static API snapshot mismatch")
