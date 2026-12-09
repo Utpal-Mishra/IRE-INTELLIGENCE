@@ -58,3 +58,6 @@ Day 1 evidence and conditional scenario preview: Investment outlook and Investor
 
 ## Investment lifecycle layout (9 December 2026 candidate)
 Grouped decision-first navigation, sector timeline and opportunity explorer, investment-year filtering, indigenous startup directory, retention/exit and Brexit evidence and three-year scenario horizon. See [layout contract and implementation log](docs/INVESTMENT_LIFECYCLE_LAYOUT.md). The supplemental evidence is separate from the original 58-source core inventory, with independent source identifiers in the canonical snapshot and static API. Selected records only; no verified company-level delivery gaps, validated sector forecasts or qualified investor pipeline yet. Release remains subject to tests and deployment evidence.
+
+## Sector allocation lab (9 December 2026)
+Conditional 3/5/10-year capital target optimiser with scenario baseline, editable headroom and return preference indices, explicit numerical weights, minimum-sector and diversified paths, shortfall disclosure, annual schedules and JSON export. See [allocation methodology](docs/SECTOR_ALLOCATION.md). Uses assumed capex shares and neutral return defaults; not measured sector ROI, new FDI or validated forecasts. No canonical historical data modified.
