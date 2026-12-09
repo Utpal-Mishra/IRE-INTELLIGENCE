@@ -24,7 +24,7 @@ test('dashboard navigation, filters, calculations and exports',async({page})=>{
 });
 test('mobile viewport does not cause horizontal page overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:8000/');
- for(const name of ['Overview','Public explorer','National development','Investment','Irish startups','Retention & Brexit','Investment performance','Investment outlook','Investor discovery','Sectors','Regions & partners','Policy','Strategy lab','Foresight','Research hub','Evidence','Data status','Service assurance']){
+ for(const name of ['Overview','Public explorer','National development','Investment','Irish startups','Retention & Brexit','Investment performance','Investment outlook','Sector allocation','Investor discovery','Sectors','Regions & partners','Policy','Strategy lab','Foresight','Research hub','Evidence','Data status','Service assurance']){
  await page.getByRole('button',{name,exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  }
@@ -41,3 +41,24 @@ test('Service assurance source inventory, filters and correction route',async({p
 test('Day 1 outlook and prospect evidence',async({page})=>{await page.goto('http://127.0.0.1:8000/');await page.getByRole('button',{name:'Investment outlook',exact:true}).click();await expect(page.locator('#outlook-results')).toContainText('1,288 projects');await page.locator('#outlook-horizon').selectOption('10');await expect(page.locator('#outlook-results')).toContainText('2,675 projects');await page.getByRole('button',{name:'Investor discovery',exact:true}).click();await page.locator('#prospect-status').selectOption('unknown');await expect(page.locator('#prospect-results')).toContainText('6 research records');await page.locator('#prospect-status').selectOption('announced_irish_project');await expect(page.locator('#prospect-results')).toContainText('Form Energy');const dl=page.waitForEvent('download');await page.locator('#prospect-export').click();expect((await dl).suggestedFilename()).toBe('ire-prospect-screening.json');});
 
  test('Investment lifecycle navigation, year filters, sector timeline, startups, exits and 3-year horizon',async({page})=>{await page.goto('http://127.0.0.1:8000/');await expect(page.getByRole('group',{name:'Investment lifecycle'})).toBeVisible();await page.locator('#journey-0').click();await page.locator('#case-year').selectOption('2023');await expect(page.locator('#cases')).toContainText('1 selected records');await page.getByRole('button',{name:'Sectors',exact:true}).click();await page.locator('#industry-sector').selectOption('Financial services');await expect(page.locator('#industry-results')).toContainText('Barclays');await page.getByRole('button',{name:'Irish startups',exact:true}).click();await page.locator('#startup-sector').selectOption('Financial services');await expect(page.locator('#startup-results')).toContainText('Blip Payments');await page.getByRole('button',{name:'Retention & Brexit',exact:true}).click();await page.locator('#ret-kind').selectOption('Retail exit / migration');await expect(page.locator('#ret-results')).toContainText('2 documented event records');await expect(page.locator('#ret-results')).toContainText('Unassessed');await page.getByRole('button',{name:'Investment outlook',exact:true}).click();await page.locator('#outlook-horizon').selectOption('3');await expect(page.locator('#outlook-results')).toContainText('2029');await expect(page.locator('#outlook-results')).not.toContainText('2030');});
+
+test('Sector allocation target, constraints, horizons and export',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await page.getByRole('button',{name:'Investment outlook',exact:true}).click();
+ await page.locator('#go-allocation').click();
+ await expect(page.locator('#alloc-results')).toContainText('€13.53bn');
+ await expect(page.locator('#alloc-results')).toContainText('2 active sectors');
+ await page.locator('#alloc-horizon').selectOption('10');
+ await expect(page.locator('#alloc-results')).toContainText('2036');
+ await page.locator('#alloc-growth').fill('200');
+ await expect(page.locator('#alloc-results')).toContainText('Target not met');
+ await page.locator('#alloc-growth').fill('0');
+ await expect(page.locator('#alloc-results')).toContainText('0 active sectors');
+ await page.locator('#alloc-growth').fill('-1');
+ await expect(page.locator('#alloc-results')).toContainText('valid numeric assumptions');
+ await expect(page.locator('#alloc-export')).toBeDisabled();
+ await page.locator('#alloc-reset').click();
+ await expect(page.locator('#alloc-results')).toContainText('€13.53bn');
+ const dl=page.waitForEvent('download');await page.locator('#alloc-export').click();expect((await dl).suggestedFilename()).toBe('ire-sector-allocation.json');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
