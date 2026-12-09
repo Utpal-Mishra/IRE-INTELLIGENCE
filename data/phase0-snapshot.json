@@ -5039,5 +5039,236 @@
         "croSearch": "https://cro.ie/post-registration/company-search/"
       }
     }
+  },
+  "lifecycle": {
+    "schema_version": "1.0",
+    "reviewed_on": "2026-12-09",
+    "coverage": "Selected public evidence, not a comprehensive investment, startup or exit register. Core national snapshot remains dated 2026-12-08.",
+    "sources": {
+      "ei24": [
+        "Enterprise Ireland",
+        "2024 startup results",
+        "2025",
+        "https://www.enterprise-ireland.com/en/news/27-6-million-invested-start-ups-in-2024"
+      ],
+      "ei25": [
+        "Enterprise Ireland",
+        "2025 startup results",
+        "2026-05-07",
+        "https://www.enterprise-ireland.com/en/news/over-32-million-invested-in-irish-startups-in-2025"
+      ],
+      "eiNov": [
+        "Enterprise Ireland",
+        "November 2024 startup approvals",
+        "2024-12-20",
+        "https://www.enterprise-ireland.com/en/news/enterprise-ireland-approves-3-5-million-in-investment"
+      ],
+      "lanua": [
+        "Enterprise Ireland",
+        "LaNua Medical seed funding",
+        "2024",
+        "https://www.enterprise-ireland.com/en/news/lanua-medical-lands-6-million-to-accelerate-development"
+      ],
+      "better": [
+        "Enterprise Ireland",
+        "Better Futures funding announcement",
+        "2026-05-20",
+        "https://www.enterprise-ireland.com/en/news/better-futures-secures-600k-in-funding"
+      ],
+      "cbiBrexit": [
+        "Central Bank of Ireland",
+        "Insurance Ireland briefing",
+        "2019-09-27",
+        "https://www.centralbank.ie/news/article/speech-ed-sibley-insurance-ireland-breakfast-briefing-27-septembrer-2019"
+      ],
+      "cbiExit": [
+        "Central Bank of Ireland",
+        "Account migration statistics",
+        "2023",
+        "https://www.centralbank.ie/statistics/data-and-analysis/credit-and-banking-statistics/account-migration-statistics"
+      ],
+      "cbiUlster": [
+        "Central Bank of Ireland",
+        "Ulster Bank withdrawal announcement",
+        "2021-02-19",
+        "https://www.centralbank.ie/news/article/press-release-statement-central-bank-of-ireland-19-february-2021"
+      ],
+      "rteBrexit": [
+        "RTÉ",
+        "Brexit authorisations and EU headquarters",
+        "2019-09-03",
+        "https://www.rte.ie/news/business/2019/0903/1073477-central-bank-on-brexit-approvals/"
+      ]
+    },
+    "startup_years": [
+      {
+        "year": 2024,
+        "supported": 157,
+        "funding_eur_m": 27.6,
+        "hpsu": null,
+        "source": "ei24"
+      },
+      {
+        "year": 2025,
+        "supported": 198,
+        "funding_eur_m": 32.9,
+        "hpsu": 90,
+        "source": "ei25"
+      }
+    ],
+    "startups": [
+      {
+        "name": "LaNua Medical",
+        "sector": "Health & Life Sciences",
+        "period": "2024",
+        "milestone": "UCD spin-out; announced €6m seed round",
+        "source": "lanua"
+      },
+      {
+        "name": "Better Futures",
+        "sector": "AI & Digitalisation",
+        "period": "2026-05-20",
+        "milestone": "Announced €600k funding for regulated engineering documentation automation",
+        "source": "better"
+      },
+      {
+        "name": "VoiceTune AI",
+        "sector": "AI & Digitalisation",
+        "period": "2024-11",
+        "milestone": "Startup funding approval; research spin-out in speech technology",
+        "source": "eiNov"
+      },
+      {
+        "name": "Blip Payments",
+        "sector": "Financial services",
+        "period": "2024-11",
+        "milestone": "Startup funding approval; merchant payments technology",
+        "source": "eiNov"
+      },
+      {
+        "name": "TrojanTrack",
+        "sector": "Agritech & food",
+        "period": "2024-11",
+        "milestone": "Startup funding approval; equine video biomechanics",
+        "source": "eiNov"
+      },
+      {
+        "name": "QuizWizards",
+        "sector": "AI & Digitalisation",
+        "period": "2024-11",
+        "milestone": "Startup funding approval; Laois and New York bases reported",
+        "source": "eiNov"
+      },
+      {
+        "name": "ValueAI (Margins AI)",
+        "sector": "AI & Digitalisation",
+        "period": "2024-11",
+        "milestone": "Startup funding approval; TU Dublin spin-out in pricing analytics",
+        "source": "eiNov"
+      }
+    ],
+    "events": [
+      {
+        "name": "Barclays",
+        "sector": "Financial services",
+        "period": "2019-09",
+        "kind": "Brexit-related expansion",
+        "scope": "EU banking hub in Dublin reported; no claim of a first Irish presence",
+        "source": "rteBrexit",
+        "planned": null,
+        "actual": null
+      },
+      {
+        "name": "Bank of America",
+        "sector": "Financial services",
+        "period": "2019-09",
+        "kind": "Brexit-related expansion",
+        "scope": "EU headquarters in Dublin reported; no claim of a first Irish presence",
+        "source": "rteBrexit",
+        "planned": null,
+        "actual": null
+      },
+      {
+        "name": "Ulster Bank Ireland",
+        "sector": "Financial services",
+        "period": "2021-02-19",
+        "kind": "Withdrawal announced",
+        "scope": "Irish retail banking withdrawal decision; not attributed to Brexit",
+        "source": "cbiUlster",
+        "planned": null,
+        "actual": null
+      },
+      {
+        "name": "Ulster Bank Ireland",
+        "sector": "Financial services",
+        "period": "2023",
+        "kind": "Retail exit / migration",
+        "scope": "Account migration monitored by Central Bank; not a statement that all legal entities ceased",
+        "source": "cbiExit",
+        "planned": null,
+        "actual": null
+      },
+      {
+        "name": "KBC Bank Ireland",
+        "sector": "Financial services",
+        "period": "2023",
+        "kind": "Retail exit / migration",
+        "scope": "Account migration monitored by Central Bank; not attributed to Brexit",
+        "source": "cbiExit",
+        "planned": null,
+        "actual": null
+      }
+    ],
+    "brexit": {
+      "period": "2019-09-27",
+      "authorisations_note": "More than 100 firms newly authorised or approved to expand significantly as a result of Brexit, reported by the Central Bank in September 2019. Not a count of new FDI projects, jobs or realised investment.",
+      "source": "cbiBrexit",
+      "opportunities": [
+        "RegTech and supervisory reporting",
+        "Cybersecurity and operational resilience",
+        "Cross-border fund services and payments",
+        "Insurance analytics and risk modelling",
+        "UK–Ireland research and enterprise partnerships"
+      ],
+      "constraints": "Regulatory substance, authorisation, skills, housing and capacity; compare EU alternatives. No causal link assumed between Brexit and unrelated exits."
+    },
+    "sector_directions": [
+      [
+        "AI & Digitalisation",
+        "Applied AI, cybersecurity and enterprise productivity",
+        "Skills, compute and governance"
+      ],
+      [
+        "Semiconductors",
+        "Design, photonics, advanced packaging and power electronics",
+        "Water, energy, specialist engineers and facilities"
+      ],
+      [
+        "Health & Life Sciences",
+        "Bioprocessing, medtech and digital health R&D",
+        "Validation, regulation and manufacturing capacity"
+      ],
+      [
+        "Sustainability",
+        "Industrial efficiency, clean technologies and circularity",
+        "Grid, water, planning and measurable outcomes"
+      ],
+      [
+        "Financial services",
+        "RegTech, funds, payments, risk analytics and UK–EU functions",
+        "Authorisation, substance and skills"
+      ],
+      [
+        "Engineering & manufacturing",
+        "Industrial automation, robotics and advanced manufacturing",
+        "Sites, energy, talent and supplier readiness"
+      ],
+      [
+        "Agritech & food",
+        "Precision agriculture, food innovation and bioeconomy",
+        "Pilot validation, supply chains and export access"
+      ]
+    ],
+    "outcome_rules": "Only compare the same metric, unit, scope and target due date against a sourced actual. Missing actuals are unassessed, not failed. No company-level underperformance conclusion in this seed."
   }
 }
