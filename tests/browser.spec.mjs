@@ -69,3 +69,28 @@ test('Sector allocation target, constraints, horizons and export',async({page})=
  const dl=page.waitForEvent('download');await page.locator('#alloc-export').click();expect((await dl).suggestedFilename()).toBe('ire-sector-allocation.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await page.screenshot({path:'test-results/sector-allocation-mobile.png',fullPage:true});
 });
+
+test('Annual investment impact explorer, filters, gaps and CSV',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await page.getByRole('button',{name:'Investment performance',exact:true}).click();
+ await expect(page.locator('#impact-result')).toContainText('2017 = 100');
+ await expect(page.locator('#impact-result svg')).toHaveCount(1);
+ await page.locator('#impact-factor').selectOption('development');
+ await expect(page.locator('#impact-result')).toContainText('2015 = 100');
+ await page.locator('#impact-invest').selectOption('fdi');
+ await expect(page.locator('#impact-result')).toContainText('signed values');
+ await expect(page.locator('#impact-result svg')).toHaveCount(2);
+ await page.locator('#impact-invest').selectOption('capex');
+ await page.locator('#impact-factor').selectOption('innovation');
+ await expect(page.locator('#impact-result')).toContainText('2023 = 100');
+ await page.locator('#impact-result summary').click();
+ await expect(page.locator('#impact-result')).toContainText('Not reported');
+ await page.locator('#impact-start').fill('2025');await page.locator('#impact-end').fill('2024');
+ await expect(page.locator('#impact-export')).toBeDisabled();
+ await page.locator('#impact-reset').click();
+ const dl=page.waitForEvent('download');await page.locator('#impact-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-impact.csv');
+ await page.screenshot({path:'test-results/investment-impact-desktop.png',fullPage:true});
+ await page.getByRole('button',{name:'Investment outlook',exact:true}).click();
+ await expect(page.locator('#impact-result')).toContainText('2017 = 100');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
