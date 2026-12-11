@@ -61,3 +61,6 @@ Grouped decision-first navigation, sector timeline and opportunity explorer, inv
 
 ## Sector allocation lab (9 December 2026)
 Conditional 3/5/10-year capital target optimiser with scenario baseline, editable headroom and return preference indices, explicit numerical weights, minimum-sector and diversified paths, shortfall disclosure, annual schedules and JSON export. See [allocation methodology](docs/SECTOR_ALLOCATION.md). Uses assumed capex shares and neutral return defaults; not measured sector ROI, new FDI or validated forecasts. No canonical historical data modified.
+
+## Annual investment impact explorer (11 December 2026)
+Investment Performance and Investment Outlook now include historical annual grouped bars, investment measure (projects, client capex or signed net inward FDI), ten outcome filters, indexed common-year comparison or separate native-unit panels, date range, coverage counts, source table and CSV. Default is projects versus IDA employment for coverage. Missing years remain blank; signed series fall back to raw scales. No causal inference or forecasts. See docs/INVESTMENT_IMPACT.md.
