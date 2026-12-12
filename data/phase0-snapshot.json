@@ -5313,6 +5313,205 @@
         "Release readiness register, monitored CI/CD",
         "Formal owner acceptance, independent review, rollback drill, funding/pilots"
       ]
+    ],
+    "count_benchmark": {
+      "status": "historical benchmark only; not a validated forecast",
+      "measure": "Annual IDA secured project count",
+      "trainingYears": [
+        2015,
+        2019
+      ],
+      "validationYears": [
+        2020,
+        2024
+      ],
+      "holdoutYear": 2025,
+      "selected": "Trailing 3-year mean",
+      "results": [
+        {
+          "name": "Last year",
+          "model": 0,
+          "rows": [
+            {
+              "year": 2020,
+              "actual": 246,
+              "predicted": 250,
+              "error": 4
+            },
+            {
+              "year": 2021,
+              "actual": 249,
+              "predicted": 246,
+              "error": -3
+            },
+            {
+              "year": 2022,
+              "actual": 242,
+              "predicted": 249,
+              "error": 7
+            },
+            {
+              "year": 2023,
+              "actual": 248,
+              "predicted": 242,
+              "error": -6
+            },
+            {
+              "year": 2024,
+              "actual": 234,
+              "predicted": 248,
+              "error": 14
+            }
+          ],
+          "mae": 6.8,
+          "rmse": 7.8230428862431785,
+          "bias": 3.2,
+          "holdout": {
+            "year": 2025,
+            "actual": 323,
+            "predicted": 234,
+            "error": -89
+          },
+          "mase": 0.3358024691358025
+        },
+        {
+          "name": "Trailing 3-year mean",
+          "model": 1,
+          "rows": [
+            {
+              "year": 2020,
+              "actual": 246,
+              "predicted": 250.66666666666666,
+              "error": 4.666666666666657
+            },
+            {
+              "year": 2021,
+              "actual": 249,
+              "predicted": 253.66666666666666,
+              "error": 4.666666666666657
+            },
+            {
+              "year": 2022,
+              "actual": 242,
+              "predicted": 248.33333333333334,
+              "error": 6.333333333333343
+            },
+            {
+              "year": 2023,
+              "actual": 248,
+              "predicted": 245.66666666666666,
+              "error": -2.333333333333343
+            },
+            {
+              "year": 2024,
+              "actual": 234,
+              "predicted": 246.33333333333334,
+              "error": 12.333333333333343
+            }
+          ],
+          "mae": 6.066666666666668,
+          "rmse": 6.945822085573779,
+          "bias": 5.133333333333331,
+          "holdout": {
+            "year": 2025,
+            "actual": 323,
+            "predicted": 241.33333333333334,
+            "error": -81.66666666666666
+          },
+          "mase": 0.2995884773662552
+        },
+        {
+          "name": "3-year drift",
+          "model": 2,
+          "rows": [
+            {
+              "year": 2020,
+              "actual": 246,
+              "predicted": 252,
+              "error": 6
+            },
+            {
+              "year": 2021,
+              "actual": 249,
+              "predicted": 249,
+              "error": 0
+            },
+            {
+              "year": 2022,
+              "actual": 242,
+              "predicted": 243.66666666666666,
+              "error": 1.6666666666666572
+            },
+            {
+              "year": 2023,
+              "actual": 248,
+              "predicted": 239.33333333333334,
+              "error": -8.666666666666657
+            },
+            {
+              "year": 2024,
+              "actual": 234,
+              "predicted": 248.66666666666666,
+              "error": 14.666666666666657
+            }
+          ],
+          "mae": 6.199999999999994,
+          "rmse": 8.111719916269294,
+          "bias": 2.7333333333333316,
+          "holdout": {
+            "year": 2025,
+            "actual": 323,
+            "predicted": 229,
+            "error": -94
+          },
+          "mase": 0.3061728395061725
+        }
+      ],
+      "benchmarkYear": 2026,
+      "benchmark": 268.3333333333333,
+      "capexForecast": null,
+      "sectorForecast": null,
+      "notes": "Original release vintages; small sample, structural changes and 2026 H1 excluded. Select on 2020–24 only; 2025 is independent of model selection. Benchmark ignores 2026 H1 and is not an official forecast. MASE uses initial training naive error scale."
+    },
+    "sector_evidence": {
+      "source": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/february/202602122.html",
+      "release_date": "2026-02-12",
+      "period": 2025,
+      "scope": "Agency-client firms, Irish and foreign-owned combined; official AES sector categories; not IDA-only and not the seven allocation sectors",
+      "rows": [
+        {
+          "name": "Medical devices",
+          "jobs": 47112,
+          "growth_pct": 3.3
+        },
+        {
+          "name": "Financial services",
+          "jobs": 43282,
+          "growth_pct": 2.7
+        },
+        {
+          "name": "Chemicals",
+          "jobs": 47771,
+          "growth_pct": 4.4
+        }
+      ]
+    },
+    "acquisition_sources": [
+      {
+        "name": "ABSEI 2024 foreign-owned",
+        "url": "https://www.enterprise.gov.ie/en/publications/publication-files/absei-2000-2024-foreign-owned.csv",
+        "status": "Official link verified; direct retrieval unsuccessful in authoring session; candidate ingestion pending"
+      },
+      {
+        "name": "ABSEI table dictionary",
+        "url": "https://www.enterprise.gov.ie/en/publications/publication-files/absei-2000-2024-list-of-tables.csv",
+        "status": "Official link verified; direct retrieval unsuccessful in authoring session; candidate ingestion pending"
+      },
+      {
+        "name": "AES 2025 foreign firms",
+        "url": "https://enterprise.gov.ie/en/publications/publication-files/aes-2016-2025-appendix-tables-foreign-firms.csv",
+        "status": "Official link verified; direct retrieval unsuccessful in authoring session; candidate ingestion pending"
+      }
     ]
   }
 }
