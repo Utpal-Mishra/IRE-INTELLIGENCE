@@ -63,6 +63,18 @@ def validate(d):
     if "alphaCandidate" in d:
         a=d["alphaCandidate"]
         if a["status"]!="technical_candidate_not_formal_alpha" or len(a["workstreams"])!=7: raise ValueError("Alpha gate metadata")
+        b=a["count_benchmark"]
+        v=[r["value"] for r in o["projects"]]
+        for r in b["results"]:
+            k=r["model"]
+            def predict(h):
+                return max(0,h[-1] if k==0 else sum(h[-3:])/3 if k==1 else h[-1]+(h[-1]-h[-4])/3)
+            for i,row in enumerate(r["rows"],5):
+                if row["year"]!=o["projects"][i]["year"] or row["actual"]!=v[i] or abs(row["predicted"]-predict(v[:i]))>1e-8: raise ValueError("Model rolling validation mismatch")
+            if r["holdout"]["year"]!=2025 or r["holdout"]["actual"]!=v[-1] or abs(r["holdout"]["predicted"]-predict(v[:-1]))>1e-8: raise ValueError("Model holdout mismatch")
+            if abs(r["mae"]-sum(abs(x["predicted"]-x["actual"]) for x in r["rows"])/len(r["rows"]))>1e-8: raise ValueError("Model MAE mismatch")
+        if b["selected"]!=min(b["results"],key=lambda r:(r["mae"],r["model"]))["name"] or b["capexForecast"] is not None or b["sectorForecast"] is not None: raise ValueError("Model selection / abstention")
+        if len(a["sector_evidence"]["rows"])!=3 or not a["sector_evidence"]["source"].startswith("https://"): raise ValueError("Sector evidence contract")
     return len(seen)
 def run(check=False):
     raw=DATA.read_bytes(); d=json.loads(raw); n=validate(d)
