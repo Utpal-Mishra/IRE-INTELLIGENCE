@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "snapshot": "2026-12-08",
-  "release": "0.11.1",
+  "release": "0.12.0",
   "observations": [
     {
       "id": "gni",
@@ -5097,5 +5097,49 @@
       ]
     ],
     "outcome_rules": "Only compare the same metric, unit, scope and target due date against a sourced actual. Missing actuals are unassessed, not failed. No company-level underperformance conclusion in this seed."
+  },
+  "alpha_candidate": {
+    "reviewed": "2026-12-12",
+    "status": "technical_candidate_not_formal_alpha",
+    "previous_release": "0.11.1",
+    "previous_commit": "5e3805573102b31586058b374c2ecf006dfcb47f",
+    "previous_deployment_run": 48780615535,
+    "workstreams": [
+      [
+        "Historical investment & impact",
+        "Annual charts, filters, source exports, descriptive intensity",
+        "Sector data harmonisation and causal evaluation"
+      ],
+      [
+        "Forecasting & allocation",
+        "Rolling count backtest, held-out 2025, constrained sector scenarios",
+        "Validated capex/sector models and capacity estimates"
+      ],
+      [
+        "Investor discovery",
+        "Evidence register and gated user worksheet",
+        "Registry/group verification, wider qualified pipeline"
+      ],
+      [
+        "Client transformation",
+        "Stage-based readiness worksheet, export",
+        "Independent client evidence, approval and pilot"
+      ],
+      [
+        "National development & policy",
+        "Existing national/31 authority indicators, policy catalogue, research",
+        "Broader regional coverage, comparable infrastructure and outcome evidence"
+      ],
+      [
+        "Data operations & API",
+        "Existing candidate acquisition, release parity, supplemental source inventory",
+        "Scheduled acquisition/review, full rights audit and independent QA"
+      ],
+      [
+        "Public Alpha & long-term service",
+        "Release readiness register, monitored CI/CD",
+        "Formal owner acceptance, independent review, rollback drill, funding/pilots"
+      ]
+    ]
   }
 }
