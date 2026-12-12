@@ -1,6 +1,11 @@
 name: Acquire enterprise survey candidates
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/acquire_enterprise_surveys.py'
+      - '.github/workflows/enterprise-survey-candidates.yml'
   schedule:
     - cron: '15 8 * * 1'
 permissions:
