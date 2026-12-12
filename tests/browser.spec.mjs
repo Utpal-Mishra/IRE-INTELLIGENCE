@@ -94,3 +94,22 @@ test('Annual investment impact explorer, filters, gaps and CSV',async({page})=>{
  await expect(page.locator('#impact-result')).toContainText('2017 = 100');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('Alpha candidate model benchmark, gated assessment and release evidence',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await page.getByRole('button',{name:'Investment outlook',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'National investment model benchmark'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'2025 untouched holdout'})).toBeVisible();
+ await page.getByRole('button',{name:'Investor discovery',exact:true}).click();
+ await expect(page.locator('#pa-result')).toContainText('Score withheld');
+ for(let i=0;i<8;i++)await page.locator('#pa-rate-'+i).selectOption('4');
+ await page.locator('#pa-evidence').selectOption('reviewed');await page.locator('#pa-gate').selectOption('pass');
+ await expect(page.locator('#pa-result')).toContainText('80/100');await expect(page.locator('#pa-result')).toContainText('Remains unqualified');
+ await page.getByRole('button',{name:'Strategy lab',exact:true}).click();
+ await page.locator('#transform-stage-0').selectOption('2');
+ await expect(page.locator('#transform-result')).toContainText('1 / 5');
+ await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
+ await page.getByRole('button',{name:'Service assurance',exact:true}).click();await expect(page.getByRole('heading',{name:'Release readiness · v0.12.0'})).toBeVisible();
+ await page.getByRole('button',{name:'Investment performance',exact:true}).click();await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
