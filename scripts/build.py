@@ -60,7 +60,33 @@ def validate(d):
         if life["brexit"]["source"] not in ls: raise ValueError("Brexit source reference")
         if len({r["name"] for r in life["startups"]})!=len(life["startups"]): raise ValueError("Duplicate startup")
         if any(r["planned"] is not None or r["actual"] is not None for r in life["events"]): raise ValueError("Unreviewed lifecycle outcome")
+    if "alphaCandidate" in d:
+        a=d["alphaCandidate"]
+        if a["status"]!="technical_candidate_not_formal_alpha" or len(a["workstreams"])!=7: raise ValueError("Alpha gate metadata")
+        b=a["count_benchmark"]
+        v=[r["value"] for r in o["projects"]]
+        for r in b["results"]:
+            k=r["model"]
+            def predict(h):
+                return max(0,h[-1] if k==0 else sum(h[-3:])/3 if k==1 else h[-1]+(h[-1]-h[-4])/3)
+            for i,row in enumerate(r["rows"],5):
+                if row["year"]!=o["projects"][i]["year"] or row["actual"]!=v[i] or abs(row["predicted"]-predict(v[:i]))>1e-8: raise ValueError("Model rolling validation mismatch")
+            if r["holdout"]["year"]!=2025 or r["holdout"]["actual"]!=v[-1] or abs(r["holdout"]["predicted"]-predict(v[:-1]))>1e-8: raise ValueError("Model holdout mismatch")
+            if abs(r["mae"]-sum(abs(x["predicted"]-x["actual"]) for x in r["rows"])/len(r["rows"]))>1e-8: raise ValueError("Model MAE mismatch")
+        if b["selected"]!=min(b["results"],key=lambda r:(r["mae"],r["model"]))["name"] or b["capexForecast"] is not None or b["sectorForecast"] is not None: raise ValueError("Model selection / abstention")
+        if len(a["sector_evidence"]["rows"])!=3 or not a["sector_evidence"]["source"].startswith("https://"): raise ValueError("Sector evidence contract")
     return len(seen)
+def derived_endpoints(d):
+    o=d['outlookEvidence']
+    s=o["scenario"]
+    scenarios=[]
+    for a in s["assumptions"]:
+        for n in (3,5,10):
+            annual=[dict(year=2027+i,projects=math.floor(a["projects"]*(1+a["project_growth"])**i+0.5),capex_eur_bn=round(a["capex_eur_bn"]*(1+a["capex_real_growth"])**i,6)) for i in range(n)]
+            total=sum(r["capex_eur_bn"] for r in annual)
+            scenarios.append(dict(scenario=a["id"],horizon=n,annual=annual,projects=sum(r["projects"] for r in annual),capex_eur_bn=round(total,6),sectors=[dict(name=x["name"],share_pct=x["share_pct"],capex_eur_bn=round(total*x["share_pct"]/100,6)) for x in s["sectors"]]))
+    return {"forecast.json":dict(schema_version="1.0",release=d["version"],snapshot=d["snapshot"],status="conditional_scenarios_not_validated_forecast",assumptions=s,project_count_benchmark=d["alphaCandidate"]["count_benchmark"],coverage=o["coverage"],scenarios=scenarios),
+            "prospects.json":dict(schema_version="1.0",release=d["version"],snapshot=d["snapshot"],status="research_only_no_qualified_investor_pipeline",records=o["prospects"])}
 def run(check=False):
     raw=DATA.read_bytes(); d=json.loads(raw); n=validate(d)
     html=HTML.read_text(encoding="utf-8")
@@ -74,11 +100,18 @@ def run(check=False):
         HTML.write_text(updated,encoding="utf-8")
     api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"],"assurance":d["assurance"],"outlook_evidence":d["outlookEvidence"]}
     if "lifecycle" in d: api["investment_lifecycle"]=d["lifecycle"]
+    if "alphaCandidate" in d: api["alpha_candidate"]=d["alphaCandidate"]
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
         if json.loads(api_path.read_text(encoding="utf-8"))!=api: raise ValueError("Static API snapshot mismatch")
     else:
         api_path.parent.mkdir(parents=True,exist_ok=True); api_path.write_text(json.dumps(api,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if "alphaCandidate" in d:
+        for name,payload in derived_endpoints(d).items():
+            target=ROOT/"api"/"v1"/name
+            if check:
+                if json.loads(target.read_text(encoding="utf-8"))!=payload: raise ValueError("Derived endpoint mismatch "+name)
+            else: target.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     manifest={"version":d.get("version"),"snapshot":d.get("snapshot"),"observations":n,"sources":len(d["sources"]),"snapshot_sha256":hashlib.sha256(raw).hexdigest(),"html_sha256":hashlib.sha256(HTML.read_bytes()).hexdigest(),"validation":"schema_and_reconciliation_passed","release_status":"preview_candidate"}
     print(json.dumps(manifest,indent=2))
 if __name__=="__main__":

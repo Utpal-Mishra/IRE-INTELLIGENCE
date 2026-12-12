@@ -59,5 +59,12 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 5 --retry-delay 5 "$SITE" -o deployed.html
           grep -q 'IRE INTELLIGENCE' deployed.html
+          grep -q 'National investment model benchmark' deployed.html
+          grep -q 'Client transformation assessment' deployed.html
           curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/observations.json" -o deployed-api.json
-          python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.11.1" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"]) and len(d["outlook_evidence"]["projects"])==11 and len(d["outlook_evidence"]["prospects"])==7 and len(d["investment_lifecycle"]["startups"])==7 and len(d["investment_lifecycle"]["events"])==5'
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/release-manifest.json" -o deployed-manifest.json
+          python -c 'import hashlib,json; m=json.load(open("deployed-manifest.json")); assert hashlib.sha256(open("deployed.html","rb").read()).hexdigest()==m["html_sha256"] and m["version"]=="0.12.0"'
+          python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.12.0" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"]) and len(d["outlook_evidence"]["projects"])==11 and len(d["outlook_evidence"]["prospects"])==7 and len(d["investment_lifecycle"]["startups"])==7 and len(d["investment_lifecycle"]["events"])==5 and d["alpha_candidate"]["status"]=="technical_candidate_not_formal_alpha"'
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/forecast.json" -o deployed-forecast.json
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/prospects.json" -o deployed-prospects.json
+          python -c 'import json; d=json.load(open("deployed-api.json")); f=json.load(open("deployed-forecast.json")); p=json.load(open("deployed-prospects.json")); assert f["release"]==p["release"]==d["release"] and len(f["scenarios"])==9 and f["project_count_benchmark"]==d["alpha_candidate"]["count_benchmark"] and p["records"]==d["outlook_evidence"]["prospects"]'
