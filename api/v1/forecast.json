@@ -1,0 +1,1005 @@
+{
+  "schema_version": "1.0",
+  "release": "0.12.0",
+  "snapshot": "2026-12-08",
+  "status": "conditional_scenarios_not_validated_forecast",
+  "assumptions": {
+    "schema_version": "0.1",
+    "as_of": "2026-12-08",
+    "status": "illustrative_planning_assumptions_not_validated_forecast",
+    "start_year": 2027,
+    "end_year": 2036,
+    "price_base_year": 2024,
+    "scope": "Republic of Ireland; IDA investment project counts and client annual capital expenditure are separate series; capex is not new FDI",
+    "historical_anchors": [
+      {
+        "metric": "IDA projects secured",
+        "period": "2024",
+        "value": 234,
+        "source": "https://www.idaireland.com/annual-reports/annual-report-2024"
+      },
+      {
+        "metric": "IDA projects secured",
+        "period": "2025",
+        "value": 323,
+        "source": "https://www.idaireland.com/latest-news/press-release/strength-and-resilience-of-fdi-propels-growth%2C-innovation%2C-and-competitiveness"
+      },
+      {
+        "metric": "IDA projects secured",
+        "period": "2026 H1",
+        "value": 190,
+        "source": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026"
+      },
+      {
+        "metric": "IDA client capital expenditure EUR bn",
+        "period": "2024",
+        "value": 12.8,
+        "source": "https://www.idaireland.com/latest-news/press-release/joint-committee-on-infrastructure-and-national-development-plan-delivery-opening-statement"
+      }
+    ],
+    "official_targets": {
+      "period": "2025–2029",
+      "projects": 1000,
+      "jobs": 75000,
+      "rdi_eur_bn": 7,
+      "source": "https://www.idaireland.com/ida-ireland-strategy-2025-2029"
+    },
+    "assumptions": [
+      {
+        "id": "downside",
+        "projects": 180,
+        "project_growth": 0,
+        "capex_eur_bn": 10,
+        "capex_real_growth": 0
+      },
+      {
+        "id": "base",
+        "projects": 250,
+        "project_growth": 0.015,
+        "capex_eur_bn": 13,
+        "capex_real_growth": 0.02
+      },
+      {
+        "id": "upside",
+        "projects": 320,
+        "project_growth": 0.03,
+        "capex_eur_bn": 16,
+        "capex_real_growth": 0.04
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Pharma and biopharma",
+        "share_pct": 25
+      },
+      {
+        "name": "Semiconductors and photonics",
+        "share_pct": 25
+      },
+      {
+        "name": "AI, digital and cybersecurity",
+        "share_pct": 18
+      },
+      {
+        "name": "MedTech and digital health",
+        "share_pct": 12
+      },
+      {
+        "name": "Engineering and advanced manufacturing",
+        "share_pct": 10
+      },
+      {
+        "name": "Clean energy and circularity",
+        "share_pct": 7
+      },
+      {
+        "name": "Finance and other services",
+        "share_pct": 3
+      }
+    ],
+    "sector_allocation_status": "Illustrative allocation of total real client capex only; not observed shares, estimates of sector demand, or project count shares. Assign each project to one primary sector; cross-cutting technologies are tags. Replace with harmonised sector data before forecast publication.",
+    "sources": {
+      "strategy": "https://www.idaireland.com/ida-ireland-strategy-2025-2029",
+      "annual2024": "https://www.idaireland.com/annual-reports/annual-report-2024",
+      "annual2025": "https://www.idaireland.com/latest-news/press-release/strength-and-resilience-of-fdi-propels-growth%2C-innovation%2C-and-competitiveness",
+      "h12026": "https://www.idaireland.com/latest-news/press-release/ida-ireland-reports-continued-strong-investment-momentum-in-h1-2026",
+      "capex2024": "https://www.idaireland.com/latest-news/press-release/joint-committee-on-infrastructure-and-national-development-plan-delivery-opening-statement",
+      "silicon": "https://enterprise.gov.ie/en/publications/silicon-island-a-national-semiconductor-strategy.html",
+      "energy": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/press-releases/government-publishes-large-energy-user-action-plan-leap-laying-the-foundation-for-future-investments-in-energy-intensive-sectors/",
+      "cro": "https://opendata.cro.ie/dataset/companies",
+      "croSearch": "https://cro.ie/post-registration/company-search/"
+    }
+  },
+  "project_count_benchmark": {
+    "status": "historical benchmark only; not a validated forecast",
+    "measure": "Annual IDA secured project count",
+    "trainingYears": [
+      2015,
+      2019
+    ],
+    "validationYears": [
+      2020,
+      2024
+    ],
+    "holdoutYear": 2025,
+    "selected": "Trailing 3-year mean",
+    "results": [
+      {
+        "name": "Last year",
+        "model": 0,
+        "rows": [
+          {
+            "year": 2020,
+            "actual": 246,
+            "predicted": 250,
+            "error": 4
+          },
+          {
+            "year": 2021,
+            "actual": 249,
+            "predicted": 246,
+            "error": -3
+          },
+          {
+            "year": 2022,
+            "actual": 242,
+            "predicted": 249,
+            "error": 7
+          },
+          {
+            "year": 2023,
+            "actual": 248,
+            "predicted": 242,
+            "error": -6
+          },
+          {
+            "year": 2024,
+            "actual": 234,
+            "predicted": 248,
+            "error": 14
+          }
+        ],
+        "mae": 6.8,
+        "rmse": 7.8230428862431785,
+        "bias": 3.2,
+        "holdout": {
+          "year": 2025,
+          "actual": 323,
+          "predicted": 234,
+          "error": -89
+        },
+        "mase": 0.3358024691358025
+      },
+      {
+        "name": "Trailing 3-year mean",
+        "model": 1,
+        "rows": [
+          {
+            "year": 2020,
+            "actual": 246,
+            "predicted": 250.66666666666666,
+            "error": 4.666666666666657
+          },
+          {
+            "year": 2021,
+            "actual": 249,
+            "predicted": 253.66666666666666,
+            "error": 4.666666666666657
+          },
+          {
+            "year": 2022,
+            "actual": 242,
+            "predicted": 248.33333333333334,
+            "error": 6.333333333333343
+          },
+          {
+            "year": 2023,
+            "actual": 248,
+            "predicted": 245.66666666666666,
+            "error": -2.333333333333343
+          },
+          {
+            "year": 2024,
+            "actual": 234,
+            "predicted": 246.33333333333334,
+            "error": 12.333333333333343
+          }
+        ],
+        "mae": 6.066666666666668,
+        "rmse": 6.945822085573779,
+        "bias": 5.133333333333331,
+        "holdout": {
+          "year": 2025,
+          "actual": 323,
+          "predicted": 241.33333333333334,
+          "error": -81.66666666666666
+        },
+        "mase": 0.2995884773662552
+      },
+      {
+        "name": "3-year drift",
+        "model": 2,
+        "rows": [
+          {
+            "year": 2020,
+            "actual": 246,
+            "predicted": 252,
+            "error": 6
+          },
+          {
+            "year": 2021,
+            "actual": 249,
+            "predicted": 249,
+            "error": 0
+          },
+          {
+            "year": 2022,
+            "actual": 242,
+            "predicted": 243.66666666666666,
+            "error": 1.6666666666666572
+          },
+          {
+            "year": 2023,
+            "actual": 248,
+            "predicted": 239.33333333333334,
+            "error": -8.666666666666657
+          },
+          {
+            "year": 2024,
+            "actual": 234,
+            "predicted": 248.66666666666666,
+            "error": 14.666666666666657
+          }
+        ],
+        "mae": 6.199999999999994,
+        "rmse": 8.111719916269294,
+        "bias": 2.7333333333333316,
+        "holdout": {
+          "year": 2025,
+          "actual": 323,
+          "predicted": 229,
+          "error": -94
+        },
+        "mase": 0.3061728395061725
+      }
+    ],
+    "benchmarkYear": 2026,
+    "benchmark": 268.3333333333333,
+    "capexForecast": null,
+    "sectorForecast": null,
+    "notes": "Original release vintages; small sample, structural changes and 2026 H1 excluded. Select on 2020–24 only; 2025 is independent of model selection. Benchmark ignores 2026 H1 and is not an official forecast. MASE uses initial training naive error scale."
+  },
+  "coverage": [
+    [
+      "IDA secured projects",
+      "2015–2025 (11 full years); H1 2026 separately",
+      "Provisional model input: original release vintages",
+      "2000–2014 not ingested; check classification changes and 2026 full-year release"
+    ],
+    [
+      "IDA client capital expenditure",
+      "2016–17 and 2023–24 (4 years)",
+      "Descriptive only; nominal EUR bn",
+      "Missing 2000–15, 2018–22, 2025–26 and validated deflator; no fitted capex forecast"
+    ],
+    [
+      "ABSEI foreign-owned agency-client direct expenditure",
+      "2000–2024 (25 years)",
+      "Rounded published chart components; nominal EUR bn",
+      "Not IDA-only capex; exact CSV and sector tables require separate validation"
+    ],
+    [
+      "ABSEI sector / ownership",
+      "2000–2024 official CSV and XLSX located",
+      "Source discovered; not harmonised",
+      "Sector mapping and numeric CSV ingestion pending"
+    ],
+    [
+      "AES employment",
+      "2016–2025 official tables located",
+      "Source discovered; not harmonised",
+      "Sector/county crosswalk and historical expansion pending"
+    ],
+    [
+      "CSO directional FDI transactions",
+      "2017–24 annual vintage; 2024–25 and matched 2025/26 YTD revised vintage",
+      "Existing separate evidence series",
+      "Signed net flows not physical capital; no mixed vintage model"
+    ],
+    [
+      "New committed capital / greenfield",
+      "2024 greenfield estimate; selected announcements",
+      "Insufficient for fitted model",
+      "No comprehensive annual project-level committed values or delivery history"
+    ],
+    [
+      "Sector project counts and regional capex",
+      "Selected evidence only",
+      "Scenario allocation only",
+      "No empirical shares; no fabricated regional forecasts"
+    ],
+    [
+      "Irish company presence",
+      "7 public-source screening records",
+      "Six unknown, one announced project",
+      "CRO registry and legal group crosswalk pending"
+    ]
+  ],
+  "scenarios": [
+    {
+      "scenario": "downside",
+      "horizon": 3,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2028,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2029,
+          "projects": 180,
+          "capex_eur_bn": 10
+        }
+      ],
+      "projects": 540,
+      "capex_eur_bn": 30,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 7.5
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 7.5
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 5.4
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 3.6
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 3
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 2.1
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 0.9
+        }
+      ]
+    },
+    {
+      "scenario": "downside",
+      "horizon": 5,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2028,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2029,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2030,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2031,
+          "projects": 180,
+          "capex_eur_bn": 10
+        }
+      ],
+      "projects": 900,
+      "capex_eur_bn": 50,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 12.5
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 12.5
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 9
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 6
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 5
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 3.5
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 1.5
+        }
+      ]
+    },
+    {
+      "scenario": "downside",
+      "horizon": 10,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2028,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2029,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2030,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2031,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2032,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2033,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2034,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2035,
+          "projects": 180,
+          "capex_eur_bn": 10
+        },
+        {
+          "year": 2036,
+          "projects": 180,
+          "capex_eur_bn": 10
+        }
+      ],
+      "projects": 1800,
+      "capex_eur_bn": 100,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 25
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 25
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 18
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 12
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 10
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 7
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 3
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "horizon": 3,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 250,
+          "capex_eur_bn": 13
+        },
+        {
+          "year": 2028,
+          "projects": 254,
+          "capex_eur_bn": 13.26
+        },
+        {
+          "year": 2029,
+          "projects": 258,
+          "capex_eur_bn": 13.5252
+        }
+      ],
+      "projects": 762,
+      "capex_eur_bn": 39.7852,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 9.9463
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 9.9463
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 7.161336
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 4.774224
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 3.97852
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 2.784964
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 1.193556
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "horizon": 5,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 250,
+          "capex_eur_bn": 13
+        },
+        {
+          "year": 2028,
+          "projects": 254,
+          "capex_eur_bn": 13.26
+        },
+        {
+          "year": 2029,
+          "projects": 258,
+          "capex_eur_bn": 13.5252
+        },
+        {
+          "year": 2030,
+          "projects": 261,
+          "capex_eur_bn": 13.795704
+        },
+        {
+          "year": 2031,
+          "projects": 265,
+          "capex_eur_bn": 14.071618
+        }
+      ],
+      "projects": 1288,
+      "capex_eur_bn": 67.652522,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 16.913131
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 16.913131
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 12.177454
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 8.118303
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 6.765252
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 4.735677
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 2.029576
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "horizon": 10,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 250,
+          "capex_eur_bn": 13
+        },
+        {
+          "year": 2028,
+          "projects": 254,
+          "capex_eur_bn": 13.26
+        },
+        {
+          "year": 2029,
+          "projects": 258,
+          "capex_eur_bn": 13.5252
+        },
+        {
+          "year": 2030,
+          "projects": 261,
+          "capex_eur_bn": 13.795704
+        },
+        {
+          "year": 2031,
+          "projects": 265,
+          "capex_eur_bn": 14.071618
+        },
+        {
+          "year": 2032,
+          "projects": 269,
+          "capex_eur_bn": 14.35305
+        },
+        {
+          "year": 2033,
+          "projects": 273,
+          "capex_eur_bn": 14.640111
+        },
+        {
+          "year": 2034,
+          "projects": 277,
+          "capex_eur_bn": 14.932914
+        },
+        {
+          "year": 2035,
+          "projects": 282,
+          "capex_eur_bn": 15.231572
+        },
+        {
+          "year": 2036,
+          "projects": 286,
+          "capex_eur_bn": 15.536203
+        }
+      ],
+      "projects": 2675,
+      "capex_eur_bn": 142.346372,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 35.586593
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 35.586593
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 25.622347
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 17.081565
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 14.234637
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 9.964246
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 4.270391
+        }
+      ]
+    },
+    {
+      "scenario": "upside",
+      "horizon": 3,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 320,
+          "capex_eur_bn": 16
+        },
+        {
+          "year": 2028,
+          "projects": 330,
+          "capex_eur_bn": 16.64
+        },
+        {
+          "year": 2029,
+          "projects": 339,
+          "capex_eur_bn": 17.3056
+        }
+      ],
+      "projects": 989,
+      "capex_eur_bn": 49.9456,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 12.4864
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 12.4864
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 8.990208
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 5.993472
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 4.99456
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 3.496192
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 1.498368
+        }
+      ]
+    },
+    {
+      "scenario": "upside",
+      "horizon": 5,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 320,
+          "capex_eur_bn": 16
+        },
+        {
+          "year": 2028,
+          "projects": 330,
+          "capex_eur_bn": 16.64
+        },
+        {
+          "year": 2029,
+          "projects": 339,
+          "capex_eur_bn": 17.3056
+        },
+        {
+          "year": 2030,
+          "projects": 350,
+          "capex_eur_bn": 17.997824
+        },
+        {
+          "year": 2031,
+          "projects": 360,
+          "capex_eur_bn": 18.717737
+        }
+      ],
+      "projects": 1699,
+      "capex_eur_bn": 86.661161,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 21.66529
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 21.66529
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 15.599009
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 10.399339
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 8.666116
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 6.066281
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 2.599835
+        }
+      ]
+    },
+    {
+      "scenario": "upside",
+      "horizon": 10,
+      "annual": [
+        {
+          "year": 2027,
+          "projects": 320,
+          "capex_eur_bn": 16
+        },
+        {
+          "year": 2028,
+          "projects": 330,
+          "capex_eur_bn": 16.64
+        },
+        {
+          "year": 2029,
+          "projects": 339,
+          "capex_eur_bn": 17.3056
+        },
+        {
+          "year": 2030,
+          "projects": 350,
+          "capex_eur_bn": 17.997824
+        },
+        {
+          "year": 2031,
+          "projects": 360,
+          "capex_eur_bn": 18.717737
+        },
+        {
+          "year": 2032,
+          "projects": 371,
+          "capex_eur_bn": 19.466446
+        },
+        {
+          "year": 2033,
+          "projects": 382,
+          "capex_eur_bn": 20.245104
+        },
+        {
+          "year": 2034,
+          "projects": 394,
+          "capex_eur_bn": 21.054908
+        },
+        {
+          "year": 2035,
+          "projects": 405,
+          "capex_eur_bn": 21.897105
+        },
+        {
+          "year": 2036,
+          "projects": 418,
+          "capex_eur_bn": 22.772989
+        }
+      ],
+      "projects": 3669,
+      "capex_eur_bn": 192.097713,
+      "sectors": [
+        {
+          "name": "Pharma and biopharma",
+          "share_pct": 25,
+          "capex_eur_bn": 48.024428
+        },
+        {
+          "name": "Semiconductors and photonics",
+          "share_pct": 25,
+          "capex_eur_bn": 48.024428
+        },
+        {
+          "name": "AI, digital and cybersecurity",
+          "share_pct": 18,
+          "capex_eur_bn": 34.577588
+        },
+        {
+          "name": "MedTech and digital health",
+          "share_pct": 12,
+          "capex_eur_bn": 23.051726
+        },
+        {
+          "name": "Engineering and advanced manufacturing",
+          "share_pct": 10,
+          "capex_eur_bn": 19.209771
+        },
+        {
+          "name": "Clean energy and circularity",
+          "share_pct": 7,
+          "capex_eur_bn": 13.44684
+        },
+        {
+          "name": "Finance and other services",
+          "share_pct": 3,
+          "capex_eur_bn": 5.762931
+        }
+      ]
+    }
+  ]
+}
