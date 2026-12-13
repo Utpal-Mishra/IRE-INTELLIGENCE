@@ -75,6 +75,13 @@ test('Annual investment impact explorer, filters, gaps and CSV',async({page})=>{
  await page.getByRole('button',{name:'Investment performance',exact:true}).click();
  await expect(page.locator('#impact-result')).toContainText('2017 = 100');
  await expect(page.locator('#impact-result svg')).toHaveCount(1);
+ await expect(page.locator('#impact-result .impact-line')).not.toHaveCount(0);
+ await expect(page.locator('#impact-result .impact-baseline')).toHaveCount(1);
+ await page.locator('#impact-type').selectOption('bar');await expect(page.locator('#impact-result .impact-bar')).not.toHaveCount(0);
+ await page.locator('#impact-type').selectOption('line');await page.locator('#impact-mode').selectOption('raw');await expect(page.locator('#impact-result svg')).toHaveCount(2);
+ await page.locator('#impact-mode').selectOption('dual');await expect(page.locator('#impact-result svg')).toHaveCount(1);await expect(page.locator('#impact-result')).toContainText('Dual-axis overlay');
+ await page.locator('#impact-type').selectOption('bar');await expect(page.locator('#impact-result svg')).toHaveCount(2);await expect(page.locator('#impact-result')).toContainText('Bar selection uses separate scales');
+ await page.locator('#impact-type').selectOption('auto');await page.locator('#impact-mode').selectOption('index');
  await page.locator('#impact-factor').selectOption('development');
  await expect(page.locator('#impact-result')).toContainText('2015 = 100');
  await page.locator('#impact-invest').selectOption('fdi');
