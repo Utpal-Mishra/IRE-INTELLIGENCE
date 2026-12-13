@@ -31,3 +31,6 @@ Full comparable historical sector series, lawful corporate registry/group/accoun
 
 ## Demo and recovery
 Open the public app; start Overview, Investment Performance (Impact Explorer), Investment Outlook (Allocation Lab and count model benchmark), Sectors and Investor Discovery, Strategy Lab transformation, Service Assurance for limitations. Export JSON/CSV for reproducible evidence. Use the downloaded index.html as offline fallback (source links need internet). Recovery: retain previous verified commit 5e3805573102b31586058b374c2ecf006dfcb47f; if release fails, leave last deployed version live. A rollback drill should use a separate controlled test environment; no destructive production rollback claimed. Track actual CI and Pages run evidence in Asana before closing delivery tasks.
+
+## 13 December verification
+The v0.12.0 technical candidate was deployed on 12 December (production commit 47701ae450e8389b461a3d489d6bd2de07a10654; CI 48992598475; Pages 48992598499). Scheduled service integrity 49046156396 and acquisition 49175325626 passed on 13 December; enterprise survey CSV acquisition 48992598548 passed on 12 December. Formal Public Alpha acceptance remains open. See [verified reconciliation](RELEASE_RECONCILIATION_2026-12-13.md) for precise scope and blockers. Historical entries above are retained as execution history, not current release status.

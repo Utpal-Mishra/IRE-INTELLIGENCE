@@ -20,3 +20,6 @@ v0.10.0 previous release verified: CI 48081813309, acquisition 48081813451, depl
 
 ## Forecasting sprint revision — 2026-12-08
 Target deployment of Investment Outlook and Global Investor Discovery by 12 December after data, model-status, browser, API and deployment checks. Four-day sprint 9–12 December. Formal Public Alpha acceptance remains 13 December. See [sprint](INVESTMENT_OUTLOOK_SPRINT.md); unsupported estimates and unverified company presence must not be published as established facts.
+
+## 13 December verification
+The v0.12.0 technical candidate was deployed on 12 December (production commit 47701ae450e8389b461a3d489d6bd2de07a10654; CI 48992598475; Pages 48992598499). Scheduled service integrity 49046156396 and acquisition 49175325626 passed on 13 December; enterprise survey CSV acquisition 48992598548 passed on 12 December. Formal Public Alpha acceptance remains open. See [verified reconciliation](RELEASE_RECONCILIATION_2026-12-13.md) for precise scope and blockers. Historical entries above are retained as execution history, not current release status.
