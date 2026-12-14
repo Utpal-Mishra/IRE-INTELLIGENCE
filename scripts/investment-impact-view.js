@@ -55,7 +55,7 @@ function impactSegments(points,key){
 }
 function impactChart(R,chartType="auto"){
  const type=chartType==="bar"?"bar":"line",dual=R.mode==="dual"&&type==="line",indexed=R.mode==="index";
- const W=Math.max(720,R.rows.length*47+155),H=295,L=86,T=38,B=49,right=W-86;
+ const W=Math.max(720,R.rows.length*47+155),H=315,L=86,T=38,B=69,right=W-86;
  const colors={a:"#27765b",b:"#537ba5"},series={a:R.A,b:R.B},x=i=>L+(right-L)*(i+.5)/R.points.length;
  const unit=k=>indexed?"Index":series[k].unit;
  const tooltip=(r,k)=>{const raw=R.rows.find(v=>v.year===r.year)[k];return r.year+" · "+series[k].label+": "+f(raw.value)+" "+series[k].unit+(indexed?" · Index "+f(r[k]):"")+" · "+raw.status+" · Source: "+raw.source};
@@ -67,7 +67,7 @@ function impactChart(R,chartType="auto"){
   const tickLabel=v=>Math.abs(v)>=1000000?f(v/1000000)+"m":Math.abs(v)>=1000?f(v/1000)+"k":f(v);
   const axis=(s,side,k,grid)=>s.ticks.map(v=>'<g>'+ (grid?'<line x1="'+L+'" x2="'+right+'" y1="'+y(v,s)+'" y2="'+y(v,s)+'" stroke="#dce5df"/>':"")+'<text x="'+(side==="left"?L-10:right+10)+'" y="'+(y(v,s)+4)+'" text-anchor="'+(side==="left"?"end":"start")+'" fill="'+(overlay?colors[k]:"#536c62")+'" font-size="11">'+tickLabel(v)+'</text></g>').join("");
   const ref=indexed?'<line class="impact-baseline" x1="'+L+'" x2="'+right+'" y1="'+y(100,primary)+'" y2="'+y(100,primary)+'" stroke="#74847a" stroke-dasharray="6 4" stroke-width="1.5"/><text x="'+(right-5)+'" y="'+(y(100,primary)-7)+'" text-anchor="end" fill="#536c62" font-size="11">Baseline 100</text>':"";
-  const labels=R.points.map((r,i)=>'<text x="'+x(i)+'" y="'+(H-20)+'" text-anchor="middle" fill="#536c62" font-size="11">'+r.year+'</text>').join("");
+  const labels=R.points.map((r,i)=>'<text x="'+x(i)+'" y="'+(H-40)+'" text-anchor="middle" fill="#536c62" font-size="11">'+r.year+'</text>').join("");
   const marks=keys.map((k,j)=>{
    const s=scales[k],c=colors[k];
    if(type==="bar")return R.points.map((r,i)=>r[k]===null?"":'<rect class="impact-bar" x="'+(x(i)-bw*keys.length/2+j*bw)+'" y="'+Math.min(y(r[k],s),y(0,s))+'" width="'+Math.max(1,bw-2)+'" height="'+Math.max(r[k]===0?1:0,Math.abs(y(r[k],s)-y(0,s)))+'" fill="'+c+'" rx="2"><title>'+esc(tooltip(r,k))+'</title></rect>').join("");
@@ -75,10 +75,10 @@ function impactChart(R,chartType="auto"){
    const points=R.points.map((r,i)=>r[k]===null?"":'<circle class="impact-point" cx="'+x(i)+'" cy="'+y(r[k],s)+'" r="4.3" fill="#fff" stroke="'+c+'" stroke-width="2"><title>'+esc(tooltip(r,k))+'</title></circle>').join("");
    return paths+points;
   }).join("");
-  const heading=indexed?"Index · "+R.base+" = 100":overlay?"Investment · "+R.A.unit:series[a].label+" · "+unit(a);
-  const other=overlay?'<text x="'+right+'" y="17" text-anchor="end" fill="'+colors.b+'" font-size="12" font-weight="600">Outcome · '+esc(R.B.unit)+'</text>':"";
+  const heading=indexed?"Index · "+R.base+" = 100":overlay?"Left axis · Investment ("+R.A.unit+")":series[a].label+" ("+unit(a)+")";
+  const other=overlay?plotAxisTitle("Right axis · Outcome ("+R.B.unit+")",right,17,"y-right","end",colors.b):"";
   const zeros=overlay?keys.map(k=>'<line x1="'+L+'" x2="'+right+'" y1="'+y(0,scales[k])+'" y2="'+y(0,scales[k])+'" stroke="'+colors[k]+'" stroke-opacity=".5" stroke-dasharray="3 4"/>').join(""):'<line x1="'+L+'" x2="'+right+'" y1="'+y(0,primary)+'" y2="'+y(0,primary)+'" stroke="#74847a"/>';
-  return '<div class="impact-chart-scroll"><svg viewBox="0 0 '+W+' '+H+'" style="min-width:'+Math.max(680,R.rows.length*43+140)+'px" role="img" aria-label="'+esc(heading+(overlay?" and "+R.B.label+" on independent right axis":""))+'"><text x="'+L+'" y="17" font-size="12" font-weight="600" fill="'+(overlay?colors.a:"#36594b")+'">'+esc(heading)+'</text>'+other+axis(primary,"left",a,true)+(overlay?axis(scales.b,"right","b",false):"")+zeros+ref+marks+labels+'</svg></div>';
+  return '<div class="impact-chart-scroll"><svg viewBox="0 0 '+W+' '+H+'" style="min-width:'+Math.max(680,R.rows.length*43+140)+'px" role="img" aria-label="'+esc(heading+(overlay?" and "+R.B.label+" on independent right axis":""))+'">'+plotAxisTitle(heading,L,17,"y","start",overlay?colors.a:"#36594b")+other+axis(primary,"left",a,true)+(overlay?axis(scales.b,"right","b",false):"")+zeros+ref+marks+labels+plotAxisTitle("Year",(L+right)/2,H-12,"x")+'</svg></div>';
  }
  const graph=indexed||dual?draw(["a","b"],dual):draw(["a"])+draw(["b"]);
  const aCount=R.rows.filter(r=>r.a).length,bCount=R.rows.filter(r=>r.b).length;

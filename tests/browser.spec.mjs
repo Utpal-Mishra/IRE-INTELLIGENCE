@@ -236,3 +236,37 @@ test('Sector contribution and company evidence: outcomes, periods, coverage, exp
  const dl=page.waitForEvent('download');await page.locator('#oc-export').click();expect((await dl).suggestedFilename()).toBe('ire-sector-contribution.csv');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+
+test('Every rendered plot has explicit axis labels and current measurement units',async({page})=>{
+ test.setTimeout(90000);
+ await page.goto('http://127.0.0.1:8000/');
+ const views=navGroups.flatMap(g=>g[1]);
+ async function check(){
+  await expect.poll(()=>page.evaluate(()=>{
+   const errors=[];
+   for(const svg of document.querySelectorAll('.impact-chart-scroll svg')){
+    for(const axis of ['x','y'])if(!svg.querySelector('.plot-axis-title[data-axis="'+axis+'"]')?.textContent.trim())errors.push('missing '+axis+' title');
+    if(svg.querySelector('[data-axis="x"]')?.textContent!=='Year')errors.push('unexpected time-axis label');
+   }
+   for(const bar of document.querySelectorAll('.viz-bars'))for(const axis of ['x','category','value'])if(!bar.querySelector('.plot-axis-title[data-axis="'+axis+'"]')?.textContent.trim())errors.push('missing bar '+axis+' title');
+   if(document.documentElement.scrollWidth>innerWidth+1)errors.push('page overflow');
+   return errors;
+  })).toEqual([]);
+ }
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});
+  for(const name of views){await openView(page,name);await check()}
+  await openView(page,'Investment Performance');await expect(page.locator('.viz-svg [data-axis="y"]').first()).toContainText('Income / position (%)');
+  await openView(page,'Investment Impact Explorer');
+  await page.locator('#impact-type').selectOption('line');
+  for(const mode of ['index','raw','dual']){await page.locator('#impact-mode').selectOption(mode);await check()}
+  await expect(page.locator('#impact-result [data-axis="y-right"]')).toContainText('Right axis');
+  await page.locator('#impact-type').selectOption('bar');await check();
+  await page.locator('#oc-metric').selectOption('nationalGva');await expect(page.locator('#oc-results .plot-axis-title[data-axis="x"]')).toContainText('2024 prices');
+  await page.locator('#oc-mode').selectOption('share');await expect(page.locator('#oc-results .plot-axis-title[data-axis="x"]')).toContainText('%');
+  await page.locator('#oc-company-metric').selectOption('amount');await expect(page.locator('#oc-company-results .plot-axis-title[data-axis="x"]')).toContainText('€m');
+  await openView(page,'Investment Outlook');await page.locator('#outlook-horizon').selectOption('10');await check();
+  await openView(page,'Investment Allocation Lab');await expect(page.locator('.plot-allocation-axis [data-axis="x"]')).toContainText('constant 2024 prices');await page.locator('#alloc-growth').fill('40');await check();
+ }
+});
