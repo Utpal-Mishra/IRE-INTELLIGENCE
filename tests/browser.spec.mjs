@@ -175,3 +175,48 @@ test('Consistent screen-space plot typography across chart families and viewport
   await page.locator('#alloc-slider').focus();await page.keyboard.press('ArrowRight');await verify();
  }
 });
+
+
+test('Analytical Journey line plot audit: all six tabs, scaling and filter states',async({page})=>{
+ test.setTimeout(90000);
+ await page.goto('http://127.0.0.1:8000/');
+ const views=[['Investment Performance',1],['Investment Impact Explorer',1],['Investment Outlook',5],['Investment Allocation Lab',1],['Investor Discovery',0],['Strategic Transformation Lab',0]];
+ async function check(min){
+  if(min===0)await expect(page.locator('.impact-chart-scroll svg')).toHaveCount(0);
+  else await expect.poll(()=>page.locator('.impact-chart-scroll svg').count()).toBeGreaterThanOrEqual(min);
+  await expect.poll(()=>page.evaluate(()=>{
+   const errors=[];
+   for(const svg of document.querySelectorAll('.impact-chart-scroll svg')){
+    const scale=Math.hypot(svg.getScreenCTM().a,svg.getScreenCTM().b);
+    for(const node of svg.querySelectorAll('polyline,line,circle')){
+     if(getComputedStyle(node).vectorEffect!=='non-scaling-stroke')errors.push('scaled stroke');
+     if(node.tagName==='circle'){
+      const raw=Number(node.getAttribute('r')),expected=raw===4.3?4:raw;
+      const actual=parseFloat(getComputedStyle(node).r)*scale;
+      if(Math.abs(actual-expected)>.25&&!node.matches(':hover'))errors.push('scaled marker '+actual+' expected '+expected);
+      if(!node.querySelector('title'))errors.push('missing exact-value tooltip');
+     }
+    }
+    for(const label of svg.querySelectorAll('text')){
+     const expected=label.matches('svg>text:first-child,text[font-weight="600"]')?12:11;
+     if(Math.abs(parseFloat(getComputedStyle(label).fontSize)*scale-expected)>.2)errors.push('scaled label '+label.textContent);
+    }
+   }
+   if(document.documentElement.scrollWidth>innerWidth+1)errors.push('page overflow');
+   return errors;
+  })).toEqual([]);
+ }
+ for(const width of [1440,390,1905]){
+  await page.setViewportSize({width,height:900});
+  for(const [name,count] of views){await openView(page,name);await check(count)}
+  await openView(page,'Investment Impact Explorer');
+  for(const mode of ['index','raw','dual']){await page.locator('#impact-type').selectOption('line');await page.locator('#impact-mode').selectOption(mode);await check(mode==='raw'?2:1)}
+  await page.locator('#impact-type').selectOption('bar');await check(2);
+  await openView(page,'Investment Outlook');
+  for(const horizon of ['3','5','10']){await page.locator('#outlook-horizon').selectOption(horizon);await check(5)}
+  await page.locator('#outlook-scenario').selectOption('upside');await check(5);
+  await openView(page,'Investment Allocation Lab');
+  await page.locator('#alloc-growth').fill('40');await check(1);
+  await page.locator('#alloc-reset').click();await check(1);
+ }
+});
