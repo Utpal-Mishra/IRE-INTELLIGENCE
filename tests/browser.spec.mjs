@@ -220,3 +220,19 @@ test('Analytical Journey line plot audit: all six tabs, scaling and filter state
   await page.locator('#alloc-reset').click();await check(1);
  }
 });
+
+
+test('Sector contribution and company evidence: outcomes, periods, coverage, exports',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');await openView(page,'Investment Impact Explorer');
+ await expect(page.locator('#oc-results')).toContainText('425,461');await expect(page.locator('#oc-results')).toContainText('15 / 17');
+ await page.locator('#oc-mode').selectOption('share');await expect(page.locator('#oc-results')).toContainText('17.52%');
+ await page.locator('#oc-metric').selectOption('nationalGva');await expect(page.locator('#oc-year')).toHaveValue('2025');await expect(page.locator('#oc-results')).toContainText('Industry excl. construction');
+ await page.locator('#oc-mode').selectOption('change');await expect(page.locator('#oc-results')).toContainText('20,288');await expect(page.locator('#oc-results')).toContainText('GDP includes net product taxes');
+ await page.locator('#oc-metric').selectOption('innovation');await expect(page.locator('#oc-mode')).toHaveValue('level');await expect(page.locator('#oc-results')).toContainText('4,163.2');
+ await page.locator('#oc-metric').selectOption('rd');await expect(page.locator('#oc-results')).toContainText('3,759.9');
+ await page.locator('#oc-company-sector').selectOption('Semiconductors');await expect(page.locator('#oc-company-results')).toContainText('2 selected announcement records');
+ await page.locator('#oc-company-metric').selectOption('amount');await expect(page.locator('#oc-company-results')).toContainText('630');
+ await page.locator('#oc-company-query').fill('Qualcomm');await expect(page.locator('#oc-company-results')).toContainText('1 selected announcement records');
+ const dl=page.waitForEvent('download');await page.locator('#oc-export').click();expect((await dl).suggestedFilename()).toBe('ire-sector-contribution.csv');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
