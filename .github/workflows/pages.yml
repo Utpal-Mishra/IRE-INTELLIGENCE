@@ -50,6 +50,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deployment
@@ -57,14 +58,28 @@ jobs:
         env:
           SITE: ${{ steps.deployment.outputs.page_url }}
         run: |
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 "$SITE" -o deployed.html
+          EXPECTED=$(sha256sum index.html | cut -d' ' -f1)
+          echo "Expected HTML SHA256: $EXPECTED (commit $GITHUB_SHA)"
+          for attempt in $(seq 1 12); do
+            curl --fail --silent --show-error --retry 2 -H 'Cache-Control: no-cache' "${SITE%/}/?build=${GITHUB_SHA}&probe=${attempt}" -o deployed.html
+            ACTUAL=$(sha256sum deployed.html | cut -d' ' -f1)
+            echo "Live HTML SHA256: $ACTUAL"
+            if [ "$ACTUAL" = "$EXPECTED" ]; then break; fi
+            sleep 5
+          done
+          test "$ACTUAL" = "$EXPECTED"
+          echo "Exact deployed HTML matches checked-out commit"
+          grep -Fq '/* Two-level navigation: only the active category' deployed.html
+          grep -Fq '.nav-major .nav-category{flex:0 0 auto;' deployed.html
+          grep -Fq '.nav-secondary button{flex:0 0 auto;' deployed.html
+          if grep -Fq '/* Compact, content-aligned two-level navigation' deployed.html; then exit 1; fi
           grep -q 'IRE INTELLIGENCE' deployed.html
           grep -q 'National investment model benchmark' deployed.html
           grep -q 'Client transformation assessment' deployed.html
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/observations.json" -o deployed-api.json
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/release-manifest.json" -o deployed-manifest.json
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/observations.json?build=${GITHUB_SHA}" -o deployed-api.json
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/release-manifest.json?build=${GITHUB_SHA}" -o deployed-manifest.json
           python -c 'import hashlib,json; m=json.load(open("deployed-manifest.json")); assert hashlib.sha256(open("deployed.html","rb").read()).hexdigest()==m["html_sha256"] and m["version"]=="0.12.0"'
           python -c 'import json; d=json.load(open("deployed-api.json")); assert d["schema_version"]=="1.0" and len(d["local_authorities"])==31 and d["release"]=="0.12.0" and len(d["group_investments"])==10 and len(d["assurance"]["sourceAudit"])==len(d["sources"]) and len(d["outlook_evidence"]["projects"])==11 and len(d["outlook_evidence"]["prospects"])==7 and len(d["investment_lifecycle"]["startups"])==7 and len(d["investment_lifecycle"]["events"])==5 and d["alpha_candidate"]["status"]=="technical_candidate_not_formal_alpha"'
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/forecast.json" -o deployed-forecast.json
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/prospects.json" -o deployed-prospects.json
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/forecast.json?build=${GITHUB_SHA}" -o deployed-forecast.json
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/api/v1/prospects.json?build=${GITHUB_SHA}" -o deployed-prospects.json
           python -c 'import json; d=json.load(open("deployed-api.json")); f=json.load(open("deployed-forecast.json")); p=json.load(open("deployed-prospects.json")); assert f["release"]==p["release"]==d["release"] and len(f["scenarios"])==9 and f["project_count_benchmark"]==d["alpha_candidate"]["count_benchmark"] and p["records"]==d["outlook_evidence"]["prospects"]'

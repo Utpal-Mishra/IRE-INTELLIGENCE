@@ -27,3 +27,6 @@ User requested undo of the last left-aligned restoration. Restored index.html an
 
 ## Screenshot-confirmed navigation baseline — 14 December 2026
 User supplied reference image showing compact left-aligned category and subcategory rows, pale green selected tabs and natural label widths. Restore original two-tier design exactly, with left-alignment regression test, from cd2f374fd3d2d0686de330ee116a25be64fdbf92 (HTML originally e035786a6a1eb7809adfb364373a4779c1120824). This is the explicitly selected visual baseline. Do not stretch or redesign tabs unless requested. All data, modules and scripts unchanged.
+
+## Production verification hardening — 14 December 2026
+User reported that the older centred dark-green navigation still appeared after screenshot-confirmed restoration. Prior workflow succeeded but verified deployed HTML against a deployed manifest only, which did not prove identity with the intended commit. Pages deploy now checks the exact source SHA256 against a cache-busted HTTP response, retries propagation, and checks original compact navigation CSS markers. No HTML/data changes. Browser caching remains a possible explanation, not established until verification. The preferred layout remains the screenshot-confirmed left-aligned two-tier baseline.
