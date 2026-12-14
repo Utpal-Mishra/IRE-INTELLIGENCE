@@ -9,3 +9,6 @@ Six ordered modules:
 6. **Strategic Transformation Lab** — Support execution and innovation. Assess transformation readiness, employment and opportunity scenarios.
 
 Context views (Overview, Investment, Sectors, Irish startups, Retention & Brexit), national development views and evidence/service views retained. 20 total views. Removed embedded copies of impact and allocation; previous/next links and overview shortcuts connect dedicated pages. Outlook has national project and capex scenario lines, cumulative comparisons, sector share bars, source and benchmark detail. Selected scenario and horizon carry into Allocation Lab via the action or Next. No new forecasts, empirical weights, evidence or APIs; v0.12.0 candidate remains. 84 pre-commit mock-DOM checks passed. Hosted validation required.
+
+## Compact two-level navigation — 14 December 2026
+Four permanent category buttons; only one horizontal sub-navigation row visible. Category activation opens its last visited page (default first), keeps focus on category; subpage navigation and journey shortcuts synchronise category and selected view. On narrow screens the two rows scroll horizontally instead of expanding vertically; keyboard buttons and focus indicators retained. All 20 views, six-step order, data, models and exports unchanged. 90 precommit interaction checks; hosted verification required.

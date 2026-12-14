@@ -78,3 +78,5 @@ v0.12.0 technical candidate deployed 12 December. [Release reconciliation](docs/
 
 ## Website chart refinement
 Shared signed bar and trend chart system, rounded dynamic axes, separate partial periods, target styling, source-linked contextual notes, holdout/NPV and authority comparisons. Existing data and API unchanged. See [visualisation notes](docs/VISUALISATION_STANDARD.md).
+
+Navigation: four primary categories with one active horizontal child row. All 20 views remain available, including the ordered six-step analytical journey. Each category remembers the last viewed page for the current browser session.
