@@ -12,3 +12,6 @@ Context views (Overview, Investment, Sectors, Irish startups, Retention & Brexit
 
 ## Compact two-level navigation — 14 December 2026
 Four permanent category buttons; only one horizontal sub-navigation row visible. Category activation opens its last visited page (default first), keeps focus on category; subpage navigation and journey shortcuts synchronise category and selected view. On narrow screens the two rows scroll horizontally instead of expanding vertically; keyboard buttons and focus indicators retained. All 20 views, six-step order, data, models and exports unchanged. 90 precommit interaction checks; hosted verification required.
+
+## Full-width navigation refinement — 14 December 2026
+Both horizontal rows now span the viewport, with equal-width desktop tabs and small edge gutters; labels retain intrinsic minimum widths, so narrow screens scroll instead of clipping. Category memory and journey navigation are unchanged. Added geometry regression covering all four categories and narrow-screen access. No data or model changes.
