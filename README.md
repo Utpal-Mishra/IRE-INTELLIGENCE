@@ -75,3 +75,6 @@ v0.12.0 technical candidate deployed 12 December. [Release reconciliation](docs/
 
 ## Analytical journey navigation
 20 views; the six decision modules appear together in this exact order: Investment Performance → Investment Impact Explorer → Investment Outlook → Investment Allocation Lab → Investor Discovery → Strategic Transformation Lab. Overview shortcuts and previous/next actions follow this sequence. Outlook compares all three conditional scenario trajectories; Allocation Lab alone contains the target simulator. Data and API unchanged. See [navigation notes](docs/ANALYTICAL_JOURNEY.md).
+
+## Website chart refinement
+Shared signed bar and trend chart system, rounded dynamic axes, separate partial periods, target styling, source-linked contextual notes, holdout/NPV and authority comparisons. Existing data and API unchanged. See [visualisation notes](docs/VISUALISATION_STANDARD.md).
