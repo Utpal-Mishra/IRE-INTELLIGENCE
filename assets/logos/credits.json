@@ -1,0 +1,107 @@
+{
+  "note": "Marks identify companies mentioned in independent, noncommercial investment research. Trademarks remain the property of their respective owners; no endorsement or affiliation. Commons file pages record copyright and trademark information. Novo media library allows noncommercial research/news use. No claim of company approval or exclusive ownership.",
+  "records": [
+    {
+      "name": "Analog Devices",
+      "file": "analog-devices.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Analog_Devices_Logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/8/86/Analog_Devices_Logo.svg"
+      ]
+    },
+    {
+      "name": "GE HealthCare",
+      "file": "ge-healthcare.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:GE_HealthCare_logo_2023.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg"
+      ]
+    },
+    {
+      "name": "Ericsson",
+      "file": "ericsson.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ericsson_logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/e/e9/Ericsson_logo.svg"
+      ]
+    },
+    {
+      "name": "PayPal",
+      "file": "paypal.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:PayPal_2024.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/c/c6/PayPal_2024.svg"
+      ]
+    },
+    {
+      "name": "Qualcomm",
+      "file": "qualcomm.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Qualcomm-Logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/f/fc/Qualcomm-Logo.svg"
+      ]
+    },
+    {
+      "name": "Novo Nordisk",
+      "file": "novo-nordisk.png",
+      "source": "https://www.novonordisk-us.com/media/media-library.html",
+      "urls": [
+        "https://www.novonordisk-us.com/content/dam/nncorp/us/en_us/media/media-library/logos/NovoUS_Logo_Blue.png"
+      ]
+    },
+    {
+      "name": "OpenText",
+      "file": "opentext.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:OpenText_logo_(2025).svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/4/46/OpenText_logo_(2025).svg"
+      ],
+      "fallback": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/OpenText_logo.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:OpenText_logo.svg"
+        }
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "file": "anthropic.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/7/78/Anthropic_logo.svg"
+      ]
+    },
+    {
+      "name": "Medtronic",
+      "file": "medtronic.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Medtronic_logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/2/2c/Medtronic_logo.svg"
+      ]
+    },
+    {
+      "name": "IBM",
+      "file": "ibm.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:IBM_logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"
+      ]
+    },
+    {
+      "name": "Eli Lilly and Company",
+      "file": "eli-lilly.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilly-Logo.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/1/1e/Lilly-Logo.svg"
+      ]
+    },
+    {
+      "name": "Johnson & Johnson",
+      "file": "johnson-johnson.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:JNJ_Logo_New.svg",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/b/be/JNJ_Logo_New.svg"
+      ]
+    }
+  ]
+}

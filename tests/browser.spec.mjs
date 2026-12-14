@@ -292,8 +292,8 @@ test('Investor ticker: evidence, footer placement, motion controls and reduced m
  await page.goto('http://127.0.0.1:8000/');const ticker=page.locator('#investor-ticker'),track=page.locator('#investor-ticker-track'),viewport=page.locator('#investor-ticker-viewport');
  await expect(ticker.locator('a.investor-ticker-name')).toHaveCount(12);
  await expect(ticker.locator('a.investor-ticker-name').first()).toHaveAttribute('href',/^https?:/);
- await expect(ticker.locator('a.investor-ticker-name',{hasText:'Eli Lilly and Company'})).toHaveCount(1);
- await expect(ticker.locator('a.investor-ticker-name',{hasText:'Qualcomm'})).toHaveCount(1);
+ await expect(ticker.getByRole('link',{name:'Eli Lilly and Company — investment source',exact:true})).toHaveCount(1);
+ await expect(ticker.getByRole('link',{name:'Qualcomm — investment source',exact:true})).toHaveCount(1);
  expect(await ticker.evaluate(e=>e.nextElementSibling.tagName)).toBe('FOOTER');
  await expect(ticker).toHaveAttribute('data-motion','running');await expect(track).toHaveCSS('animation-name','investor-scroll');
  await expect(ticker.locator('button')).toHaveCount(0);await expect(track).toHaveCSS('animation-duration','24s');await viewport.hover();await expect(track).toHaveCSS('animation-play-state','paused');await viewport.focus();await page.keyboard.press('Space');await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
@@ -302,4 +302,14 @@ test('Investor ticker: evidence, footer placement, motion controls and reduced m
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.emulateMedia({reducedMotion:'reduce'});await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
  await page.reload();await expect(ticker).toHaveAttribute('data-motion','paused');await expect(ticker.locator('button')).toHaveCount(0);await expect(viewport).toHaveAttribute('aria-label',/paused/);
+});
+
+test('Investor logos load locally with consistent dimensions and text fallback',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');const ticker=page.locator('#investor-ticker'),links=ticker.locator('a.investor-ticker-name');
+ await expect(links).toHaveCount(12);
+ const report=await (await page.request.get('http://127.0.0.1:8000/assets/logos/acquisition.json')).json();
+ expect(report).toHaveLength(12);
+ for(const r of report){const img=links.locator('img[src="assets/logos/'+r.file+'"]');await expect(img).toHaveCount(1);if(r.status==='ready'){await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBeTruthy();await expect(img).toHaveCSS('object-fit','contain')}else{await expect(img).toBeHidden();await expect(img.locator('xpath=following-sibling::span')).toBeVisible()}}
+ expect(await links.evaluateAll(nodes=>new Set(nodes.map(n=>Math.round(n.getBoundingClientRect().width))).size)).toBe(1);
+ await expect(ticker.locator('button')).toHaveCount(0);await page.locator('#investor-ticker').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/investor-logo-ticker.png',fullPage:false});
 });

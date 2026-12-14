@@ -22,6 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/build.py --check > release-manifest.json
+      - run: python scripts/fetch_investor_logos.py --emit
       - run: node tests/smoke.mjs
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: npm install --no-save @playwright/test@1.51.1
@@ -33,7 +34,7 @@ jobs:
           name: deployment-browser-evidence
           path: test-results/
           if-no-files-found: ignore
-      - run: mkdir -p site && cp index.html release-manifest.json site/ && cp -r api site/ && touch site/.nojekyll
+      - run: mkdir -p site && cp index.html release-manifest.json site/ && cp -r api assets site/ && touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
@@ -73,6 +74,9 @@ jobs:
           grep -Fq '.nav-major .nav-category{flex:0 0 auto;' deployed.html
           grep -Fq '.nav-secondary button{flex:0 0 auto;' deployed.html
           if grep -Fq '/* Compact, content-aligned two-level navigation' deployed.html; then exit 1; fi
+          grep -Fq 'class="investor-ticker-logo"' deployed.html
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "${SITE%/}/assets/logos/acquisition.json?build=${GITHUB_SHA}" -o deployed-logos.json
+          python -c 'import json; d=json.load(open("deployed-logos.json")); assert len(d)==12; print("Live investor logo assets:",sum(r["status"]=="ready" for r in d),"/12")'
           grep -q 'IRE INTELLIGENCE' deployed.html
           grep -q 'National investment model benchmark' deployed.html
           grep -q 'Client transformation assessment' deployed.html
