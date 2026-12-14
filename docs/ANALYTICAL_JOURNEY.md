@@ -18,3 +18,6 @@ Both horizontal rows now span the viewport, with equal-width desktop tabs and sm
 
 ## Wide-screen balance refinement — 14 December 2026
 Supersedes edge-to-edge tab stretching: the navigation shell remains full width, while both rows align to the dashboard's bounded content rail. Four equal primary buttons, readable 15px/14px labels, stronger selected states, compact secondary buttons capped at 250px, and mobile scrolling. The sparse Evidence & Service row no longer stretches three buttons into very wide cells. Added desktop geometry checks at 1905px and 1440px. All routes, data and models preserved.
+
+## Restore original left-aligned two-tier navigation — 14 December 2026
+At the user's request, restored the compact, left-aligned layout from commit e035786a6a1eb7809adfb364373a4779c1120824, superseding the full-width and bounded-rail styling experiments. Both rows use natural label widths; four categories and their child tabs, category memory, responsive scrolling and analytical journey remain unchanged. The application HTML is byte-for-byte identical to the original verified two-tier release. Restored the corresponding browser suite; added left-alignment geometry regression.
