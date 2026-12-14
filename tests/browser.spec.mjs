@@ -289,17 +289,17 @@ test('2025 annual refresh: foreign-sector jobs, latest vintage flows and coverag
 });
 
 test('Investor ticker: evidence, footer placement, motion controls and reduced motion',async({page})=>{
- await page.goto('http://127.0.0.1:8000/');const ticker=page.locator('#investor-ticker'),track=page.locator('#investor-ticker-track'),toggle=page.locator('#investor-ticker-toggle');
+ await page.goto('http://127.0.0.1:8000/');const ticker=page.locator('#investor-ticker'),track=page.locator('#investor-ticker-track'),viewport=page.locator('#investor-ticker-viewport');
  await expect(ticker.locator('a.investor-ticker-name')).toHaveCount(12);
  await expect(ticker.locator('a.investor-ticker-name').first()).toHaveAttribute('href',/^https?:/);
  await expect(ticker.locator('a.investor-ticker-name',{hasText:'Eli Lilly and Company'})).toHaveCount(1);
  await expect(ticker.locator('a.investor-ticker-name',{hasText:'Qualcomm'})).toHaveCount(1);
  expect(await ticker.evaluate(e=>e.nextElementSibling.tagName)).toBe('FOOTER');
  await expect(ticker).toHaveAttribute('data-motion','running');await expect(track).toHaveCSS('animation-name','investor-scroll');
- await toggle.click();await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
- await expect(ticker.locator('ul[aria-hidden=true]')).toBeHidden();await toggle.click();await expect(ticker).toHaveAttribute('data-motion','running');
+ await expect(ticker.locator('button')).toHaveCount(0);await expect(track).toHaveCSS('animation-duration','24s');await viewport.hover();await expect(track).toHaveCSS('animation-play-state','paused');await viewport.focus();await page.keyboard.press('Space');await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
+ await expect(ticker.locator('ul[aria-hidden=true]')).toBeHidden();await page.keyboard.press('Space');await expect(ticker).toHaveAttribute('data-motion','running');await viewport.evaluate(e=>e.blur());await page.mouse.move(0,0);await expect(track).toHaveCSS('animation-name','investor-scroll');
  await openView(page,'Investment Impact Explorer');await expect(ticker).toHaveCount(1);await expect(ticker.locator('a.investor-ticker-name')).toHaveCount(12);
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.emulateMedia({reducedMotion:'reduce'});await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
- await page.reload();await expect(ticker).toHaveAttribute('data-motion','paused');await expect(toggle).toHaveText('Play ticker');
+ await page.reload();await expect(ticker).toHaveAttribute('data-motion','paused');await expect(ticker.locator('button')).toHaveCount(0);await expect(viewport).toHaveAttribute('aria-label',/paused/);
 });

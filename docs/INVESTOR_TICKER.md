@@ -1,3 +1,6 @@
 # Investor evidence ticker — 14 December 2026
 
 Site-wide moving row directly above the green footer. Twelve unique investor/company names derived from D.cases and D.groupInvestments (Qualcomm alias deduplicated). Source links use the existing reviewed evidence references; title includes source-period context. Includes announced expansions, not a complete list or a claim that announced spend has been realised. No logos, endorsements, prospect entries or new investment estimates. Continuous 48-second leftward animation with equal repeated groups; duplicate is hidden from assistive technologies and contains no interactive links. Pause/play, hover/focus handling, reduced-motion preference, mobile horizontal access and print hiding. Navigation and dataset unchanged. 94 precommit smoke checks passed; hosted browser and exact deployment verification pending.
+
+## Animation refinement
+User requested removal of visible Pause ticker button and faster movement. Animation duration halved from 48 to 24 seconds per cycle; continuous linear right-to-left loop retained. No button shown. Hover and focus stop motion temporarily; focus strip and press Space or click its non-link area to toggle persistent motion. Reduced-motion preference remains respected; source links and footer placement unchanged. 94 local scripted checks passed; browser/deployment validation pending.
