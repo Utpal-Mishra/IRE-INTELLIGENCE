@@ -284,7 +284,7 @@ function impactChart(R,chartType="auto"){
    return paths+points;
   }).join("");
   const heading=indexed?"Index · "+R.base+" = 100":overlay?"Left axis · Investment ("+R.A.unit+")":series[a].label+" ("+unit(a)+")";
-  const other=overlay?plotAxisTitle("Right axis · Outcome ("+R.B.unit+")",right,17,"y-right","end",colors.b):"";
+  const other=overlay?plotAxisTitle("Right axis · Outcome · "+R.B.unit,right,17,"y-right","end",colors.b):"";
   const zeros=overlay?keys.map(k=>'<line x1="'+L+'" x2="'+right+'" y1="'+y(0,scales[k])+'" y2="'+y(0,scales[k])+'" stroke="'+colors[k]+'" stroke-opacity=".5" stroke-dasharray="3 4"/>').join(""):'<line x1="'+L+'" x2="'+right+'" y1="'+y(0,primary)+'" y2="'+y(0,primary)+'" stroke="#74847a"/>';
   return '<div class="impact-chart-scroll"><svg viewBox="0 0 '+W+' '+H+'" style="min-width:'+Math.max(680,R.rows.length*43+140)+'px" role="img" aria-label="'+esc(heading+(overlay?" and "+R.B.label+" on independent right axis":""))+'">'+plotAxisTitle(heading,L,17,"y","start",overlay?colors.a:"#36594b")+other+axis(primary,"left",a,true)+(overlay?axis(scales.b,"right","b",false):"")+zeros+ref+marks+labels+plotAxisTitle("Year",(L+right)/2,H-12,"x")+'</svg></div>';
  }
