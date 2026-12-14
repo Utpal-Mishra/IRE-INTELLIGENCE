@@ -1,0 +1,86 @@
+[
+  {
+    "file": "analog-devices.svg",
+    "status": "ready",
+    "bytes": 22619,
+    "sha256": "8c52bbff79a2ef34812120dfd9ddbdd209703faf2043687344db722a1fafb0fa",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/8/86/Analog_Devices_Logo.svg"
+  },
+  {
+    "file": "ge-healthcare.svg",
+    "status": "ready",
+    "bytes": 11667,
+    "sha256": "a644f5b152a8faf4937e9082f6f0e865c2140e6e1ebfee4158de8f80cc71e1ab",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg"
+  },
+  {
+    "file": "ericsson.svg",
+    "status": "ready",
+    "bytes": 2854,
+    "sha256": "c2b14d13e83416ba2897412cf1779c5653bfb682591ad9394a26d0468fa79df6",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Ericsson_logo.svg"
+  },
+  {
+    "file": "paypal.svg",
+    "status": "ready",
+    "bytes": 2456,
+    "sha256": "b81620ce17ae3f200fd756a9d1337b611ab38723d834171a9a18f98fa790ad01",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/c/c6/PayPal_2024.svg"
+  },
+  {
+    "file": "qualcomm.svg",
+    "status": "ready",
+    "bytes": 2426,
+    "sha256": "4a3cbd87151061556d69331fcd8a254e0f7f833a695235accdedc20861e4a0f2",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Qualcomm-Logo.svg"
+  },
+  {
+    "file": "novo-nordisk.png",
+    "status": "ready",
+    "bytes": 15375,
+    "sha256": "4af23b5f4778006eff9b82a3b2dbd42fc0fb02d471c7428bc3fd2ae5214069f2",
+    "retrieval": "https://images.novonordisk.com/is/image/nncorpprod/NovoUS_Logo_Blue?wid=700&fit=constrain&qlt=90"
+  },
+  {
+    "file": "opentext.svg",
+    "status": "ready",
+    "bytes": 5544,
+    "sha256": "f95d6408b7eee0a0bb26207d1e66c8182e0f16f0fca06eb3a49f3db7fed4030e",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/4/46/OpenText_logo_(2025).svg"
+  },
+  {
+    "file": "anthropic.svg",
+    "status": "ready",
+    "bytes": 1969,
+    "sha256": "c89653a9edd5cb712368cde82196cd50914fb9e28a77cb5723a7f71a60ac5fc0",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/7/78/Anthropic_logo.svg"
+  },
+  {
+    "file": "medtronic.svg",
+    "status": "ready",
+    "bytes": 6113,
+    "sha256": "37240d19b7a4ac6d637138494d0e832e543e440939732936cc880bb2b0662c0a",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Medtronic_logo.svg"
+  },
+  {
+    "file": "ibm.svg",
+    "status": "ready",
+    "bytes": 3735,
+    "sha256": "e8cf75280cbf46bf015f59859182ecec0c83c1b3d3d03323e151c6e91d4c339c",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"
+  },
+  {
+    "file": "eli-lilly.svg",
+    "status": "ready",
+    "bytes": 5254,
+    "sha256": "2ad237acf5fa0cc267cb4310a407416081f4fc4e641438b2a9f4025b30ae8877",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Lilly-Logo.svg"
+  },
+  {
+    "file": "johnson-johnson.svg",
+    "status": "ready",
+    "bytes": 3791,
+    "sha256": "a2936268a5b0c8e573eb7380956e22f217f86b4e7291963514c810f7d4275e26",
+    "retrieval": "https://upload.wikimedia.org/wikipedia/commons/b/be/JNJ_Logo_New.svg"
+  }
+]

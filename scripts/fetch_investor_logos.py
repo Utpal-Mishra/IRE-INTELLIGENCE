@@ -89,5 +89,7 @@ def main():
                 print(f"LOGO_BLOB {file} {i} {len(chunks)} {chunk}", flush=True)
     (FOLDER / "acquisition.json").write_text(json.dumps(report,indent=2)+"\n")
     print("LOGO_REPORT "+json.dumps(report,separators=(",",":")), flush=True)
+    if any(r["status"] != "ready" for r in report):
+        raise SystemExit("Logo acquisition incomplete; do not publish a regressed ticker.")
 if __name__ == "__main__":
     main()

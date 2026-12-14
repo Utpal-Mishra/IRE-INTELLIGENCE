@@ -11,3 +11,6 @@ Replaced text pills with genuine published artwork for the 12 company records, w
 Raster logo optimisation: Novo media asset is resized within a 600 × 240 pixel bounding box, maintaining aspect ratio and original colours/transparency. Vector files unchanged. This reduces load time and permits compact asset persistence.
 
 The full-resolution Novo file was found to exceed Pillow's image safety limit. Official web-sized renditions are used instead, with no safety-limit override. The initial production deployment served 12/12 assets; this follow-up replaces the oversized source with a suitable web rendition.
+
+## Local assets committed
+All 12 verified logo binaries committed under assets/logos, 11 original SVGs and the optimized official Novo PNG (15,375 bytes). No third-party requests at runtime. SHA256 and retrieval URLs are recorded in the acquisition report; complete asset coverage required by subsequent builds. Browser validation of optimized assets passed. Trademark/source notice remains on ticker.
