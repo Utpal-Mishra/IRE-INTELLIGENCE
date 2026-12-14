@@ -21,3 +21,6 @@ Supersedes edge-to-edge tab stretching: the navigation shell remains full width,
 
 ## Restore original left-aligned two-tier navigation — 14 December 2026
 At the user's request, restored the compact, left-aligned layout from commit e035786a6a1eb7809adfb364373a4779c1120824, superseding the full-width and bounded-rail styling experiments. Both rows use natural label widths; four categories and their child tabs, category memory, responsive scrolling and analytical journey remain unchanged. The application HTML is byte-for-byte identical to the original verified two-tier release. Restored the corresponding browser suite; added left-alignment geometry regression.
+
+## Restore immediately preceding navigation design — 14 December 2026
+User requested undo of the last left-aligned restoration. Restored index.html and browser test suite exactly from verified commit 0df4fb943f890ab356c7ee812c997e8597366420. Larger 15px/14px labels, dark-green active primary category, dashboard-content alignment and capped child widths are back. All data, application modules and models remain unchanged. Documentation history retained.
