@@ -30,7 +30,6 @@ def fetch(url, file):
             request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(request, timeout=15) as response:
                 data = response.read(3_000_001)
-            verify(data, file)
             if file.endswith('.png'):
                 with Image.open(io.BytesIO(data)) as original:
                     image = original.convert('RGBA')
@@ -38,7 +37,7 @@ def fetch(url, file):
                     output = io.BytesIO()
                     image.save(output, format='PNG', optimize=True)
                     data = output.getvalue()
-                verify(data, file)
+            verify(data, file)
             return data
         except Exception as exc:
             last = exc

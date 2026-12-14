@@ -46,8 +46,10 @@
       "file": "novo-nordisk.png",
       "source": "https://www.novonordisk-us.com/media/media-library.html",
       "urls": [
-        "https://www.novonordisk-us.com/content/dam/nncorp/us/en_us/media/media-library/logos/NovoUS_Logo_Blue.png"
-      ]
+        "https://images.novonordisk.com/is/image/nncorpprod/NovoUS_Logo_Blue?wid=700&fit=constrain&qlt=90",
+        "https://www.novonordisk-us.com/content/dam/nncorp/us/en_us/media/media-library/logos/NovoUS_Logo_Blue.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg"
+      ],
+      "note": "Official web-sized media-library renditions; raster converted to PNG for local display."
     },
     {
       "name": "OpenText",
