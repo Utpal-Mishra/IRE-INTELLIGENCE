@@ -21,6 +21,14 @@
       "table": "6",
       "scope": "Industry and selected services, enterprises with 10+ employed; 2024 survey expenditure, not innovation outputs",
       "rights": "CSO CC BY 4.0 unless otherwise stated"
+    },
+    "aes": {
+      "url": "https://www.enterprise.gov.ie/en/publications/publication-files/annual-employment-survey-2025.pdf",
+      "broad_url": "https://www.enterprise.gov.ie/en/publications/annual-employment-survey-2025.html",
+      "release": "12 February 2026",
+      "table": "3.8 (printed page 33)",
+      "scope": "Foreign-owned agency-assisted firms only; permanent full-time jobs, 2024–2025; industry and services classifications as published",
+      "rights": "DETE PSI reuse subject to applicable exceptions"
     }
   },
   "business": {
@@ -295,6 +303,134 @@
     "totals": [
       8065.5,
       7285.9
+    ]
+  },
+  "aes": {
+    "columns": [
+      "sector",
+      "permanent_full_time_jobs_2024",
+      "permanent_full_time_jobs_2025"
+    ],
+    "rows": [
+      [
+        "Agriculture, fishing & forestry",
+        535,
+        543
+      ],
+      [
+        "Basic & fabricated metal products",
+        2695,
+        2643
+      ],
+      [
+        "Chemicals",
+        38144,
+        39411
+      ],
+      [
+        "Computer, electronic & optical products",
+        20976,
+        20856
+      ],
+      [
+        "Energy, water, waste & construction",
+        1162,
+        1178
+      ],
+      [
+        "Food, drink & tobacco",
+        11223,
+        11494
+      ],
+      [
+        "Electrical equipment",
+        3628,
+        4289
+      ],
+      [
+        "Machinery & equipment",
+        5000,
+        5305
+      ],
+      [
+        "Medical devices",
+        40712,
+        41516
+      ],
+      [
+        "Miscellaneous manufacturing",
+        1696,
+        1689
+      ],
+      [
+        "Non-metallic minerals",
+        1330,
+        1353
+      ],
+      [
+        "Paper & printing",
+        358,
+        363
+      ],
+      [
+        "Rubber & plastics",
+        5573,
+        5381
+      ],
+      [
+        "Textiles, clothing, footwear & leather",
+        77,
+        71
+      ],
+      [
+        "Transport equipment",
+        2666,
+        2504
+      ],
+      [
+        "Wood & wood products",
+        313,
+        292
+      ],
+      [
+        "Business services",
+        18377,
+        17808
+      ],
+      [
+        "Financial services",
+        34916,
+        36020
+      ],
+      [
+        "Computer consultancy",
+        18554,
+        18546
+      ],
+      [
+        "Computer facilities management",
+        16362,
+        16781
+      ],
+      [
+        "Computer programming",
+        40310,
+        40462
+      ],
+      [
+        "Other information & communication services",
+        33817,
+        33511
+      ],
+      [
+        "Other services",
+        4407,
+        4663
+      ]
+    ],
+    "totals": [
+      302831,
+      306679
     ]
   }
 }

@@ -1,5 +1,9 @@
 import fs from "node:fs";
 const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const annualSource=fs.readFileSync(new URL("../scripts/annual-refresh-2025.js",import.meta.url),"utf8");if(!html.includes(annualSource))throw Error("Annual refresh source drift");
+const annual=JSON.parse(annualSource.match(/const annualRefresh2025=(.*);/)[1]);const annualMirror=JSON.parse(fs.readFileSync(new URL("../data/annual-refresh-2025.json",import.meta.url),"utf8"));if(JSON.stringify(annual)!==JSON.stringify(annualMirror))throw Error("Annual refresh data drift");
+for(const i of [1,2])if(annual.fdi.rows.slice(0,3).reduce((s,r)=>s+r[i],0)!==annual.fdi.rows[3][i])throw Error("Annual FDI reconciliation");
+for(const r of annual.housing.rows)if(r[1]+r[2]+r[3]!==r[4])throw Error("Annual housing reconciliation");
 const contributionSource=fs.readFileSync(new URL("../scripts/outcome-contribution.js",import.meta.url),"utf8");if(!html.includes(contributionSource))throw Error("Outcome contribution source drift");
 const contribution=JSON.parse(contributionSource.match(/const outcomeContributionData=(.*);/)[1]);const contributionMirror=JSON.parse(fs.readFileSync(new URL("../data/outcome-contribution.json",import.meta.url),"utf8"));if(JSON.stringify(contribution)!==JSON.stringify(contributionMirror))throw Error("Outcome contribution data drift");
 for(const path of ["sector-allocation.js","sector-allocation-view.js","investment-impact-view.js","alpha-decision-tools.js"]){const source=fs.readFileSync(new URL("../scripts/"+path,import.meta.url),"utf8");if(!html.includes(source))throw Error("Embedded allocation source drift: "+path)}

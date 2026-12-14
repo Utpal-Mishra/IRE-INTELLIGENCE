@@ -1,0 +1,138 @@
+{
+  "reviewed": "2026-12-14",
+  "sources": {
+    "fdi": {
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-ia/internationalaccountsq32026/balanceofinternationalpayments/",
+      "table": "Directional direct investment, annual 2024/2025",
+      "release": "4 December 2026"
+    },
+    "labour": {
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-lfs/labourforcesurveyquarter42025/keyfindings/",
+      "table": "1.1",
+      "release": "19 February 2026; revised 21 May 2026"
+    },
+    "housing": {
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-ndc/newdwellingcompletionsq32026/",
+      "table": "1",
+      "release": "29 October 2026"
+    },
+    "research": {
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-sdg9/irelandsunsdgs-goal9industryinnovationandinfrastructure2026/innovation/",
+      "table": "6.2",
+      "release": "2026"
+    },
+    "business": {
+      "url": "https://www.cso.ie/en/statistics/enterprisestatistics/businessinireland-structureofthebusinesseconomy/"
+    },
+    "absei": {
+      "url": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/february/202602124.html"
+    },
+    "berd": {
+      "url": "https://www.cso.ie/en/statistics/technologyandinnovation/businessexpenditureonresearchanddevelopment/"
+    },
+    "annualFdi": {
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-fdia/foreigndirectinvestmentannual2024/"
+    }
+  },
+  "fdi": {
+    "columns": [
+      "component",
+      "2024_eur_m",
+      "2025_eur_m"
+    ],
+    "rows": [
+      [
+        "Equity",
+        32518,
+        26603
+      ],
+      [
+        "Reinvested earnings",
+        30623,
+        62869
+      ],
+      [
+        "Other capital",
+        -102584,
+        -41670
+      ],
+      [
+        "Net inward FDI",
+        -39443,
+        47802
+      ]
+    ]
+  },
+  "labour": {
+    "period": "2025 Q4",
+    "employed": 2832900,
+    "employment_rate": 74.5,
+    "unemployed": 128300,
+    "unemployment_rate": 4.4,
+    "annual_employment_change": 56500
+  },
+  "housing": {
+    "columns": [
+      "year",
+      "single",
+      "scheme",
+      "apartment",
+      "total"
+    ],
+    "rows": [
+      [
+        2024,
+        5247,
+        16192,
+        8685,
+        30124
+      ],
+      [
+        2025,
+        5874,
+        18302,
+        12039,
+        36215
+      ]
+    ]
+  },
+  "research": {
+    "columns": [
+      "year",
+      "gerd_eur_m",
+      "status"
+    ],
+    "rows": [
+      [
+        2020,
+        4298.5,
+        "Published estimate"
+      ],
+      [
+        2021,
+        4821,
+        "Published estimate"
+      ],
+      [
+        2022,
+        8028.4,
+        "Published estimate"
+      ],
+      [
+        2023,
+        8099.2,
+        "Published estimate"
+      ],
+      [
+        2024,
+        7757.7,
+        "Published estimate"
+      ],
+      [
+        2025,
+        8436.9,
+        "Estimated"
+      ]
+    ]
+  }
+}

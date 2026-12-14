@@ -270,3 +270,20 @@ test('Every rendered plot has explicit axis labels and current measurement units
   await openView(page,'Investment Allocation Lab');await expect(page.locator('.plot-allocation-axis [data-axis="x"]')).toContainText('constant 2024 prices');await page.locator('#alloc-growth').fill('40');await check();
  }
 });
+
+
+test('2025 annual refresh: foreign-sector jobs, latest vintage flows and coverage gaps',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('#annual-coverage-2025')).toContainText('2025 results expected early 2027');
+ await openView(page,'Investment Impact Explorer');
+ await page.locator('#oc-metric').selectOption('foreignJobs');
+ await expect(page.locator('#oc-year')).toHaveValue('2025');
+ await expect(page.locator('#oc-results')).toContainText('41,516');
+ await expect(page.locator('#oc-results')).toContainText('306,679');
+ await page.locator('#oc-mode').selectOption('change');await expect(page.locator('#oc-results')).toContainText('1,267');
+ await expect(page.locator('#research-annual-2025')).toContainText('8.4369bn');
+ await openView(page,'Investment Performance');await expect(page.locator('#fdi-annual-2025')).toContainText('47.8');
+ await openView(page,'Public explorer');await expect(page.locator('#labour-annual-2025')).toContainText('2,832,900');await expect(page.locator('#housing-annual-2025')).toContainText('36,215');
+ await openView(page,'National development');await expect(page.locator('#housing-annual-2025')).toBeVisible();
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
