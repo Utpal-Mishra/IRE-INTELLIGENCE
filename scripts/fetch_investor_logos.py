@@ -1,5 +1,6 @@
 """Acquire source-attributed logos locally; never fabricate artwork or hotlink at runtime."""
-import argparse, base64, hashlib, json, pathlib, re, time, urllib.request, xml.etree.ElementTree as ET
+import argparse, base64, hashlib, io, json, pathlib, re, time, urllib.request, xml.etree.ElementTree as ET
+from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "assets" / "logos"
 USER_AGENT = "IRE-INTELLIGENCE independent research (https://github.com/Utpal-Mishra/IRE-INTELLIGENCE)"
@@ -30,6 +31,14 @@ def fetch(url, file):
             with urllib.request.urlopen(request, timeout=15) as response:
                 data = response.read(3_000_001)
             verify(data, file)
+            if file.endswith('.png'):
+                with Image.open(io.BytesIO(data)) as original:
+                    image = original.convert('RGBA')
+                    image.thumbnail((600, 240), Image.Resampling.LANCZOS)
+                    output = io.BytesIO()
+                    image.save(output, format='PNG', optimize=True)
+                    data = output.getvalue()
+                verify(data, file)
             return data
         except Exception as exc:
             last = exc
