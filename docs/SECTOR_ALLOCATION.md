@@ -25,3 +25,6 @@ Harmonise sector-by-year actual client capex and direct Irish expenditure, jobs/
 
 ## Implementation and testing
 Offline index.html embeds scripts/sector-allocation.js and scripts/sector-allocation-view.js so Pages and downloaded HTML remain self-contained. When changing either source file, update embedded copy and check parity. Added 19th view and links from Overview and Investment outlook. Interactive input, reset, JSON export, constraints and annual tables. Local JavaScript parse and mock DOM smoke passed; 162 combinations across horizon/baseline/growth/diversification, plus zero capacity, return preference and zero-score cases. Hosted Chromium/Python validation and deployment must be confirmed separately.
+
+## Navigation refinement
+Dedicated Investment Allocation Lab is step 4, after Investment Outlook. The simulator is no longer embedded on the Outlook page. The Outlook-to-Lab action transfers the chosen horizon and scenario; all target/sector assumptions retain existing defaults and are editable. No model or data changes.

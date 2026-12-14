@@ -72,3 +72,6 @@ Dedicated read-only [forecast endpoint](api/v1/forecast.json) (nine conditional 
 
 ## Current verified production release — 13 December 2026
 v0.12.0 technical candidate deployed 12 December. [Release reconciliation](docs/RELEASE_RECONCILIATION_2026-12-13.md) records successful CI/Pages and scheduled monitoring/acquisition. Forecast and prospect API endpoints are live. Conditional scenarios only; no formal v1.0.0 approval, qualified investor pipeline, or independent certification. Earlier release descriptions above are historical.
+
+## Analytical journey navigation
+20 views; the six decision modules appear together in this exact order: Investment Performance → Investment Impact Explorer → Investment Outlook → Investment Allocation Lab → Investor Discovery → Strategic Transformation Lab. Overview shortcuts and previous/next actions follow this sequence. Outlook compares all three conditional scenario trajectories; Allocation Lab alone contains the target simulator. Data and API unchanged. See [navigation notes](docs/ANALYTICAL_JOURNEY.md).
