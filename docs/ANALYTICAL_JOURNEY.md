@@ -15,3 +15,6 @@ Four permanent category buttons; only one horizontal sub-navigation row visible.
 
 ## Full-width navigation refinement — 14 December 2026
 Both horizontal rows now span the viewport, with equal-width desktop tabs and small edge gutters; labels retain intrinsic minimum widths, so narrow screens scroll instead of clipping. Category memory and journey navigation are unchanged. Added geometry regression covering all four categories and narrow-screen access. No data or model changes.
+
+## Wide-screen balance refinement — 14 December 2026
+Supersedes edge-to-edge tab stretching: the navigation shell remains full width, while both rows align to the dashboard's bounded content rail. Four equal primary buttons, readable 15px/14px labels, stronger selected states, compact secondary buttons capped at 250px, and mobile scrolling. The sparse Evidence & Service row no longer stretches three buttons into very wide cells. Added desktop geometry checks at 1905px and 1440px. All routes, data and models preserved.
