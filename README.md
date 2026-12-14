@@ -80,3 +80,5 @@ v0.12.0 technical candidate deployed 12 December. [Release reconciliation](docs/
 Shared signed bar and trend chart system, rounded dynamic axes, separate partial periods, target styling, source-linked contextual notes, holdout/NPV and authority comparisons. Existing data and API unchanged. See [visualisation notes](docs/VISUALISATION_STANDARD.md).
 
 Navigation: four primary categories with one active horizontal child row. All 20 views remain available, including the ordered six-step analytical journey. Each category remembers the last viewed page for the current browser session.
+
+A site-wide investor ticker above the footer displays 12 distinct companies from the existing documented investment and expansion records, links to the underlying sources, and supports pause/play and reduced motion. Announcements are not represented as audited realised expenditure.

@@ -287,3 +287,19 @@ test('2025 annual refresh: foreign-sector jobs, latest vintage flows and coverag
  await openView(page,'National development');await expect(page.locator('#housing-annual-2025')).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('Investor ticker: evidence, footer placement, motion controls and reduced motion',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');const ticker=page.locator('#investor-ticker'),track=page.locator('#investor-ticker-track'),toggle=page.locator('#investor-ticker-toggle');
+ await expect(ticker.locator('a.investor-ticker-name')).toHaveCount(12);
+ await expect(ticker.locator('a.investor-ticker-name').first()).toHaveAttribute('href',/^https?:/);
+ await expect(ticker.locator('a.investor-ticker-name',{hasText:'Eli Lilly and Company'})).toHaveCount(1);
+ await expect(ticker.locator('a.investor-ticker-name',{hasText:'Qualcomm'})).toHaveCount(1);
+ expect(await ticker.evaluate(e=>e.nextElementSibling.tagName)).toBe('FOOTER');
+ await expect(ticker).toHaveAttribute('data-motion','running');await expect(track).toHaveCSS('animation-name','investor-scroll');
+ await toggle.click();await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
+ await expect(ticker.locator('ul[aria-hidden=true]')).toBeHidden();await toggle.click();await expect(ticker).toHaveAttribute('data-motion','running');
+ await openView(page,'Investment Impact Explorer');await expect(ticker).toHaveCount(1);await expect(ticker.locator('a.investor-ticker-name')).toHaveCount(12);
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(ticker).toHaveAttribute('data-motion','paused');await expect(track).toHaveCSS('animation-name','none');
+ await page.reload();await expect(ticker).toHaveAttribute('data-motion','paused');await expect(toggle).toHaveText('Play ticker');
+});
