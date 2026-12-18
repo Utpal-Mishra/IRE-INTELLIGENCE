@@ -1,0 +1,11 @@
+# v0.16.0 Strategic Investment Optimisation Intelligence
+18 December 2026 — conditional decision-support research preview.
+
+## Scope
+Preserve the 20 dashboard views, prior allocation model and evidence; add a separate strategic comparison under the existing target, horizon, baseline and sector headroom. Four editable objective weights and sector preference ratings (economic contribution, employment, innovation, regional benefit), neutral defaults. No measured marginal outcomes. No validated sector weights, regional infrastructure limits, expected job counts, GDP, R&D or ROI. The user can set concentration (15–100% of actually delivered capital) and uniform headroom reduction (0–100%). These are hypothetical, not risk probabilities. Values are cumulative additional client capex at constant 2024 prices from existing conditional baseline, not new FDI.
+
+## Algorithm
+For target T, sector capacities C_i and share limit c, choose largest delivered D <= T satisfying sum(min(C_i,cD)) >= D. Sort capacities ascending; for each k, D <= sum(k smallest capacities)/(1-(n-k)c) whenever denominator is positive. Minimum of those bounds and T gives maximum feasible delivery (including zero). For fixed D, the linear weighted preference objective is maximised greedily in descending weighted score with each allocation bounded by min(C_i,cD). Neutral ties resolve by capacity then original index; weights normalised, reject all zero. Single-objective alternatives are not a full Pareto frontier. Report shortfall and actual share; if zero, indices N/A. Fixed-plan stress clips allocations against stressed capacities without redistribution; report concentration breach if present. Reoptimised stress solves constraints under lower capacity. No invented outcomes.
+
+## Evidence and acceptance
+Historical ABSEI/AES remain descriptive, with differing scope and vintage. Predictive benchmarks not causal coefficients and cannot be mapped to seven planning sectors. Six readiness gates explicitly withheld, machine-readable protocol API. No new empirical sources or methodology acceptance. Independent review, verified actual sector shares, regional capacity, marginal outcomes and stakeholder review remain open.

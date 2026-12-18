@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "snapshot": "2026-12-08",
-  "release": "0.15.0",
+  "release": "0.16.0",
   "observations": [
     {
       "id": "gni",
@@ -9217,5 +9217,64 @@
       "SEC listing documents group association at the filing date; not direct parent, CRO registration, beneficial ownership, site linkage or financial accounts.",
       "Funding amount is the stated transaction or potential ceiling, not Irish ownership, revenue or realised employment. Do not sum unlike currencies or potential and closed funding."
     ]
+  },
+  "strategic_allocation": {
+    "schema_version": "1.0",
+    "status": "conditional_only_not_policy_recommendation",
+    "objectives": [
+      "Economic contribution",
+      "Employment",
+      "Innovation",
+      "Regional benefit"
+    ],
+    "method": "Maximise delivered target with actual-delivered concentration cap, then linear weighted preference; compare fixed and reoptimised stressed capacity.",
+    "default_assumptions": {
+      "weights": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "neutral_preference": 50,
+      "maximum_delivered_sector_pct": 30,
+      "headroom_reduction_pct": 25
+    },
+    "evidence_context": {
+      "absei_vintage": 2024,
+      "aes_vintage": 2025,
+      "survey_series": 104,
+      "planning_sectors": 7,
+      "absei_source": "https://www.enterprise.gov.ie/en/publications/annual-business-survey-of-economic-impact-2024.html",
+      "aes_source": "https://enterprise.gov.ie/en/publications/annual-employment-survey-2025.html"
+    },
+    "gates": [
+      {
+        "measure": "Sector capital shares",
+        "status": "Withheld — no validated capex allocation crosswalk"
+      },
+      {
+        "measure": "Sector and regional capacity",
+        "status": "Withheld — no verified infrastructure or capacity constraints"
+      },
+      {
+        "measure": "Marginal employment, innovation and economic contribution",
+        "status": "Withheld — no attributable outcome coefficients"
+      },
+      {
+        "measure": "Regional benefit",
+        "status": "Withheld — no location-level allocation or local causal estimates"
+      },
+      {
+        "measure": "Forecast and risk calibration",
+        "status": "Withheld — experimental benchmarks are not capex or outcome conversion forecasts"
+      },
+      {
+        "measure": "Independent policy recommendation",
+        "status": "Withheld — methodology and empirical inputs require independent review"
+      }
+    ],
+    "policy_recommendation": null,
+    "expected_outcomes": null,
+    "validated_weights": null
   }
 }
