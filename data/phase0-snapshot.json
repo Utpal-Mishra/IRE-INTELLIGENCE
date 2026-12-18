@@ -2953,7 +2953,7 @@
       "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.17.0",
+  "version": "0.17.1",
   "deadline": "2026-12-13",
   "releaseStatus": "Integrated decision-support release candidate — Public Alpha acceptance pending",
   "rights": {
