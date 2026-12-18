@@ -1,0 +1,14 @@
+# v0.17.0 — Investment, Client & Sector Transparency Intelligence
+18 December 2026. Research pilot; formal Public Alpha acceptance open.
+
+## Coverage
+31 selected records: 27 projects/recruitment cohorts and four financing milestones, 24 company names, 18 filing-listed Irish entities, 22 financial observations, eight thematic categories and 30 distinct published survey sector labels across ABSEI 2024 and AES 2025. No denominator for national investment coverage. Two legacy case records (ADI 2023 and Qualcomm 2026) are represented by richer group records, not added twice. The original source tables remain unchanged. Named companies are not a verified list of IDA clients. Different cohorts or incremental commitments at the same site are not unique sites or additive national expenditure. Funding rounds/ceilings are not capital expenditure.
+
+New public investment sources: IDA releases for Sony Interactive Entertainment (17 April 2025, 100 planned roles) and Datavant (31 March 2025, opened Galway centre and up to 125 roles by end 2027). No matching verified actual jobs or expenditure. Existing v0.14 delivery sources reused; one exact matched gross recruitment cohort, one approximate, zero realised project expenditure records.
+
+New issuer Form 10-K observations: ADI 2023–2025 worldwide/Europe revenue and Irish PP&E (stock, not flow; European distributor/OEM location includes Israel), Lilly 2023–2025 global/Europe revenue and 2025 rounded cash income taxes to Ireland ($6.6bn, includes prior-year payment, not a recurring annual liability or project outcome), J&J 2023–2025 worldwide/Europe customer sales. No Irish revenue inferred from European/global figures. Currency USD million; no FX conversion. Irish legal-entity accounts, direct ownership and site linkage unverified. Financial table sources linked per row. Sources are issuer/agency statements; not independently audited by this project.
+
+## UX and gates
+Investment view contains searchable profile selection, reverse navigation from project to company and theme, theme to project, historical official survey-sector charts with missing observations, JSON export and static /api/v1/profiles.json. Theme labels are editorial navigation only; no crosswalk between them and official published grain. AES agriculture labels differ across the two published measures; separate exact labels retained. Existing 20 views, forecasts and conditional Allocation Lab preserved. No national totals or policy/causal recommendations generated from selected records.
+
+Deterministic build, profile link/coverage/missingness tests, browser and live parity checks. Independent rights/accessibility/methodology review, comprehensive historical acquisition, public support amounts, geographic financial completeness, civic usability research and formal acceptance remain open.

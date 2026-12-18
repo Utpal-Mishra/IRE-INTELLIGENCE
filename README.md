@@ -100,3 +100,7 @@ Selected 7 investment cohorts, 18 filing-listed Irish entities and 4 startup fin
 ## v0.16.0 — Strategic Investment Optimisation Intelligence
 
 Adds an explicitly conditional, multi-objective comparison in the Allocation Lab with actual-delivered concentration constraints, capacity stress and transparent preference trade-offs. Existing historical evidence and models are unchanged. No measured sector weights, outcome coefficients or policy recommendations are asserted. See [methodology](docs/STRATEGIC_ALLOCATION_V016.md).
+
+## v0.17.0 — Investment, Client & Sector Transparency Intelligence
+
+Explore linked selected project/cohort and financing records, company profiles, editorial themes and published survey sectors in Investment. The profile register includes source-linked geographic financial disclosures and explicit missing outcomes. Not a complete national register or confirmed IDA client list. See [profile methodology](docs/PROFILE_INTELLIGENCE_V017.md).
