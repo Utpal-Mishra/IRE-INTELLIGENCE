@@ -61,3 +61,26 @@ footer{background:var(--forest)}
 @media(max-width:820px){.header-inner{flex-wrap:wrap;gap:14px}.workspace-search{flex:1 1 100%;min-width:0}.workspace-results{left:0;right:auto;width:100%}.card{padding:16px}.hero{padding-top:10px}}
 @media(max-width:600px){header{padding:15px 4vw}.profile-facts{grid-template-columns:1fr}.grid{gap:12px}.card{padding:15px}.hero{gap:12px}.profile-heading h3{font-size:21px}.workspace-results{max-height:55vh}}
 @media print{.workspace-search{display:none}header{background:white;color:var(--ink)}header p,header .stamp{color:var(--muted)}.card{box-shadow:none}}
+/* Chart presentation: establish the plot area, clear axis hierarchy, and readable series keys. */
+:root{--plot-tick-size:12px;--plot-label-size:13px}
+.impact-chart-scroll{border:1px solid #e1e7eb;border-radius:8px;background:#fff;margin:14px 0;padding:8px 0;scrollbar-color:#9bb2ab #edf2f5}
+.impact-chart-scroll svg .plot-grid{stroke:#dbe4e9;stroke-width:1}
+.impact-chart-scroll svg .plot-zero{stroke:#8b9da7;stroke-width:1.5}
+.impact-chart-scroll svg .plot-axis-title{font-weight:650}
+.impact-chart-scroll svg .viz-point,.impact-chart-scroll svg .impact-point{stroke-width:2}
+.viz-legend,.alloc-legend{gap:8px 12px}
+.viz-legend span,.alloc-legend span{background:#f4f7f8;border:1px solid #e0e7eb;padding:5px 9px;border-radius:5px;color:#334a57}
+.viz-summary{background:transparent;padding:0;gap:8px}
+.viz-summary span{background:#f4f7f8;border:1px solid #dfe7ea;border-radius:7px;padding:10px 12px}
+.viz-summary strong{display:block;color:#233b46;margin:0 0 3px}
+.viz-bar-row:not(.viz-axis):not(.plot-bar-head){padding:3px 0}
+.viz-track{border-radius:5px;height:20px}
+.viz-fill{height:14px;border-radius:3px}
+.viz-grid{background:#d4dfe4}
+.viz-zero{background:#8296a0}
+.alloc-focused{background:#007b55!important}
+.plot-data{margin:10px 0 16px}
+.plot-data summary{color:#006b4b;font-size:13px;cursor:pointer;font-weight:650}
+.plot-data .scroll{max-height:300px;overflow:auto;margin-top:8px}
+.plot-data thead th{position:sticky;top:0}
+@media(max-width:600px){.impact-chart-scroll{padding:5px 0}.viz-legend span,.alloc-legend span{padding:4px 7px}.viz-summary span{flex-basis:100%}}

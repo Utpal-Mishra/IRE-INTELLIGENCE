@@ -8,3 +8,4 @@
 - Release increments software version only; historical and 2025 evidence unchanged. No acceptance gate or research gap closed by visual work.
 - Full county map, separate role-specific workbench, dark mode and advanced cross-company comparison remain future scope.
 - Browser tests include keyboard search dismissal, profile navigation and mobile overflow. Automated tests are not independent accessibility certification.
+- Plot refinement: 12px ticks and 13px shared labels, restrained grid and explicit zero lines, stronger distinction between investment and outcome hues, readable keys and summary cards, scroll containers, and expandable exact-value tables for shared line plots. No interpolation or chart scale manipulation.

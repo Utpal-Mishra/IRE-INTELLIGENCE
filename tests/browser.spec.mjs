@@ -150,13 +150,13 @@ test('Consistent screen-space plot typography across chart families and viewport
     const scale=Math.hypot(svg.getScreenCTM().a,svg.getScreenCTM().b);
     for(const text of svg.querySelectorAll('text')){
      const heading=text.matches('svg>text:first-child, text[font-weight="600"]');
-     const expected=heading?12:11;
+     const expected=heading?13:12;
      const actual=parseFloat(getComputedStyle(text).fontSize)*scale;
      if(Math.abs(actual-expected)>.2)errors.push([text.textContent,actual,expected]);
     }
    }
    for(const el of document.querySelectorAll('.viz-axis,.viz-caption,.viz-legend,.viz-summary,.viz-bar-row:not(.viz-axis),.viz-name,.viz-value,.alloc-legend,.alloc-sector,.alloc-pair,.alloc-bar,.chart-row')){
-    const expected=el.matches('.viz-axis')?11:12;
+    const expected=el.matches('.viz-axis')?12:13;
     if(Math.abs(parseFloat(getComputedStyle(el).fontSize)-expected)>.1)errors.push([el.className,expected]);
    }
    return errors;
@@ -198,7 +198,7 @@ test('Analytical Journey line plot audit: all six tabs, scaling and filter state
      }
     }
     for(const label of svg.querySelectorAll('text')){
-     const expected=label.matches('svg>text:first-child,text[font-weight="600"]')?12:11;
+     const expected=label.matches('svg>text:first-child,text[font-weight="600"]')?13:12;
      if(Math.abs(parseFloat(getComputedStyle(label).fontSize)*scale-expected)>.2)errors.push('scaled label '+label.textContent);
     }
    }
@@ -417,4 +417,14 @@ test('institutional shell, curated global search, and profile summaries',async({
  await page.screenshot({path:'test-results/institutional-mobile.png',fullPage:false});
  await page.setViewportSize({width:1440,height:1000});
  await page.screenshot({path:'test-results/institutional-desktop.png',fullPage:false});
+});
+
+test('shared line plots expose exact values and retain axis units',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ const plot=page.locator('.viz-series').first();
+ await expect(plot.locator('svg .plot-axis-title[data-axis="y"]')).not.toBeEmpty();
+ await expect(plot.locator('.plot-data summary')).toContainText('View plotted values');
+ await plot.locator('.plot-data summary').click();
+ await expect(plot.locator('.plot-data table')).toBeVisible();
+ await expect(plot.locator('.plot-grid').first()).toBeVisible();
 });
