@@ -426,5 +426,5 @@ test('shared line plots expose exact values and retain axis units',async({page})
  await expect(plot.locator('.plot-data summary')).toContainText('View plotted values');
  await plot.locator('.plot-data summary').click();
  await expect(plot.locator('.plot-data table')).toBeVisible();
- await expect(plot.locator('.plot-grid').first()).toBeVisible();
+ await expect(plot.locator('.plot-grid').first()).toHaveCSS('stroke','rgb(219, 228, 233)');
 });
