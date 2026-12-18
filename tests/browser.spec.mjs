@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.13.0'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.14.0'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -325,4 +325,22 @@ test('Reviewed survey data and uncalibrated allocation context',async({page})=>{
  await openView(page,'Investment Allocation Lab');
  await page.getByText('Observed sector evidence · not allocation weights',{exact:true}).click();
  await expect(page.getByText('Simulation assumptions are unchanged.',{exact:false})).toBeVisible();
+});
+test('Corporate lifecycle registers distinguish delivered, approximate and potential evidence',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await openView(page,'Retention & Brexit');
+ await expect(page.locator('#ci-delivery-results')).toContainText('7 selected project cohorts');
+ await page.locator('#ci-delivery-query').fill('Freudenberg');
+ await expect(page.locator('#ci-delivery-results')).toContainText('2 selected project cohorts');
+ await expect(page.locator('#ci-delivery-results')).toContainText('100%');
+ await page.locator('#ci-delivery-query').fill('Dexcom');
+ await expect(page.locator('#ci-delivery-results')).toContainText('Almost 500');
+ await expect(page.locator('#ci-delivery-results')).toContainText('Not assessed');
+ const dl=page.waitForEvent('download');await page.locator('#ci-delivery-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-delivery.csv');
+ await openView(page,'Investment Performance');
+ await page.locator('#ci-entity-group').selectOption({label:'Analog Devices, Inc.'});
+ await expect(page.locator('#ci-entity-results')).toContainText('7 selected filing-listed Irish entities');
+ await openView(page,'Irish startups');
+ await expect(page.getByText('Potential ceiling · not secured',{exact:true})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
