@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.16.0'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.17.0'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -358,7 +358,7 @@ test('Predictive benchmark screen, holdout, ten-year abstention and API export',
  const dl=page.waitForEvent('download');await page.locator('#pi-export').click();expect((await dl).suggestedFilename()).toBe('ire-predictive-benchmark.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  const response=await page.request.get('http://127.0.0.1:8000/api/v1/predictive.json');
- expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.16.0');expect(j.series.length).toBe(104);
+ expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.0');expect(j.series.length).toBe(104);
 });
 
 test('Strategic allocation preferences, stress, abstention and API',async({page})=>{
@@ -373,5 +373,28 @@ test('Strategic allocation preferences, stress, abstention and API',async({page}
  await page.locator('#so-reset').click();
  const dl=page.waitForEvent('download');await page.locator('#so-export').click();expect((await dl).suggestedFilename()).toBe('ire-strategic-allocation.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.16.0');expect(j.policy_recommendation).toBeNull();
+ const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.17.0');expect(j.policy_recommendation).toBeNull();
+});
+
+test('Linked profiles, geography, survey grain, source scope and API',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await openView(page,'Investment');
+ await expect(page.locator('#profile-section')).toContainText('27');
+ await page.locator('#pr-query').fill('Freudenberg');
+ await page.locator('#pr-id').selectOption('freu-2024');
+ await expect(page.locator('#pr-result')).toContainText('100% of reported planned roles');
+ await page.getByRole('button',{name:'View company profile',exact:true}).click();
+ await expect(page.locator('#pr-result')).toContainText('Freudenberg Medical');
+ await page.locator('#pr-query').fill('Analog Devices');
+ await expect(page.locator('#pr-result')).toContainText('Property, plant and equipment');
+ await expect(page.locator('#pr-result')).toContainText('distributor/OEM');
+ await page.locator('#pr-type').selectOption('survey');
+ await page.locator('#pr-query').fill('Medical Devices');
+ await expect(page.locator('#pr-result')).toContainText('AES');
+ await page.locator('#pr-type').selectOption('theme');
+ await page.locator('#pr-query').fill('Semiconductors');
+ await expect(page.locator('#pr-result')).toContainText('not a validated statistical crosswalk');
+ const dl=page.waitForEvent('download');await page.locator('#pr-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-profile.json');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.0');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
 });

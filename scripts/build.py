@@ -2,6 +2,7 @@
 import json, pathlib, re, math, hashlib, argparse, sys
 from predictive_intelligence import build_predictive
 from strategic_protocol import build_strategic
+from profile_intelligence import build_profiles
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"phase0-snapshot.json"
 HTML=ROOT/"index.html"
@@ -82,6 +83,7 @@ def validate(d):
     if "corporateIntelligence" in d: validate_corporate(d["corporateIntelligence"])
     if "predictiveIntelligence" in d and d["predictiveIntelligence"]!=build_predictive(d): raise ValueError("Predictive benchmark reproduction mismatch")
     if "strategicAllocation" in d and d["strategicAllocation"]!=build_strategic(d): raise ValueError("Strategic protocol mismatch")
+    if "profileIntelligence" in d and d["profileIntelligence"]!=build_profiles(d): raise ValueError("Profile register reproduction mismatch")
     return len(seen)
 def validate_enterprise(e):
     expected={"sales":494167,"employment":264644,"exports":474982,"payroll":26029,"irish_materials":5123,"irish_services":12162,"value_added":199737,"direct_expenditure":43314,"aes_total":325288,"aes_pft":306679}
@@ -142,7 +144,7 @@ def run(check=False):
     api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"],"assurance":d["assurance"],"outlook_evidence":d["outlookEvidence"]}
     if "lifecycle" in d: api["investment_lifecycle"]=d["lifecycle"]
     if "alphaCandidate" in d: api["alpha_candidate"]=d["alphaCandidate"]
-    for key,api_key in (("enterpriseEvidence","enterprise_evidence"),("annualRefresh2025","annual_refresh_2025"),("outcomeContribution","outcome_contribution"),("corporateIntelligence","corporate_intelligence"),("strategicAllocation","strategic_allocation")):
+    for key,api_key in (("enterpriseEvidence","enterprise_evidence"),("annualRefresh2025","annual_refresh_2025"),("outcomeContribution","outcome_contribution"),("corporateIntelligence","corporate_intelligence"),("strategicAllocation","strategic_allocation"),("profileIntelligence","profile_intelligence")):
         if key in d: api[api_key]=d[key]
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
@@ -166,6 +168,12 @@ def run(check=False):
         payload=dict(release=d["version"],snapshot=d["snapshot"],**d["strategicAllocation"])
         if check:
             if json.loads(target.read_text(encoding="utf-8"))!=payload: raise ValueError("Strategic API mismatch")
+        else: target.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if "profileIntelligence" in d:
+        target=ROOT/"api"/"v1"/"profiles.json"
+        payload=dict(release=d["version"],snapshot=d["snapshot"],**d["profileIntelligence"])
+        if check:
+            if json.loads(target.read_text(encoding="utf-8"))!=payload: raise ValueError("Profile API mismatch")
         else: target.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     manifest={"version":d.get("version"),"snapshot":d.get("snapshot"),"observations":n,"sources":len(d["sources"]),"snapshot_sha256":hashlib.sha256(raw).hexdigest(),"html_sha256":hashlib.sha256(HTML.read_bytes()).hexdigest(),"validation":"schema_and_reconciliation_passed","release_status":"preview_candidate"}
     print(json.dumps(manifest,indent=2))
