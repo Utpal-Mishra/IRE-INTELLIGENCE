@@ -107,3 +107,6 @@ Explore linked selected project/cohort and financing records, company profiles, 
 
 ### v0.17.1 — Institutional interface refresh
 Compact visual shell, curated cross-section/profile search, profile evidence summaries, consistent semantic styling and responsive layouts. All existing evidence and analytical views remain intact. See [release scope](docs/INSTITUTIONAL_UI_V0171.md).
+
+### v0.17.2 — Adaptive visual intelligence and evidence comparison
+Responsive shared line plots, source-qualified two-record comparison, official survey overlays, regional evidence layers and local-authority drill-through. See [release scope and limits](docs/VISUAL_WORKBENCH_V0172.md).

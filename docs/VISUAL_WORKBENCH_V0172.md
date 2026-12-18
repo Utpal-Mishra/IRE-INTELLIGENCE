@@ -1,0 +1,8 @@
+# v0.17.2 — Adaptive visual intelligence and evidence comparison
+18 December 2026 · Independent preview, not an official government or IDA product.
+
+- Adaptive shared line plots redraw to measured container width, maintaining chart height, points, gaps, original units, zero references and exact-value tables. Sparse x-axis labels on narrow displays preserve all observations. Highly dense Impact Explorer dual-axis/annual bar plots retain deliberate horizontal scrolling.
+- Compare two investment records, two company profiles, or two official survey sectors. Project comparisons preserve original currency, amount basis, hiring basis, period, stage and sources; never subtract or rank unlike values. Company comparisons align reported geography/measure/year/unit in tables without asserting comparable accounting or geographic definitions. Survey overlays require identical survey, measure, label and unit; missing/suppressed periods remain gaps. Comparison JSON preserves the individual records and limitations.
+- Regional evidence workspace uses the existing eight-region schematic and all 31 published local-authority housing rows. Toggle regional IDA-client employment change (2025) versus absolute new dwelling completions (2026 Q3); inspect authorities, export selected evidence and hand off to the existing housing view. No geospatial boundary, project-site attribution, suitability score, causal association or per-capita ranking is claimed.
+- Global search and profile shortcut provide direct access to the comparison workspace.
+- No new factual data or changes to analytical methods, profiles or sources. Historical expansion, authoritative boundary geometry and independent accessibility/methodology/rights acceptance remain open.

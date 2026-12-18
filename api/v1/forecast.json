@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "release": "0.17.1",
+  "release": "0.17.2",
   "snapshot": "2026-12-08",
   "status": "conditional_scenarios_not_validated_forecast",
   "assumptions": {
