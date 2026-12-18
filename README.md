@@ -104,3 +104,6 @@ Adds an explicitly conditional, multi-objective comparison in the Allocation Lab
 ## v0.17.0 — Investment, Client & Sector Transparency Intelligence
 
 Explore linked selected project/cohort and financing records, company profiles, editorial themes and published survey sectors in Investment. The profile register includes source-linked geographic financial disclosures and explicit missing outcomes. Not a complete national register or confirmed IDA client list. See [profile methodology](docs/PROFILE_INTELLIGENCE_V017.md).
+
+### v0.17.1 — Institutional interface refresh
+Compact visual shell, curated cross-section/profile search, profile evidence summaries, consistent semantic styling and responsive layouts. All existing evidence and analytical views remain intact. See [release scope](docs/INSTITUTIONAL_UI_V0171.md).

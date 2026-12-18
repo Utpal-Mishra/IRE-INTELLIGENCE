@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.17.0'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.17.1'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -358,7 +358,7 @@ test('Predictive benchmark screen, holdout, ten-year abstention and API export',
  const dl=page.waitForEvent('download');await page.locator('#pi-export').click();expect((await dl).suggestedFilename()).toBe('ire-predictive-benchmark.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  const response=await page.request.get('http://127.0.0.1:8000/api/v1/predictive.json');
- expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.0');expect(j.series.length).toBe(104);
+ expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.1');expect(j.series.length).toBe(104);
 });
 
 test('Strategic allocation preferences, stress, abstention and API',async({page})=>{
@@ -373,7 +373,7 @@ test('Strategic allocation preferences, stress, abstention and API',async({page}
  await page.locator('#so-reset').click();
  const dl=page.waitForEvent('download');await page.locator('#so-export').click();expect((await dl).suggestedFilename()).toBe('ire-strategic-allocation.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.17.0');expect(j.policy_recommendation).toBeNull();
+ const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.17.1');expect(j.policy_recommendation).toBeNull();
 });
 
 test('Linked profiles, geography, survey grain, source scope and API',async({page})=>{
@@ -396,5 +396,25 @@ test('Linked profiles, geography, survey grain, source scope and API',async({pag
  await expect(page.locator('#pr-result')).toContainText('not a validated statistical crosswalk');
  const dl=page.waitForEvent('download');await page.locator('#pr-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-profile.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.0');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.1');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
+});
+
+test('institutional shell, curated global search, and profile summaries',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('header')).toHaveCSS('background-color','rgb(16, 47, 41)');
+ const search=page.getByRole('searchbox',{name:'Find a section or profile'});
+ await search.fill('Investment Impact Explorer');
+ await page.locator('#workspace-results button').first().click();
+ await expect(page.getByRole('heading',{name:'How do economic outcomes evolve alongside investment?'})).toBeVisible();
+ await search.fill('company profile');
+ await page.locator('#workspace-results button').first().click();
+ await expect(page.locator('#pr-type')).toHaveValue('client');
+ await expect(page.locator('#pr-result .profile-fact')).toHaveCount(3);
+ await search.fill('zzzzxyz');await expect(page.locator('#workspace-results')).toContainText('No matching');
+ await search.press('Escape');await expect(page.locator('#workspace-results')).toBeHidden();
+ await page.setViewportSize({width:390,height:844});await openView(page,'Overview');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+ await page.screenshot({path:'test-results/institutional-mobile.png',fullPage:false});
+ await page.setViewportSize({width:1440,height:1000});
+ await page.screenshot({path:'test-results/institutional-desktop.png',fullPage:false});
 });
