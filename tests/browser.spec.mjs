@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.12.0'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.13.0'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -312,4 +312,17 @@ test('Investor logos load locally with consistent dimensions and text fallback',
  for(const r of report){const img=links.locator('img[src="assets/logos/'+r.file+'"]');await expect(img).toHaveCount(1);if(r.status==='ready'){await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBeTruthy();await expect(img).toHaveCSS('object-fit','contain')}else{await expect(img).toBeHidden();await expect(img.locator('xpath=following-sibling::span')).toBeVisible()}}
  expect(await links.evaluateAll(nodes=>new Set(nodes.map(n=>Math.round(n.getBoundingClientRect().width))).size)).toBe(1);
  await expect(ticker.locator('button')).toHaveCount(0);await page.locator('#investor-ticker').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/investor-logo-ticker.png',fullPage:false});
+});
+
+test('Reviewed survey data and uncalibrated allocation context',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await openView(page,'Investment Impact Explorer');
+ await page.locator('#impact-factor').selectOption('survey_aes_pft_23');
+ await page.locator('#impact-mode').selectOption('raw');
+ await expect(page.locator('#impact-result')).toContainText('AES permanent full-time employment');
+ await page.getByText('Enterprise survey evidence · historical coverage and disclosure',{exact:true}).click();
+ await expect(page.getByText('Unexpected 2025 cells',{exact:false})).toBeVisible();
+ await openView(page,'Investment Allocation Lab');
+ await page.getByText('Observed sector evidence · not allocation weights',{exact:true}).click();
+ await expect(page.getByText('Simulation assumptions are unchanged.',{exact:false})).toBeVisible();
 });
