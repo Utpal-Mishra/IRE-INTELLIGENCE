@@ -1,0 +1,9 @@
+// Evidence context is descriptive; never passed to allocationModel.
+function enterpriseEvidenceView(){
+ const E=D.enterpriseEvidence;
+ return '<details class="card section"><summary>Enterprise survey evidence · historical coverage and disclosure</summary><p class="note">'+esc(E.scope)+'. Source: Department of Enterprise, Tourism and Employment. '+external(E.sources.absei.publication,"ABSEI 2024")+' · '+external(E.sources.aes.publication,"AES 2025")+'</p>'+table(["Measure","Published vintage","Years","Sector rows","Missing cells"],E.tables.map(t=>[esc(t.label),E.sources[t.source].vintage,t.years[0]+"–"+t.years.at(-1),t.rows.length-1,t.rows.reduce((n,r)=>n+r.values.filter(v=>v===null).length,0)]))+E.caveats.map(c=>'<p class="note">'+esc(c)+'</p>').join("")+'<p class="note">'+external("https://enterprise.gov.ie/en/re-use-of-public-service-info/","Source reuse terms")+' · '+'<a href="api/v1/observations.json">Machine-readable evidence</a>'+'</p></details>';
+}
+function enterpriseAllocationEvidence(){
+ const E=D.enterpriseEvidence,t=E.tables.find(x=>x.id==="direct_expenditure"),total=t.rows.at(-1).values.at(-1);
+ return '<details class="card section"><summary>Observed sector evidence · not allocation weights</summary><p class="note">2024 foreign-owned agency-client direct expenditure, nominal EUR millions. The six survey sectors do not correspond to the seven planning sectors. Expenditure is not capital investment, a return or capacity. Simulation assumptions are unchanged.</p>'+table(["ABSEI broad sector","Direct expenditure (€m)","Share of published total (%)"],t.rows.slice(0,-1).map(r=>[esc(r.sector),f(r.values.at(-1)),f(100*r.values.at(-1)/total)]))+'<p class="note">Source: '+external(E.sources.absei.csv,"DETE ABSEI 2024, table 19")+'. Published total €'+f(total)+'m; rounded shares. No validated sector capex or return denominator available.</p></details>';
+}

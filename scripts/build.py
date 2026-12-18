@@ -75,7 +75,23 @@ def validate(d):
             if abs(r["mae"]-sum(abs(x["predicted"]-x["actual"]) for x in r["rows"])/len(r["rows"]))>1e-8: raise ValueError("Model MAE mismatch")
         if b["selected"]!=min(b["results"],key=lambda r:(r["mae"],r["model"]))["name"] or b["capexForecast"] is not None or b["sectorForecast"] is not None: raise ValueError("Model selection / abstention")
         if len(a["sector_evidence"]["rows"])!=3 or not a["sector_evidence"]["source"].startswith("https://"): raise ValueError("Sector evidence contract")
+    if "enterpriseEvidence" in d:
+        validate_enterprise(d["enterpriseEvidence"])
     return len(seen)
+def validate_enterprise(e):
+    expected={"sales":494167,"employment":264644,"exports":474982,"payroll":26029,"irish_materials":5123,"irish_services":12162,"value_added":199737,"direct_expenditure":43314,"aes_total":325288,"aes_pft":306679}
+    if set(expected)!={t["id"] for t in e["tables"]}: raise ValueError("Survey table coverage")
+    for t in e["tables"]:
+        aes=t["source"]=="aes"
+        if t["years"]!=list(range(2016,2026) if aes else range(2000,2025)): raise ValueError("Survey vintage")
+        rows=t["rows"]
+        if len(rows)!=(24 if aes else 7) or len({r["sector"] for r in rows})!=len(rows) or rows[-1]["sector"]!="Grand Total": raise ValueError("Survey grain")
+        if any(len(r["values"])!=len(t["years"]) or any(v is not None and (type(v)!=int or (v<0 and t["id"]!="value_added")) for v in r["values"]) for r in rows): raise ValueError("Survey values")
+        if rows[-1]["values"][-1]!=expected[t["id"]]: raise ValueError("Survey headline")
+        for i in range(len(t["years"])):
+            values=[r["values"][i] for r in rows]
+            if values[-1] is None or (aes and None in values): raise ValueError("Survey totals missing")
+            if None not in values and abs(sum(values[:-1])-values[-1])>(0 if aes else 2): raise ValueError("Survey sector reconciliation")
 def derived_endpoints(d):
     o=d['outlookEvidence']
     s=o["scenario"]
@@ -101,6 +117,8 @@ def run(check=False):
     api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"],"assurance":d["assurance"],"outlook_evidence":d["outlookEvidence"]}
     if "lifecycle" in d: api["investment_lifecycle"]=d["lifecycle"]
     if "alphaCandidate" in d: api["alpha_candidate"]=d["alphaCandidate"]
+    for key,api_key in (("enterpriseEvidence","enterprise_evidence"),("annualRefresh2025","annual_refresh_2025"),("outcomeContribution","outcome_contribution")):
+        if key in d: api[api_key]=d[key]
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
         if json.loads(api_path.read_text(encoding="utf-8"))!=api: raise ValueError("Static API snapshot mismatch")

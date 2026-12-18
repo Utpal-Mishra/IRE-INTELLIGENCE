@@ -3,7 +3,7 @@ Ireland's Economic, Innovation & National Development Intelligence Platform
 
 An independent public-interest initiative to connect Ireland's economic performance, investment, innovation, infrastructure, environmental sustainability and societal well-being with transparent, reproducible evidence.
 
-**Status:** Integrated decision-support technical candidate (v0.12.0); formal Public Alpha acceptance remains open, target 13 December 2026. Previous v0.10.0 browser, acquisition and deployment runs passed; check current release evidence. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
+**Status:** Integrated decision-support technical candidate (v0.13.0); formal Public Alpha acceptance remains open, target 13 December 2026. Previous v0.10.0 browser, acquisition and deployment runs passed; check current release evidence. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
 
 ## Mission
 Help residents, policymakers, enterprises, researchers and prospective investors understand Ireland's past, present and possible futures, and assess development opportunities and trade-offs.
@@ -84,3 +84,7 @@ Navigation: four primary categories with one active horizontal child row. All 20
 A site-wide investor ticker above the footer displays 12 distinct companies from the existing documented investment and expansion records, links to the underlying sources, and supports hover/focus pausing, keyboard Space or non-link strip click to toggle motion, and reduced motion; no visible pause button. Announcements are not represented as audited realised expenditure.
 
 Investor ticker logo cards use locally bundled source-attributed assets, with fallback company names and the existing investment source links. See assets/logos/credits.json and docs/INVESTOR_TICKER.md.
+
+## v0.13.0 — Data Completeness and Evidence Intelligence
+
+Reviewed foreign-owned AES 2016–2025 and ABSEI 2000–2024 survey subset in canonical snapshot, Impact Explorer and API; Allocation Lab displays descriptive expenditure context without changing assumed weights. [Evidence audit](docs/DATA_COMPLETENESS_V013.md). Formal acceptance remains open.

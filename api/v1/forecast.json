@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "release": "0.12.0",
+  "release": "0.13.0",
   "snapshot": "2026-12-08",
   "status": "conditional_scenarios_not_validated_forecast",
   "assumptions": {
@@ -372,7 +372,7 @@
         {
           "name": "Engineering and advanced manufacturing",
           "share_pct": 10,
-          "capex_eur_bn": 3
+          "capex_eur_bn": 3.0
         },
         {
           "name": "Clean energy and circularity",
@@ -432,17 +432,17 @@
         {
           "name": "AI, digital and cybersecurity",
           "share_pct": 18,
-          "capex_eur_bn": 9
+          "capex_eur_bn": 9.0
         },
         {
           "name": "MedTech and digital health",
           "share_pct": 12,
-          "capex_eur_bn": 6
+          "capex_eur_bn": 6.0
         },
         {
           "name": "Engineering and advanced manufacturing",
           "share_pct": 10,
-          "capex_eur_bn": 5
+          "capex_eur_bn": 5.0
         },
         {
           "name": "Clean energy and circularity",
@@ -517,37 +517,37 @@
         {
           "name": "Pharma and biopharma",
           "share_pct": 25,
-          "capex_eur_bn": 25
+          "capex_eur_bn": 25.0
         },
         {
           "name": "Semiconductors and photonics",
           "share_pct": 25,
-          "capex_eur_bn": 25
+          "capex_eur_bn": 25.0
         },
         {
           "name": "AI, digital and cybersecurity",
           "share_pct": 18,
-          "capex_eur_bn": 18
+          "capex_eur_bn": 18.0
         },
         {
           "name": "MedTech and digital health",
           "share_pct": 12,
-          "capex_eur_bn": 12
+          "capex_eur_bn": 12.0
         },
         {
           "name": "Engineering and advanced manufacturing",
           "share_pct": 10,
-          "capex_eur_bn": 10
+          "capex_eur_bn": 10.0
         },
         {
           "name": "Clean energy and circularity",
           "share_pct": 7,
-          "capex_eur_bn": 7
+          "capex_eur_bn": 7.0
         },
         {
           "name": "Finance and other services",
           "share_pct": 3,
-          "capex_eur_bn": 3
+          "capex_eur_bn": 3.0
         }
       ]
     },
@@ -558,7 +558,7 @@
         {
           "year": 2027,
           "projects": 250,
-          "capex_eur_bn": 13
+          "capex_eur_bn": 13.0
         },
         {
           "year": 2028,
@@ -618,7 +618,7 @@
         {
           "year": 2027,
           "projects": 250,
-          "capex_eur_bn": 13
+          "capex_eur_bn": 13.0
         },
         {
           "year": 2028,
@@ -688,7 +688,7 @@
         {
           "year": 2027,
           "projects": 250,
-          "capex_eur_bn": 13
+          "capex_eur_bn": 13.0
         },
         {
           "year": 2028,
@@ -783,7 +783,7 @@
         {
           "year": 2027,
           "projects": 320,
-          "capex_eur_bn": 16
+          "capex_eur_bn": 16.0
         },
         {
           "year": 2028,
@@ -843,7 +843,7 @@
         {
           "year": 2027,
           "projects": 320,
-          "capex_eur_bn": 16
+          "capex_eur_bn": 16.0
         },
         {
           "year": 2028,
@@ -913,7 +913,7 @@
         {
           "year": 2027,
           "projects": 320,
-          "capex_eur_bn": 16
+          "capex_eur_bn": 16.0
         },
         {
           "year": 2028,
