@@ -96,3 +96,7 @@ Selected 7 investment cohorts, 18 filing-listed Irish entities and 4 startup fin
 ## v0.15.0 — Predictive and Forecasting Intelligence
 
 104 enterprise survey series screened at 1, 3, 5 and 10 years against a chronological holdout. Experimental outcome benchmarks only; failure/insufficient history withholds estimates; no validated capex weights or forecasts. [Methodology](docs/PREDICTIVE_INTELLIGENCE_V015.md).
+
+## v0.16.0 — Strategic Investment Optimisation Intelligence
+
+Adds an explicitly conditional, multi-objective comparison in the Allocation Lab with actual-delivered concentration constraints, capacity stress and transparent preference trade-offs. Existing historical evidence and models are unchanged. No measured sector weights, outcome coefficients or policy recommendations are asserted. See [methodology](docs/STRATEGIC_ALLOCATION_V016.md).
