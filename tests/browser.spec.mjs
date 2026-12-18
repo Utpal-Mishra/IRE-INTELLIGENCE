@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.17.1'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.17.2'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -358,7 +358,7 @@ test('Predictive benchmark screen, holdout, ten-year abstention and API export',
  const dl=page.waitForEvent('download');await page.locator('#pi-export').click();expect((await dl).suggestedFilename()).toBe('ire-predictive-benchmark.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  const response=await page.request.get('http://127.0.0.1:8000/api/v1/predictive.json');
- expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.1');expect(j.series.length).toBe(104);
+ expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.2');expect(j.series.length).toBe(104);
 });
 
 test('Strategic allocation preferences, stress, abstention and API',async({page})=>{
@@ -373,7 +373,7 @@ test('Strategic allocation preferences, stress, abstention and API',async({page}
  await page.locator('#so-reset').click();
  const dl=page.waitForEvent('download');await page.locator('#so-export').click();expect((await dl).suggestedFilename()).toBe('ire-strategic-allocation.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.17.1');expect(j.policy_recommendation).toBeNull();
+ const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.17.2');expect(j.policy_recommendation).toBeNull();
 });
 
 test('Linked profiles, geography, survey grain, source scope and API',async({page})=>{
@@ -396,7 +396,7 @@ test('Linked profiles, geography, survey grain, source scope and API',async({pag
  await expect(page.locator('#pr-result')).toContainText('not a validated statistical crosswalk');
  const dl=page.waitForEvent('download');await page.locator('#pr-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-profile.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.1');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.2');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
 });
 
 test('institutional shell, curated global search, and profile summaries',async({page})=>{
@@ -427,4 +427,50 @@ test('shared line plots expose exact values and retain axis units',async({page})
  await plot.locator('.plot-data summary').click();
  await expect(plot.locator('.plot-data table')).toBeVisible();
  await expect(plot.locator('.plot-grid').first()).toHaveCSS('stroke','rgb(219, 228, 233)');
+});
+
+test('Adaptive shared charts fit narrow cards and preserve every observation',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ const plot=page.locator('.adaptive-chart').first();
+ const points=await plot.locator('circle').count();expect(points).toBe(11);
+ for(const width of [1440,390,1905]){
+  await page.setViewportSize({width,height:900});
+  await expect.poll(()=>plot.evaluate(svg=>Math.abs(svg.viewBox.baseVal.width-svg.parentElement.clientWidth))).toBeLessThan(5);
+  await expect(plot.locator('circle')).toHaveCount(points);
+  await expect.poll(()=>plot.evaluate(svg=>svg.parentElement.scrollWidth-svg.parentElement.clientWidth)).toBeLessThan(3);
+  await expect(plot.locator('text').filter({hasText:'2025'})).toHaveCount(1);
+ }
+ await page.screenshot({path:'test-results/adaptive-overview.png',fullPage:false});
+});
+
+test('Comparison workspace preserves evidence grain and exports source records',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ const search=page.getByRole('searchbox',{name:'Find a section or profile'});await search.fill('Compare investment evidence');await page.locator('#workspace-results button').first().click();
+ await expect(page.locator('#cmp-result')).toContainText('No amount difference or ranking');
+ await page.locator('#cmp-b').selectOption(await page.locator('#cmp-a').inputValue());
+ await expect(page.locator('#cmp-result')).toContainText('Choose two distinct records');
+ await expect(page.locator('#cmp-export')).toBeDisabled();
+ await page.locator('#cmp-type').selectOption('client');
+ await expect(page.locator('#cmp-result')).toContainText('Coverage counts are not business performance');
+ await expect(page.locator('#cmp-result')).toContainText('Ireland · issuer-reported evidence');
+ await page.locator('#cmp-type').selectOption('survey');
+ await expect(page.locator('#cmp-result')).toContainText('shared reported years');
+ await page.locator('#cmp-measure').selectOption('employment');
+ await expect(page.locator('#cmp-result .viz-svg')).toBeVisible();
+ await expect(page.locator('#cmp-result')).toContainText('Missing/suppressed observations remain gaps');
+ const dl=page.waitForEvent('download');await page.locator('#cmp-export').click();expect((await dl).suggestedFilename()).toBe('ire-profile-comparison.json');
+ const aes=await page.locator('#cmp-b option').evaluateAll(opts=>opts.find(o=>o.value.startsWith('aes:')).value);
+ await page.locator('#cmp-b').selectOption(aes);await expect(page.locator('#cmp-result')).toContainText('No shared comparable measure');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('Regional explorer switches evidence layers and links selected authorities',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');await openView(page,'Regions & partners');
+ await page.locator('[data-region="Midlands"]').click();await expect(page.locator('#region-detail')).toContainText('-5.3%');await expect(page.locator('#region-detail')).toContainText('573');
+ await expect(page.locator('#reg-table')).toContainText('Westmeath');
+ await page.locator('#reg-layer').selectOption('housing');await expect(page.locator('[data-region="Midlands"]')).toContainText('573');
+ await expect(page.locator('#reg-legend')).toContainText('absolute completions');
+ const dl=page.waitForEvent('download');await page.locator('#reg-export').click();expect((await dl).suggestedFilename()).toBe('ire-regional-evidence.csv');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.locator('#reg-national').click();await expect(page.locator('#la-region')).toHaveValue('Midlands');await expect(page.locator('#la-results')).toContainText('573');
 });
