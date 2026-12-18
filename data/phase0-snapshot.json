@@ -2953,7 +2953,7 @@
       "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.13.0",
+  "version": "0.14.0",
   "deadline": "2026-12-13",
   "releaseStatus": "Integrated decision-support release candidate — Public Alpha acceptance pending",
   "rights": {
@@ -8845,5 +8845,550 @@
         306679
       ]
     }
+  },
+  "corporateIntelligence": {
+    "schema_version": "1.0",
+    "reviewed": "2026-12-18",
+    "coverage": "Selected public issuer/agency statements and filing-listed entities; not exhaustive or independent audit.",
+    "sources": {
+      "freu24": {
+        "publisher": "IDA Ireland",
+        "date": "2024-11-07",
+        "url": "https://www.idaireland.com/latest-news/press-release/freudenberg-medical-opens-expanded-facility-in-co-leitrim",
+        "title": "2024 expanded facility and 250 planned roles"
+      },
+      "freu26": {
+        "publisher": "IDA Ireland",
+        "date": "2026-12-11",
+        "url": "https://www.idaireland.com/latest-news/press-release/freudenberg-medical-announces-200-new-jobs-in-co-leitrim",
+        "title": "2026 recruitment update and new plan"
+      },
+      "dex24": {
+        "publisher": "IDA Ireland",
+        "date": "2024-01-22",
+        "url": "https://www.idaireland.com/latest-news/press-release/dexcom-officially-breaks-ground-on-athenry-site",
+        "title": "Athenry ground-breaking and employment target"
+      },
+      "dex26": {
+        "publisher": "IDA Ireland",
+        "date": "2026-11-19",
+        "url": "https://www.idaireland.com/latest-news/press-release/dexcom-marks-athenry-opening",
+        "title": "Athenry opening and recruitment update"
+      },
+      "inf26": {
+        "publisher": "IDA Ireland",
+        "date": "2026-03-06",
+        "url": "https://www.idaireland.com/latest-news/press-release/infineon-technologies-officially-opens-in-cork",
+        "title": "Cork R&D site opening"
+      },
+      "ded26": {
+        "publisher": "IDA Ireland",
+        "date": "2026-07-08",
+        "url": "https://www.idaireland.com/latest-news/press-release/dedalus-officially-opens-new-headquarters",
+        "title": "Dublin headquarters opening"
+      },
+      "oas26": {
+        "publisher": "IDA Ireland",
+        "date": "2026-10-12",
+        "url": "https://www.idaireland.com/latest-news/press-release/openai-announces-200-additional-jobs",
+        "title": "Additional Irish roles"
+      },
+      "ast26": {
+        "publisher": "IDA Ireland",
+        "date": "2026-09-14",
+        "url": "https://www.idaireland.com/latest-news/press-release/astellas-strengthens-commitment-to-ireland-with-expanded-investment",
+        "title": "Tralee second filling line"
+      },
+      "hexis": {
+        "publisher": "Enterprise Ireland",
+        "date": "2026-06-18",
+        "url": "https://www.enterprise-ireland.com/en/news/hexis-closes-1-85m-seed-round",
+        "title": "Seed funding and reported growth"
+      },
+      "levels": {
+        "publisher": "Enterprise Ireland",
+        "date": "2026-11-03",
+        "url": "https://www.enterprise-ireland.com/en/news/hotel-tech-startup-levels-secures-100k-from-enterprise-ireland",
+        "title": "Pre-seed award"
+      },
+      "manna": {
+        "publisher": "Enterprise Ireland",
+        "date": "2026-04-01",
+        "url": "https://www.enterprise-ireland.com/en/news/manna-air-delivery",
+        "title": "Series B and international hiring ambition"
+      },
+      "equal1": {
+        "publisher": "Enterprise Ireland",
+        "date": "2026-11-27",
+        "url": "https://www.enterprise-ireland.com/en/news/equal1-selected-to-advance-in-eic-step-program",
+        "title": "EIC due-diligence selection"
+      },
+      "lly": {
+        "publisher": "SEC EDGAR / issuer",
+        "date": "2025-12-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-12312025x10kexhibit21.htm",
+        "title": "Lilly subsidiaries and affiliates, Exhibit 21"
+      },
+      "adi": {
+        "publisher": "SEC EDGAR / issuer",
+        "date": "2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/adify2610k-ex21subsidiaries.htm",
+        "title": "Analog Devices subsidiaries, Exhibit 21"
+      },
+      "jj": {
+        "publisher": "SEC EDGAR / issuer",
+        "date": "2025-12-28",
+        "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/ex21-subsidiariesxform10xk.htm",
+        "title": "Johnson & Johnson subsidiaries, Exhibit 21"
+      },
+      "qcom": {
+        "publisher": "SEC EDGAR / issuer",
+        "date": "2026-09-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom092726ex21.htm",
+        "title": "Qualcomm selected subsidiaries, Exhibit 21"
+      }
+    },
+    "delivery": [
+      {
+        "id": "freu-2024",
+        "company": "Freudenberg Medical",
+        "location": "Carrick-on-Shannon, Leitrim",
+        "stage": "reported_filled",
+        "metric": "Announced additional roles",
+        "target": 250,
+        "actual": 250,
+        "approx_actual": null,
+        "target_due_year": 2026,
+        "baseline_source": "freu24",
+        "latest_source": "freu26",
+        "as_of": "2026-12-11",
+        "note": "Issuer reports all 250 previously announced positions filled. Separately reports site headcount 1,000; not a net employment estimate."
+      },
+      {
+        "id": "freu-2026",
+        "company": "Freudenberg Medical",
+        "location": "Carrick-on-Shannon, Leitrim",
+        "stage": "announced",
+        "metric": "Announced additional roles",
+        "target": 200,
+        "actual": null,
+        "approx_actual": null,
+        "target_due_year": 2028,
+        "baseline_source": "freu26",
+        "latest_source": "freu26",
+        "as_of": "2026-12-11",
+        "note": "New two-year recruitment plan; separate from 2024 cohort."
+      },
+      {
+        "id": "dex-2024",
+        "company": "Dexcom",
+        "location": "Athenry, Galway",
+        "stage": "reported_in_progress",
+        "metric": "Announced additional roles",
+        "target": 1000,
+        "actual": null,
+        "approx_actual": "Almost 500",
+        "target_due_year": 2029,
+        "baseline_source": "dex24",
+        "latest_source": "dex26",
+        "as_of": "2026-11-19",
+        "note": "Approximate reported filled positions, not exact numerator. Commercial production began October 2026; site opened November. Five-year horizon stated in 2024."
+      },
+      {
+        "id": "ded-2025",
+        "company": "Dedalus",
+        "location": "Dublin",
+        "stage": "facility_opened",
+        "metric": "Announced additional roles",
+        "target": 100,
+        "actual": null,
+        "approx_actual": null,
+        "target_due_year": 2029,
+        "baseline_source": "ded26",
+        "latest_source": "ded26",
+        "as_of": "2026-07-08",
+        "note": "July 2026 opening report references December 2025 four-year hiring plan and €10m expansion. No matched actual headcount."
+      },
+      {
+        "id": "oas-2026",
+        "company": "OpenAI",
+        "location": "Dublin",
+        "stage": "announced",
+        "metric": "Announced additional roles",
+        "target": 450,
+        "actual": null,
+        "approx_actual": null,
+        "target_due_year": null,
+        "baseline_source": "oas26",
+        "latest_source": "oas26",
+        "as_of": "2026-10-12",
+        "note": "At least 450 combined new roles (250 announced July plus 200 October); existing reported headcount over 120 is not delivery of this cohort."
+      },
+      {
+        "id": "inf-2024",
+        "company": "Infineon Technologies",
+        "location": "Cork",
+        "stage": "facility_opened",
+        "metric": "Announced additional roles",
+        "target": null,
+        "actual": null,
+        "approx_actual": null,
+        "target_due_year": null,
+        "baseline_source": "inf26",
+        "latest_source": "inf26",
+        "as_of": "2026-03-06",
+        "note": "Opening forms part of wider €60m 2024 Irish plan; no site-specific realised spend or matched job count."
+      },
+      {
+        "id": "ast-2026",
+        "company": "Astellas Ireland",
+        "location": "Tralee, Kerry",
+        "stage": "announced",
+        "metric": "Announced additional roles",
+        "target": null,
+        "actual": null,
+        "approx_actual": null,
+        "target_due_year": 2029,
+        "baseline_source": "ast26",
+        "latest_source": "ast26",
+        "as_of": "2026-09-14",
+        "note": "Second filling line announced; capacity doubling planned. New investment amount and job count unspecified; prior €330m project not counted again."
+      }
+    ],
+    "entities": [
+      {
+        "id": "lly-1",
+        "group": "Eli Lilly and Company",
+        "name": "Annapurna Therapeutics, Ltd.",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary or affiliate",
+        "source": "lly",
+        "as_of": "2025-12-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "lly-2",
+        "group": "Eli Lilly and Company",
+        "name": "Eli Lilly and Company (Ireland) Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary or affiliate",
+        "source": "lly",
+        "as_of": "2025-12-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "lly-3",
+        "group": "Eli Lilly and Company",
+        "name": "Eli Lilly Cork Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary or affiliate",
+        "source": "lly",
+        "as_of": "2025-12-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "lly-4",
+        "group": "Eli Lilly and Company",
+        "name": "Eli Lilly Ireland Holdings Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary or affiliate",
+        "source": "lly",
+        "as_of": "2025-12-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "lly-5",
+        "group": "Eli Lilly and Company",
+        "name": "Eli Lilly Kinsale Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary or affiliate",
+        "source": "lly",
+        "as_of": "2025-12-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-1",
+        "group": "Analog Devices, Inc.",
+        "name": "Analog Devices International Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-2",
+        "group": "Analog Devices, Inc.",
+        "name": "Analog Devices Atlantic Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-3",
+        "group": "Analog Devices, Inc.",
+        "name": "Analog Devices Limerick Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-4",
+        "group": "Analog Devices, Inc.",
+        "name": "Acuitas Silicon Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-5",
+        "group": "Analog Devices, Inc.",
+        "name": "Maxim Integrated Products International Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-6",
+        "group": "Analog Devices, Inc.",
+        "name": "Maxim Integrated Products International Sales Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "adi-7",
+        "group": "Analog Devices, Inc.",
+        "name": "Vizor Technology Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "adi",
+        "as_of": "2026-10-31",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "jj-1",
+        "group": "Johnson & Johnson",
+        "name": "DePuy Ireland Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "jj",
+        "as_of": "2025-12-28",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "jj-2",
+        "group": "Johnson & Johnson",
+        "name": "Janssen Pharmaceutical Sciences Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "jj",
+        "as_of": "2025-12-28",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "jj-3",
+        "group": "Johnson & Johnson",
+        "name": "Janssen Pharmaceutical Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "jj",
+        "as_of": "2025-12-28",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "jj-4",
+        "group": "Johnson & Johnson",
+        "name": "Janssen Sciences Ireland Unlimited Company",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "jj",
+        "as_of": "2025-12-28",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "jj-5",
+        "group": "Johnson & Johnson",
+        "name": "Johnson & Johnson (Ireland) Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "jj",
+        "as_of": "2025-12-28",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      },
+      {
+        "id": "jj-6",
+        "group": "Johnson & Johnson",
+        "name": "Shockwave Medical Ireland Limited",
+        "jurisdiction": "Ireland",
+        "relationship": "Listed subsidiary",
+        "source": "jj",
+        "as_of": "2025-12-28",
+        "cro_id": null,
+        "direct_parent": null,
+        "ownership_pct": null,
+        "annual_revenue_eur": null,
+        "annual_profit_eur": null,
+        "site_link": null
+      }
+    ],
+    "funding": [
+      {
+        "id": "levels",
+        "name": "Levels",
+        "location": "Kilkenny",
+        "sector": "Travel technology",
+        "stage": "Pre-seed award",
+        "currency": "EUR",
+        "amount": 100000,
+        "status": "secured_reported",
+        "source": "levels",
+        "note": "20 hotels reported signed up before launch; not verified revenue."
+      },
+      {
+        "id": "hexis",
+        "name": "Hexis",
+        "location": "Ireland (Dublin announcement)",
+        "sector": "Sports nutrition technology",
+        "stage": "Seed round",
+        "currency": "EUR",
+        "amount": 1850000,
+        "status": "closed_reported",
+        "source": "hexis",
+        "note": "Reported 33% organisation-wide headcount growth since earlier investment; base count not specified."
+      },
+      {
+        "id": "manna",
+        "name": "Manna Air Delivery",
+        "location": "Ireland and US",
+        "sector": "Aviation technology",
+        "stage": "Series B",
+        "currency": "USD",
+        "amount": 50000000,
+        "status": "closed_reported",
+        "source": "manna",
+        "note": "400 roles planned across both countries; Irish-only allocation unavailable."
+      },
+      {
+        "id": "equal1",
+        "name": "Equal1",
+        "location": "Dublin / UCD spin-out",
+        "sector": "Quantum computing",
+        "stage": "Equity due diligence",
+        "currency": "EUR",
+        "amount": 30000000,
+        "status": "potential_ceiling",
+        "source": "equal1",
+        "note": "Selected for due diligence; up to €30m potential, not awarded or raised."
+      }
+    ],
+    "gaps": [
+      {
+        "group": "Qualcomm Incorporated",
+        "source": "qcom",
+        "note": "Selected exhibit lists non-Irish subsidiaries and explicitly omits others. Irish operating presence is already documented; Irish legal entity IDs not established by this filing."
+      }
+    ],
+    "rules": [
+      "Reported filled roles are gross cohort delivery, not net job growth or verified payroll. Only same-scope exact target and actual allow a delivery ratio. Approximate text is preserved; no calculated rate for it.",
+      "Opening is a milestone, not proof of full capital expenditure or employment delivery. No overdue or failure designation inferred from missing actuals.",
+      "SEC listing documents group association at the filing date; not direct parent, CRO registration, beneficial ownership, site linkage or financial accounts.",
+      "Funding amount is the stated transaction or potential ceiling, not Irish ownership, revenue or realised employment. Do not sum unlike currencies or potential and closed funding."
+    ]
   }
 }

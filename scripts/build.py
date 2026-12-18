@@ -77,6 +77,7 @@ def validate(d):
         if len(a["sector_evidence"]["rows"])!=3 or not a["sector_evidence"]["source"].startswith("https://"): raise ValueError("Sector evidence contract")
     if "enterpriseEvidence" in d:
         validate_enterprise(d["enterpriseEvidence"])
+    if "corporateIntelligence" in d: validate_corporate(d["corporateIntelligence"])
     return len(seen)
 def validate_enterprise(e):
     expected={"sales":494167,"employment":264644,"exports":474982,"payroll":26029,"irish_materials":5123,"irish_services":12162,"value_added":199737,"direct_expenditure":43314,"aes_total":325288,"aes_pft":306679}
@@ -92,6 +93,26 @@ def validate_enterprise(e):
             values=[r["values"][i] for r in rows]
             if values[-1] is None or (aes and None in values): raise ValueError("Survey totals missing")
             if None not in values and abs(sum(values[:-1])-values[-1])>(0 if aes else 2): raise ValueError("Survey sector reconciliation")
+def validate_corporate(c):
+    sources=c["sources"]
+    if any(not s["url"].startswith("https://") or not s["date"] or not s["publisher"] for s in sources.values()): raise ValueError("Corporate source lineage")
+    for collection in ("delivery","entities","funding"):
+        rows=c[collection]
+        if len({r["id"] for r in rows})!=len(rows): raise ValueError("Duplicate corporate record")
+    for r in c["delivery"]:
+        if r["baseline_source"] not in sources or r["latest_source"] not in sources or r["as_of"]!=sources[r["latest_source"]]["date"]: raise ValueError("Delivery lineage")
+        if r["stage"] not in ("announced","reported_filled","reported_in_progress","facility_opened"): raise ValueError("Delivery status")
+        if any(v is not None and (type(v)!=int or v<=0) for v in (r["target"],r["actual"],r["target_due_year"])): raise ValueError("Delivery units")
+        if r["actual"] is not None and (r["target"] is None or r["approx_actual"] is not None): raise ValueError("Unmatched numeric delivery")
+        if (r["stage"]=="reported_filled")!=(r["target"] is not None and r["actual"] is not None and r["actual"]>=r["target"]): raise ValueError("Delivery status mismatch")
+        if (r["stage"]=="reported_in_progress")!=bool(r["approx_actual"]): raise ValueError("Approximate delivery mismatch")
+    for r in c["entities"]:
+        if r["source"] not in sources or r["jurisdiction"]!="Ireland" or r["as_of"]!=sources[r["source"]]["date"]: raise ValueError("Entity lineage")
+        if any(r[k] is not None for k in ("cro_id","direct_parent","ownership_pct","annual_revenue_eur","annual_profit_eur","site_link")): raise ValueError("Unsupported ownership/financial claim")
+    for r in c["funding"]:
+        if r["source"] not in sources or r["currency"] not in ("EUR","USD") or type(r["amount"])!=int or r["amount"]<=0 or r["status"] not in ("secured_reported","closed_reported","potential_ceiling"): raise ValueError("Invalid funding evidence")
+        if (r["stage"]=="Equity due diligence")!=(r["status"]=="potential_ceiling"): raise ValueError("Potential funding must not be closed")
+    if any(r["source"] not in sources for r in c["gaps"]): raise ValueError("Gap lineage")
 def derived_endpoints(d):
     o=d['outlookEvidence']
     s=o["scenario"]
@@ -117,7 +138,7 @@ def run(check=False):
     api={"schema_version":"1.0","snapshot":d["snapshot"],"release":d["version"],"observations":[dict(id=r[0],metric=r[1],domain=r[2],period=r[3],value=r[4],unit=r[5],status=r[6],source_id=r[7],source_url=d["sources"][r[7]][3],caveat=r[8]) for r in d["metrics"]],"sources":d["sources"],"local_authorities":d["authorities"],"relationships":d["relationships"],"group_investments":d["groupInvestments"],"investment_performance":d["performance"],"assurance":d["assurance"],"outlook_evidence":d["outlookEvidence"]}
     if "lifecycle" in d: api["investment_lifecycle"]=d["lifecycle"]
     if "alphaCandidate" in d: api["alpha_candidate"]=d["alphaCandidate"]
-    for key,api_key in (("enterpriseEvidence","enterprise_evidence"),("annualRefresh2025","annual_refresh_2025"),("outcomeContribution","outcome_contribution")):
+    for key,api_key in (("enterpriseEvidence","enterprise_evidence"),("annualRefresh2025","annual_refresh_2025"),("outcomeContribution","outcome_contribution"),("corporateIntelligence","corporate_intelligence")):
         if key in d: api[api_key]=d[key]
     api_path=ROOT/"api"/"v1"/"observations.json"
     if check:
