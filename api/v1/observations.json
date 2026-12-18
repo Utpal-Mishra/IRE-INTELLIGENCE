@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "snapshot": "2026-12-08",
-  "release": "0.14.0",
+  "release": "0.15.0",
   "observations": [
     {
       "id": "gni",

@@ -27,10 +27,14 @@ def main():
         for attempt in range(3):
             try:
                 api=json.loads(fetch("api/v1/observations.json"))
-                result=validate(fetch(""),json.loads(fetch("release-manifest.json")),api)
+                html=fetch("");result=validate(html,json.loads(fetch("release-manifest.json")),api)
                 if "alpha_candidate" in api:
                     forecast=json.loads(fetch("api/v1/forecast.json"));prospects=json.loads(fetch("api/v1/prospects.json"))
                     if forecast["release"]!=result["release"] or prospects["release"]!=result["release"] or forecast["project_count_benchmark"]!=api["alpha_candidate"]["count_benchmark"] or prospects["records"]!=api["outlook_evidence"]["prospects"]: raise ValueError("Forecast or prospect endpoint mismatch")
+                embedded=json.loads(re.search(rb'<script id="dataset" type="application/json">([\s\S]*?)</script>',html).group(1))
+                if "predictiveIntelligence" in embedded:
+                    predictive=json.loads(fetch("api/v1/predictive.json"))
+                    if predictive!=dict(release=result["release"],snapshot=result["snapshot"],**embedded["predictiveIntelligence"]): raise ValueError("Predictive API mismatch")
                 report.update(result,status="passed");break
             except Exception:
                 if attempt==2: raise

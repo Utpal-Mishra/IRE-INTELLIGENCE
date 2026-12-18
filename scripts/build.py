@@ -1,5 +1,6 @@
 """Rebuild the offline dashboard from the reviewed JSON; never promote candidates implicitly."""
 import json, pathlib, re, math, hashlib, argparse, sys
+from predictive_intelligence import build_predictive
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"phase0-snapshot.json"
 HTML=ROOT/"index.html"
@@ -78,6 +79,7 @@ def validate(d):
     if "enterpriseEvidence" in d:
         validate_enterprise(d["enterpriseEvidence"])
     if "corporateIntelligence" in d: validate_corporate(d["corporateIntelligence"])
+    if "predictiveIntelligence" in d and d["predictiveIntelligence"]!=build_predictive(d): raise ValueError("Predictive benchmark reproduction mismatch")
     return len(seen)
 def validate_enterprise(e):
     expected={"sales":494167,"employment":264644,"exports":474982,"payroll":26029,"irish_materials":5123,"irish_services":12162,"value_added":199737,"direct_expenditure":43314,"aes_total":325288,"aes_pft":306679}
@@ -151,6 +153,12 @@ def run(check=False):
             if check:
                 if json.loads(target.read_text(encoding="utf-8"))!=payload: raise ValueError("Derived endpoint mismatch "+name)
             else: target.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if "predictiveIntelligence" in d:
+        target=ROOT/"api"/"v1"/"predictive.json"
+        payload=dict(release=d["version"],snapshot=d["snapshot"],**d["predictiveIntelligence"])
+        if check:
+            if json.loads(target.read_text(encoding="utf-8"))!=payload: raise ValueError("Predictive API mismatch")
+        else: target.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     manifest={"version":d.get("version"),"snapshot":d.get("snapshot"),"observations":n,"sources":len(d["sources"]),"snapshot_sha256":hashlib.sha256(raw).hexdigest(),"html_sha256":hashlib.sha256(HTML.read_bytes()).hexdigest(),"validation":"schema_and_reconciliation_passed","release_status":"preview_candidate"}
     print(json.dumps(manifest,indent=2))
 if __name__=="__main__":
