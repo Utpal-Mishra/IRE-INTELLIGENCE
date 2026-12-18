@@ -1,0 +1,15 @@
+# v0.15.0 — Predictive and Forecasting Intelligence
+18 December 2026. Research preview; no independently validated policy forecast.
+
+## Coverage and reproducibility
+104 raw published-grain series in 10 ABSEI/AES tables, 416 horizon experiments (1, 3, 5, 10 years relative to source vintage, not current calendar year). Sources and scope inherited from v0.13. Retain national published totals separately from sectors; do not aggregate predictions or map to seven planning sectors. Monetary values nominal EUR million, not inflation adjusted. AES 2025 and ABSEI 2024 are different populations. No new data release inferred; 2025 ABSEI cells not used.
+
+- Contiguous latest nonnegative observations only, no imputation; cut off Irish-sourced services/direct expenditure before 2014 because of estimated services. Minimum training 8 for ABSEI, 5 for AES; at least four horizon-specific selection folds.
+- Candidate baselines: last observation, trailing 3-year mean, 3-year drift. Rolling origins and same-horizon error MAE selection (tie by model order). Last target observation is a chronological holdout with origin h years earlier; all selection targets are on/before that origin. No holdout leakage; longer-horizon selection folds may overlap and input data are retrospective revised-vintage, not real-time.
+- Gate: absolute holdout percentage error <=15% for people and <=25% for nominal EUR. These are engineering screening thresholds, not statistical guarantees or independently validated criteria. Failed/missing/insufficient histories withhold point and range. Selected model refit to latest available data only after evaluation. Observed residual min/max from selection plus holdout, including zero, shifted to benchmark point; this is a sensitivity range, not a calibrated confidence or prediction interval.
+- 76/104 1-year, 27/104 3-year, 19/104 5-year pass the screen; 0/104 10-year. 122 passed and 294 withheld. A benchmark anchored 2024 may target 2025 (elapsed); not a current forecast.
+- IDA project count holdout failed (25.3%); no fitted capex or innovation forecast, no signed FDI model, no company-level/ROI causal forecast. Existing hypothetical allocation scenarios remain separately labeled and unchanged.
+- Example: national AES PFT 2025 vintage one-year benchmark 309,825, holdout error about 1.65%. ABSEI exports 2024 vintage five-year endpoint 688,910.33 nominal EUR million, holdout error 11.47%; not a guarantee or investment-induced forecast.
+
+## Integration
+Investment Outlook offers measure, sector and horizon selection, prior history plus a discrete experimental endpoint (no invented intervening yearly path), model scorecards, holdout and sensitivity, abstention rationale, JSON export and static /api/v1/predictive.json. Build deterministically reproduces snapshot and endpoint; service monitor and Pages verify deployed parity. Existing 20 views, scenarios, data and evidence preserved. Formal Alpha/independent model validation, actual capex crosswalk and uncertainty calibration remain open.

@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.14.0'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.15.0'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -343,4 +343,20 @@ test('Corporate lifecycle registers distinguish delivered, approximate and poten
  await openView(page,'Irish startups');
  await expect(page.getByText('Potential ceiling · not secured',{exact:true})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+test('Predictive benchmark screen, holdout, ten-year abstention and API export',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await openView(page,'Investment Outlook');
+ await expect(page.locator('#pi-results')).toContainText('Screened experimental benchmark');
+ await expect(page.locator('#pi-results')).toContainText('Holdout origin');
+ await page.locator('#pi-horizon').selectOption('10');
+ await expect(page.locator('#pi-results')).toContainText('Benchmark withheld');
+ await expect(page.locator('#pi-results')).not.toContainText('Observed-error sensitivity range');
+ await page.locator('#pi-measure').selectOption('exports');
+ await page.locator('#pi-horizon').selectOption('5');
+ await expect(page.locator('#pi-results')).toContainText('Screened experimental benchmark');
+ const dl=page.waitForEvent('download');await page.locator('#pi-export').click();expect((await dl).suggestedFilename()).toBe('ire-predictive-benchmark.json');
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/predictive.json');
+ expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.15.0');expect(j.series.length).toBe(104);
 });

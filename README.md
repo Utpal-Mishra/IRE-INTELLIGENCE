@@ -3,7 +3,7 @@ Ireland's Economic, Innovation & National Development Intelligence Platform
 
 An independent public-interest initiative to connect Ireland's economic performance, investment, innovation, infrastructure, environmental sustainability and societal well-being with transparent, reproducible evidence.
 
-**Status:** Integrated decision-support technical candidate (v0.14.0); formal Public Alpha acceptance remains open, target 13 December 2026. Previous v0.10.0 browser, acquisition and deployment runs passed; check current release evidence. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
+**Status:** Integrated decision-support technical candidate (v0.15.0); formal Public Alpha acceptance remains open, target 13 December 2026. Previous v0.10.0 browser, acquisition and deployment runs passed; check current release evidence. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
 
 ## Mission
 Help residents, policymakers, enterprises, researchers and prospective investors understand Ireland's past, present and possible futures, and assess development opportunities and trade-offs.
@@ -92,3 +92,7 @@ Reviewed foreign-owned AES 2016–2025 and ABSEI 2000–2024 survey subset in ca
 ## v0.14.0 — Investment Lifecycle and Corporate Intelligence
 
 Selected 7 investment cohorts, 18 filing-listed Irish entities and 4 startup financing milestones. New registers supplement existing lifecycle views and are linked to 16 public sources; precise versus approximate job evidence, potential funding and legal entity gaps explicitly retained. [Evidence audit](docs/CORPORATE_INTELLIGENCE_V014.md). Formal acceptance remains open.
+
+## v0.15.0 — Predictive and Forecasting Intelligence
+
+104 enterprise survey series screened at 1, 3, 5 and 10 years against a chronological holdout. Experimental outcome benchmarks only; failure/insufficient history withholds estimates; no validated capex weights or forecasts. [Methodology](docs/PREDICTIVE_INTELLIGENCE_V015.md).
