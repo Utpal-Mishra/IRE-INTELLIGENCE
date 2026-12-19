@@ -247,7 +247,10 @@ test('Every rendered plot has explicit axis labels and current measurement units
    const errors=[];
    for(const svg of document.querySelectorAll('.impact-chart-scroll svg')){
     for(const axis of ['x','y'])if(!svg.querySelector('.plot-axis-title[data-axis="'+axis+'"]')?.textContent.trim())errors.push('missing '+axis+' title');
-    if(svg.querySelector('[data-axis="x"]')?.textContent!=='Year')errors.push('unexpected time-axis label');
+    const spec=svg.hasAttribute('data-line-spec')?JSON.parse(svg.getAttribute('data-line-spec')):null;
+    const expected=spec?.opts?.xLabel||'Year';
+    if(svg.querySelector('[data-axis="x"]')?.textContent!==expected)errors.push('unexpected time-axis label');
+    if(expected==='Quarter'&&(!spec.years.every(v=>/^\d{4} Q[1-4]$/.test(v))))errors.push('invalid quarterly grain');
    }
    for(const bar of document.querySelectorAll('.viz-bars'))for(const axis of ['x','category','value'])if(!bar.querySelector('.plot-axis-title[data-axis="'+axis+'"]')?.textContent.trim())errors.push('missing bar '+axis+' title');
    if(document.documentElement.scrollWidth>innerWidth+1)errors.push('page overflow');
