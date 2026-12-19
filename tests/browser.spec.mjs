@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.19.0'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.20.0'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -361,7 +361,7 @@ test('Predictive benchmark screen, holdout, ten-year abstention and API export',
  const dl=page.waitForEvent('download');await page.locator('#pi-export').click();expect((await dl).suggestedFilename()).toBe('ire-predictive-benchmark.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  const response=await page.request.get('http://127.0.0.1:8000/api/v1/predictive.json');
- expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.19.0');expect(j.series.length).toBe(104);
+ expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.20.0');expect(j.series.length).toBe(104);
 });
 
 test('Strategic allocation preferences, stress, abstention and API',async({page})=>{
@@ -376,7 +376,7 @@ test('Strategic allocation preferences, stress, abstention and API',async({page}
  await page.locator('#so-reset').click();
  const dl=page.waitForEvent('download');await page.locator('#so-export').click();expect((await dl).suggestedFilename()).toBe('ire-strategic-allocation.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.19.0');expect(j.policy_recommendation).toBeNull();
+ const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.20.0');expect(j.policy_recommendation).toBeNull();
 });
 
 test('Linked profiles, geography, survey grain, source scope and API',async({page})=>{
@@ -399,7 +399,7 @@ test('Linked profiles, geography, survey grain, source scope and API',async({pag
  await expect(page.locator('#pr-result')).toContainText('not a validated statistical crosswalk');
  const dl=page.waitForEvent('download');await page.locator('#pr-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-profile.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.19.0');expect(j.coverage.profile_records).toBe(35);expect(j.coverage.actual_spend).toBe(0);
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.20.0');expect(j.coverage.profile_records).toBe(35);expect(j.coverage.actual_spend).toBe(0);
 });
 
 test('institutional shell, curated global search, and profile summaries',async({page})=>{
@@ -494,7 +494,7 @@ test('historical national evidence and revised housing retain source and annual 
  await expect(page.getByRole('heading',{name:'National evidence context for allocation'})).toBeVisible();
  const res=await page.request.get('http://127.0.0.1:8000/api/v1/historical-impact.json');
  expect(res.ok()).toBeTruthy(); const j=await res.json();
- expect(j.release).toBe('0.19.0'); expect(j.economy.rows.length).toBe(11); expect(j.housing.quarterly.length).toBe(47);
+ expect(j.release).toBe('0.20.0'); expect(j.economy.rows.length).toBe(11); expect(j.housing.quarterly.length).toBe(47);
  expect(j.housing.annual.at(-1)).toEqual([2025,5874,18302,12039,36215]);
 });
 
@@ -523,5 +523,25 @@ test('Investment accountability separates stock from delivery and fiscal concent
  await expect(page.locator('#pr-result')).toContainText('International (ex-US)');
  await page.locator('#pr-query').fill('Medtronic');
  await expect(page.locator('#pr-result')).toContainText('Irish customer location');
- const response=await page.request.get('http://127.0.0.1:8000/api/v1/accountability.json');expect(response.ok()).toBeTruthy();const j=await response.json();expect(j.release).toBe('0.19.0');expect(j.events.length).toBe(14);expect(j.financials.length).toBe(16);expect(j.fiscal.total_2025).toBe(32942);expect(j.projects.every(p=>p.actual_spend===null&&p.actual_jobs===null)).toBeTruthy();
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/accountability.json');expect(response.ok()).toBeTruthy();const j=await response.json();expect(j.release).toBe('0.20.0');expect(j.events.length).toBe(14);expect(j.financials.length).toBe(16);expect(j.fiscal.total_2025).toBe(32942);expect(j.projects.every(p=>p.actual_spend===null&&p.actual_jobs===null)).toBeTruthy();
+});
+
+test('Regional readiness maintains county and region grain and abstains on feasibility',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await openView(page,'Regions & partners');
+ await page.locator('#rr-region').selectOption('West');
+ await page.locator('#rr-county').selectOption('Galway');
+ const r=page.locator('#rr-result');
+ await expect(r).toContainText('West · workplace employment');
+ await expect(r).toContainText('Athenry');
+ await expect(r).toContainText('Site feasibility: not assessed');
+ await page.locator('#rr-county').selectOption('Mayo');
+ await expect(r).toContainText('No settlement-level water indication integrated for this county');
+ const dl=page.waitForEvent('download');await page.locator('#rr-export').click();expect((await dl).suggestedFilename()).toBe('ire-regional-readiness.json');
+ await openView(page,'Investment Allocation Lab');
+ await expect(page.getByRole('heading',{name:'Regional feasibility evidence'})).toBeVisible();
+ await page.locator('#go-regional-readiness').click();
+ await expect(page.locator('#regional-readiness')).toBeVisible();
+ const res=await page.request.get('http://127.0.0.1:8000/api/v1/regional-readiness.json');expect(res.ok()).toBeTruthy();const j=await res.json();
+ expect(j.release).toBe('0.20.0');expect(j.counties.length).toBe(26);expect(j.water.length).toBe(19);expect(j.project_links.length).toBe(28);expect(j.unassigned_projects.length).toBe(3);
 });

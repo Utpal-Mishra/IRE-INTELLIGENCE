@@ -118,3 +118,6 @@ Adds an independent historical national context register (342 published measure-
 ## v0.19.0 — Corporate Performance, Investment Delivery & Accountability Intelligence
 
 Four additional project/cohort profiles and three companies, 14 supplemental source-linked milestones, 16 issuer financial observations, and five years of national fiscal concentration context. Site or country employment stocks, announced lower bounds and reported facility values do not become matched hiring or actual expenditure. [Evidence audit and scope](docs/ACCOUNTABILITY_V019.md). Formal acceptance remains open.
+
+### v0.20.0 Regional investment and infrastructure readiness
+Eight NUTS 3 regional histories (2016–2024), 26 county profiles, reconciled housing completions, selected project links and selected water indications. Regional feasibility evidence is available from the Allocation Lab without a site suitability score. See [method and evidence limits](docs/REGIONAL_READINESS_V020.md) and [regional API](api/v1/regional-readiness.json).
