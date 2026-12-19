@@ -3,6 +3,8 @@ function initWorkspaceSearch(){
  const input=el("workspace-search"),results=el("workspace-results");if(!input||!results)return;
  const P=D.profileIntelligence,company=Object.fromEntries(P.clients.map(c=>[c.id,c.name]));
  const items=[...Object.keys(views).map(view=>({view,label:view,kind:"Dashboard section",terms:view})),
+ {view:"Investment Performance",anchor:"accountability-section",label:"Investment accountability",kind:"Delivery evidence",terms:"promised delivered hiring milestone projects headcount"},
+ {view:"Investment Performance",anchor:"fiscal-accountability",label:"Corporation-tax concentration",kind:"Fiscal evidence",terms:"tax fiscal receipts multinational revenue"},
  {view:"Investment",anchor:"comparison-workbench",label:"Compare investment evidence",kind:"Comparison workspace",terms:"compare companies projects sectors survey"},
  {view:"Regions & partners",anchor:"regional-evidence",label:"Regional evidence explorer",kind:"Regional workspace",terms:"region housing local authority IDA"} ,
  ...P.projects.map(r=>({type:"project",id:r.id,label:company[r.client]+" · "+r.location+" · "+r.period,kind:"Investment / financing",terms:[r.sector,r.location,r.stage].join(" ")})),
