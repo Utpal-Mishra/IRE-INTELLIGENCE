@@ -22,6 +22,15 @@ function impactSeries(){
  sustainability:series("Sustainability · renewable energy share","%","National RES-Overall; context, not investment-attributable.",byIds(["renewables24","renewables"])),
  returns:series("Financial returns · inward FDI income rate","%","CSO income-to-position rate; not corporate ROI or national social return.",byIds(years("inroi",2014,2024)))
  };
+ const H=D.historicalImpact;
+ for(const [i,m] of H.economy.measures.entries()){
+   const key=m.id==="gni_star"?"growth":"national_"+m.id;
+   factors[key]=series(m.label+" · national context",m.unit,m.scope+" · 2026 CSO publication, "+m.table+"; no causal attribution.",H.economy.rows.map(r=>({year:r[0],value:r[i+1],source:H.sources.economy.url,status:"Observed"})));
+ }
+ for(const [i,label] of ["Single","Scheme","Apartment","Total"].entries()){
+   const key=i===3?"development":"national_housing_"+i;
+   factors[key]=series("Housing · "+label+" completions","dwellings",H.housing.scope+" · Q3 2026 vintage; annual full years only.",H.housing.annual.map(r=>({year:r[0],value:r[i+1],source:H.sources.housing.url,status:"Observed"})));
+ }
  // Survey measures retain their published grain, units and vintage.
  for(const t of D.enterpriseEvidence.tables){
    const source=D.enterpriseEvidence.sources[t.source],scope=D.enterpriseEvidence.scope+" · "+t.table+" · "+source.vintage+" vintage; "+(t.unit==="€m"?"nominal EUR million; ":"")+(t.id==="irish_services"?"pre-2014 estimated; ":"")+"not causal impact.";
