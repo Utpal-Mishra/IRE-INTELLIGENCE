@@ -1,0 +1,603 @@
+{
+  "release": "0.19.0",
+  "snapshot": "2026-12-08",
+  "schema_version": "1.0",
+  "reviewed": "2026-12-19",
+  "status": "selected_public_evidence_not_audited_delivery",
+  "sources": {
+    "dex23": {
+      "title": "Dexcom selects Athenry for manufacturing",
+      "date": "2023-05-05",
+      "url": "https://www.idaireland.com/latest-news/press-release/dexcom-selects-ireland-for-first-european-manufacturing-site",
+      "publisher": "IDA Ireland"
+    },
+    "dex24": {
+      "publisher": "IDA Ireland",
+      "date": "2024-01-22",
+      "url": "https://www.idaireland.com/latest-news/press-release/dexcom-officially-breaks-ground-on-athenry-site",
+      "title": "Athenry ground-breaking and employment target"
+    },
+    "dex26": {
+      "publisher": "IDA Ireland",
+      "date": "2026-11-19",
+      "url": "https://www.idaireland.com/latest-news/press-release/dexcom-marks-athenry-opening",
+      "title": "Athenry opening and recruitment update"
+    },
+    "freu24": {
+      "publisher": "IDA Ireland",
+      "date": "2024-11-07",
+      "url": "https://www.idaireland.com/latest-news/press-release/freudenberg-medical-opens-expanded-facility-in-co-leitrim",
+      "title": "2024 expanded facility and 250 planned roles"
+    },
+    "freu26": {
+      "publisher": "IDA Ireland",
+      "date": "2026-12-11",
+      "url": "https://www.idaireland.com/latest-news/press-release/freudenberg-medical-announces-200-new-jobs-in-co-leitrim",
+      "title": "2026 recruitment update and new plan"
+    },
+    "stripe21": {
+      "title": "Stripe five-year Dublin hiring plan",
+      "date": "2021-03-15",
+      "url": "https://www.idaireland.com/latest-news/press-release/ida-ireland-welcome-statement-stripe-to-add-1000-new-jobs-in-dublin",
+      "publisher": "IDA Ireland"
+    },
+    "stripe26": {
+      "title": "Stripe announces further 200 roles",
+      "date": "2026-10-02",
+      "url": "https://www.idaireland.com/latest-news/press-release/stripe-to-create-200-new-roles-in-ireland",
+      "publisher": "IDA Ireland"
+    },
+    "doterra20": {
+      "title": "doTERRA announces Blarney manufacturing facility",
+      "date": "2020-05-29",
+      "url": "https://www.idaireland.com/latest-news/press-release/doterra-chooses-cork%2C-ireland-for-first-manufacturing-facility-outside-the-united-states",
+      "publisher": "IDA Ireland"
+    },
+    "doterra23": {
+      "title": "doTERRA opens Cork manufacturing facility",
+      "date": "2023-05-26",
+      "url": "https://www.idaireland.com/latest-news/press-release/doterra-hosts-finance-minister%2C-michael-mcgrath-td%2C-at-opening-of-12m-manufacturing-facility",
+      "publisher": "IDA Ireland"
+    },
+    "mgs26": {
+      "title": "MGS announces Mullingar manufacturing facility",
+      "date": "2026-12-08",
+      "url": "https://www.idaireland.com/latest-news/press-release/mgs-announces-%24150-million-plus-investment-in-new-ireland-manufacturing-facility%2C-creating-500-jobs",
+      "publisher": "IDA Ireland"
+    },
+    "dexfin": {
+      "title": "2025 annual report Note 9 — business segment and geographic information",
+      "date": "2026 (FY2025 report)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000063/dxcm2025_ars.pdf#page=149",
+      "publisher": "DexCom, Inc. / SEC"
+    },
+    "medfin": {
+      "title": "FY2026 geographic net sales and property, plant and equipment",
+      "date": "2026 (FY2026 filing)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026044354/R28.htm",
+      "publisher": "Medtronic plc / SEC"
+    },
+    "revenue": {
+      "title": "Corporation Tax — 2025 payments and 2024 returns, Tables 2, 3, 5",
+      "date": "2026-05-07",
+      "url": "https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2026.pdf",
+      "publisher": "Revenue Commissioners"
+    }
+  },
+  "projects": [
+    {
+      "id": "stripe-2021",
+      "name": "Stripe",
+      "sector": "Financial services",
+      "location": "Dublin",
+      "period": "2021-03-15",
+      "source": "stripe21",
+      "latest_source": "stripe26",
+      "stage": "company headcount reported; cohort unassessed",
+      "planned_jobs": 1000,
+      "job_basis": "Planned additional roles",
+      "due_year": 2026,
+      "note": "October 2026 Ireland-wide stock exceeds 1,000; not evidence that the five-year Dublin recruitment cohort was filled. Funding round not treated as Irish capex.",
+      "amount": null,
+      "currency": null,
+      "amount_basis": null,
+      "actual_jobs": null,
+      "actual_spend": null
+    },
+    {
+      "id": "stripe-2026",
+      "name": "Stripe",
+      "sector": "Financial services",
+      "location": "Dublin",
+      "period": "2026-10-02",
+      "source": "stripe26",
+      "latest_source": "stripe26",
+      "stage": "announcement",
+      "planned_jobs": 200,
+      "job_basis": "Planned additional roles",
+      "due_year": null,
+      "note": "Separate further recruitment announcement. More than 1,000 existing employees in Ireland is not delivery of these roles.",
+      "amount": null,
+      "currency": null,
+      "amount_basis": null,
+      "actual_jobs": null,
+      "actual_spend": null
+    },
+    {
+      "id": "doterra-2020",
+      "name": "doTERRA",
+      "sector": "Engineering & manufacturing",
+      "location": "Blarney, Cork",
+      "period": "2020-05-29",
+      "source": "doterra20",
+      "latest_source": "doterra23",
+      "stage": "facility opened; cohort unassessed",
+      "planned_jobs": 100,
+      "job_basis": "Up to (planned roles)",
+      "due_year": 2023,
+      "note": "2023 opening reports 65 site staff; stock not matched additional hires. €12m facility value at opening, not audited actual expenditure.",
+      "amount": 12,
+      "currency": "EUR",
+      "amount_basis": "Reported facility value at opening",
+      "actual_jobs": null,
+      "actual_spend": null
+    },
+    {
+      "id": "mgs-2026",
+      "name": "MGS",
+      "sector": "Health & Life Sciences",
+      "location": "Mullingar, Westmeath",
+      "period": "2026-12-08",
+      "source": "mgs26",
+      "latest_source": "mgs26",
+      "stage": "announcement",
+      "planned_jobs": 500,
+      "job_basis": "Expected additional roles",
+      "due_year": null,
+      "note": "More than $150m planned; minimum reported amount, not an exact value. Separate from existing Leixlip operations.",
+      "amount": 150,
+      "currency": "USD",
+      "amount_basis": "More than (announced lower bound)",
+      "actual_jobs": null,
+      "actual_spend": null
+    }
+  ],
+  "events": [
+    {
+      "id": "dex-select",
+      "cohort": "dex-2024",
+      "source": "dex23",
+      "date": "2023-05-05",
+      "kind": "announcement",
+      "metric": "Planned project amount",
+      "value": 300,
+      "unit": "EUR million",
+      "basis": "reported plan",
+      "note": "Original five-year plan; same Athenry project as later 2024 ground-breaking."
+    },
+    {
+      "id": "dex-plan",
+      "cohort": "dex-2024",
+      "source": "dex23",
+      "date": "2023-05-05",
+      "kind": "announcement",
+      "metric": "Planned roles",
+      "value": 1000,
+      "unit": "roles",
+      "basis": "up to",
+      "note": "Initial 2023 five-year plan. Later 2024 baseline retained; dates not silently merged."
+    },
+    {
+      "id": "dex-ground",
+      "cohort": "dex-2024",
+      "source": "dex24",
+      "date": "2024-01-22",
+      "kind": "construction",
+      "metric": "Planned roles",
+      "value": 1000,
+      "unit": "roles",
+      "basis": "reported target",
+      "note": "Ground-breaking baseline; no realised spending."
+    },
+    {
+      "id": "dex-open",
+      "cohort": "dex-2024",
+      "source": "dex26",
+      "date": "2026-11-19",
+      "kind": "opening",
+      "metric": "Reported filled roles",
+      "value": null,
+      "unit": "roles",
+      "basis": "almost 500",
+      "note": "Approximate reported matched positions, no exact delivery ratio."
+    },
+    {
+      "id": "freu-filled",
+      "cohort": "freu-2024",
+      "source": "freu26",
+      "date": "2026-12-11",
+      "kind": "delivery",
+      "metric": "Reported filled roles",
+      "value": 250,
+      "unit": "roles",
+      "basis": "matched exact",
+      "note": "All 250 announced roles reported filled; not net job creation."
+    },
+    {
+      "id": "freu-stock",
+      "cohort": "freu-2024",
+      "source": "freu26",
+      "date": "2026-12-11",
+      "kind": "site_stock",
+      "metric": "Site headcount",
+      "value": 1000,
+      "unit": "people",
+      "basis": "reported stock",
+      "note": "Carrick-on-Shannon site stock, not cohort hires."
+    },
+    {
+      "id": "stripe-plan",
+      "cohort": "stripe-2021",
+      "source": "stripe21",
+      "date": "2021-03-15",
+      "kind": "announcement",
+      "metric": "Planned roles",
+      "value": 1000,
+      "unit": "roles",
+      "basis": "reported target",
+      "note": "Five-year Dublin plan."
+    },
+    {
+      "id": "stripe-stock",
+      "cohort": "stripe-2021",
+      "source": "stripe26",
+      "date": "2026-10-02",
+      "kind": "country_stock",
+      "metric": "Irish headcount",
+      "value": 1000,
+      "unit": "people",
+      "basis": "more than",
+      "note": "Ireland-wide stock; not directly comparable with Dublin additional role target."
+    },
+    {
+      "id": "stripe-more",
+      "cohort": "stripe-2026",
+      "source": "stripe26",
+      "date": "2026-10-02",
+      "kind": "announcement",
+      "metric": "Planned roles",
+      "value": 200,
+      "unit": "roles",
+      "basis": "reported target",
+      "note": "Further hiring plan; no matched actual."
+    },
+    {
+      "id": "doterra-plan",
+      "cohort": "doterra-2020",
+      "source": "doterra20",
+      "date": "2020-05-29",
+      "kind": "announcement",
+      "metric": "Planned roles",
+      "value": 100,
+      "unit": "roles",
+      "basis": "up to",
+      "note": "Potential roles over three years."
+    },
+    {
+      "id": "doterra-open",
+      "cohort": "doterra-2020",
+      "source": "doterra23",
+      "date": "2023-05-26",
+      "kind": "opening",
+      "metric": "Site headcount",
+      "value": 65,
+      "unit": "people",
+      "basis": "reported stock",
+      "note": "Site staff at opening; not matched additional hires."
+    },
+    {
+      "id": "doterra-value",
+      "cohort": "doterra-2020",
+      "source": "doterra23",
+      "date": "2023-05-26",
+      "kind": "opening",
+      "metric": "Reported facility value",
+      "value": 12,
+      "unit": "EUR million",
+      "basis": "reported value",
+      "note": "Opening value, not verified paid expenditure."
+    },
+    {
+      "id": "mgs-plan",
+      "cohort": "mgs-2026",
+      "source": "mgs26",
+      "date": "2026-12-08",
+      "kind": "announcement",
+      "metric": "Planned project amount",
+      "value": 150,
+      "unit": "USD million",
+      "basis": "more than",
+      "note": "Lower bound; no paid expenditure."
+    },
+    {
+      "id": "mgs-jobs",
+      "cohort": "mgs-2026",
+      "source": "mgs26",
+      "date": "2026-12-08",
+      "kind": "announcement",
+      "metric": "Planned roles",
+      "value": 500,
+      "unit": "roles",
+      "basis": "expected",
+      "note": "No realised employment observation."
+    }
+  ],
+  "financials": [
+    {
+      "name": "Dexcom",
+      "geography": "Global",
+      "metric": "Revenue",
+      "year": 2023,
+      "period": "Fiscal year",
+      "value": 3622.3,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Consolidated worldwide revenue; not Irish operations.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "Global",
+      "metric": "Revenue",
+      "year": 2024,
+      "period": "Fiscal year",
+      "value": 4033,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Consolidated worldwide revenue; not Irish operations.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "Global",
+      "metric": "Revenue",
+      "year": 2025,
+      "period": "Fiscal year",
+      "value": 4662,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Consolidated worldwide revenue; not Irish operations.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "International (ex-US)",
+      "metric": "Revenue",
+      "year": 2023,
+      "period": "Fiscal year",
+      "value": 997,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Delivery geography; international excluding US, not Europe alone.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "International (ex-US)",
+      "metric": "Revenue",
+      "year": 2024,
+      "period": "Fiscal year",
+      "value": 1143.2,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Delivery geography; international excluding US, not Europe alone.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "International (ex-US)",
+      "metric": "Revenue",
+      "year": 2025,
+      "period": "Fiscal year",
+      "value": 1327.1,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Delivery geography; international excluding US, not Europe alone.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "Ireland",
+      "metric": "Long-lived assets",
+      "year": 2024,
+      "period": "December 31 balance sheet",
+      "value": 185.7,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Net property and equipment plus operating lease right-of-use assets; stock not capex or cash spend.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Dexcom",
+      "geography": "Ireland",
+      "metric": "Long-lived assets",
+      "year": 2025,
+      "period": "December 31 balance sheet",
+      "value": 438.8,
+      "unit": "USD million",
+      "source": "dexfin",
+      "note": "Net property and equipment plus operating lease right-of-use assets; stock not capex or cash spend.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Global",
+      "metric": "Net sales",
+      "year": 2024,
+      "period": "Fiscal year",
+      "value": 32364,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Worldwide consolidated net sales; fiscal year ending April.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Global",
+      "metric": "Net sales",
+      "year": 2025,
+      "period": "Fiscal year",
+      "value": 33537,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Worldwide consolidated net sales; fiscal year ending April.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Global",
+      "metric": "Net sales",
+      "year": 2026,
+      "period": "Fiscal year",
+      "value": 36364,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Worldwide consolidated net sales; fiscal year ending April.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Ireland",
+      "metric": "Net sales",
+      "year": 2024,
+      "period": "Fiscal year",
+      "value": 113,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Irish customer location or service delivery, not Irish manufacturing output or subsidiary turnover.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Ireland",
+      "metric": "Net sales",
+      "year": 2025,
+      "period": "Fiscal year",
+      "value": 116,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Irish customer location or service delivery, not Irish manufacturing output or subsidiary turnover.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Ireland",
+      "metric": "Net sales",
+      "year": 2026,
+      "period": "Fiscal year",
+      "value": 143,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Irish customer location or service delivery, not Irish manufacturing output or subsidiary turnover.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Ireland",
+      "metric": "Property, plant and equipment",
+      "year": 2025,
+      "period": "Fiscal year-end balance sheet",
+      "value": 291,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Net physical assets in Ireland; not annual capex or project expenditure.",
+      "status": "Issuer filing reported"
+    },
+    {
+      "name": "Medtronic",
+      "geography": "Ireland",
+      "metric": "Property, plant and equipment",
+      "year": 2026,
+      "period": "Fiscal year-end balance sheet",
+      "value": 338,
+      "unit": "USD million",
+      "source": "medfin",
+      "note": "Net physical assets in Ireland; not annual capex or project expenditure.",
+      "status": "Issuer filing reported"
+    }
+  ],
+  "fiscal": {
+    "source": "revenue",
+    "scope": "National net corporation tax receipts excluding CJEU-related revenues, not IDA or company-attributable. Each year’s top payers are re-ranked; company and group populations differ and overlap.",
+    "columns": [
+      "year",
+      "top10_company_eur_m",
+      "top10_company_share_pct",
+      "top10_group_eur_m",
+      "top10_group_share_pct"
+    ],
+    "concentration": [
+      [
+        2021,
+        8176,
+        53,
+        8563,
+        56
+      ],
+      [
+        2022,
+        13013,
+        57,
+        13615,
+        60
+      ],
+      [
+        2023,
+        12315,
+        52,
+        13324,
+        56
+      ],
+      [
+        2024,
+        16075,
+        57,
+        16740,
+        59
+      ],
+      [
+        2025,
+        18603,
+        56,
+        19526,
+        59
+      ]
+    ],
+    "ownership_2025": [
+      [
+        "Foreign-owned multinationals",
+        28803,
+        87
+      ],
+      [
+        "Irish-owned multinationals",
+        1761,
+        5
+      ],
+      [
+        "Non-multinationals",
+        2378,
+        7
+      ]
+    ],
+    "total_2025": 32942,
+    "ownership_pct_note": "Rounded published shares sum to 99%; exact EUR million values sum to total."
+  },
+  "limitations": [
+    "No matched realised capex established.",
+    "Country or site employment stocks are not additional cohort roles; no new exact cohort delivery rates asserted.",
+    "No Europe-only breakdown for Dexcom or Medtronic verified; international is not Europe.",
+    "Revenue aggregate is anonymised; do not identify top taxpayers or assign their tax to projects.",
+    "No new causal outcome, exit completeness, infrastructure capacity or independently validated forecast."
+  ]
+}

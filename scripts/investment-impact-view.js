@@ -31,6 +31,10 @@ function impactSeries(){
    const key=i===3?"development":"national_housing_"+i;
    factors[key]=series("Housing · "+label+" completions","dwellings",H.housing.scope+" · Q3 2026 vintage; annual full years only.",H.housing.annual.map(r=>({year:r[0],value:r[i+1],source:H.sources.housing.url,status:"Observed"})));
  }
+ const fiscal=D.accountability.fiscal;
+ for(const [i,name,unit] of [[1,"Top ten companies · net corporation tax receipts","€m"],[2,"Top ten companies · share of net corporation tax","%"],[3,"Top ten corporate groups · net corporation tax receipts","€m"],[4,"Top ten corporate groups · share of net corporation tax","%"]]){
+   factors["fiscal_"+i]=series(name,unit,fiscal.scope,fiscal.concentration.map(r=>({year:r[0],value:r[i],source:D.accountability.sources[fiscal.source].url,status:"Observed"})));
+ }
  // Survey measures retain their published grain, units and vintage.
  for(const t of D.enterpriseEvidence.tables){
    const source=D.enterpriseEvidence.sources[t.source],scope=D.enterpriseEvidence.scope+" · "+t.table+" · "+source.vintage+" vintage; "+(t.unit==="€m"?"nominal EUR million; ":"")+(t.id==="irish_services"?"pre-2014 estimated; ":"")+"not causal impact.";

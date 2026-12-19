@@ -8,7 +8,7 @@ class ProfileTests(unittest.TestCase):
         self.p=build_profiles(self.d)
     def test_build(self):
         self.assertEqual(self.p,self.d["profileIntelligence"])
-        self.assertEqual(self.p["coverage"]["profile_records"],31)
+        self.assertEqual(self.p["coverage"]["profile_records"],35)
         self.assertIsNone(self.p["coverage"]["universe_total"])
     def test_links_and_no_duplicate(self):
         rows=self.p["projects"]; ids={r["id"] for r in rows}

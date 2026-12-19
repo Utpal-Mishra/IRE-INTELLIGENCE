@@ -29,7 +29,7 @@ function initComparison(){
    content=table(heads,[["Record kind",esc(a.kind),esc(b.kind)],["Reported stage",esc(a.stage),esc(b.stage)],["Sector",esc(a.sector),esc(b.sector)],["Reported amount",esc(val(a)),esc(val(b))],["Planned jobs",esc(jobs(a)),esc(jobs(b))],["Reported filled roles",esc(actual(a)),esc(actual(b))],["Actual expenditure","Not disclosed","Not disclosed"],["Public support","Not disclosed","Not disclosed"],["Source",source(a.source),source(b.source)],["Latest evidence",source(a.latest_source),source(b.latest_source)],["Caveat",esc(a.note),esc(b.note)]])+'<p class="coverage-note">No amount difference or ranking is calculated: announcement, financing, opening value and realised expenditure are distinct. Hiring plans are not net employment.</p>';
   }else if(t==="client"){
    content=table(heads,[["Selected Irish project / financing records",a.projects.length,b.projects.length],["Issuer financial observations",a.financials.length,b.financials.length],["Filing-listed Irish entities",a.listedEntities.length,b.listedEntities.length]])+'<p class="note">Coverage counts are not business performance.</p>';
-   for(const geo of ["Ireland","Europe","Global"]){
+   for(const geo of ["Ireland","Europe","Global","International (ex-US)"]){
     const ar=a.financials.filter(r=>r.geography===geo),br=b.financials.filter(r=>r.geography===geo);
     const keys=[...new Set([...ar,...br].map(r=>[r.metric,r.year,r.unit].join("|")))].sort();
     const cell=(rows,key)=>{const r=rows.find(x=>[x.metric,x.year,x.unit].join("|")===key);return r?esc(number(r.value)+" "+r.unit+" · "+r.period)+'<br><span class="note">'+esc(r.note)+'</span><br>'+source(r.source):"Not reported"};

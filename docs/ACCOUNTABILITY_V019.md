@@ -1,0 +1,12 @@
+# Corporate Performance, Investment Delivery & Accountability Intelligence v0.19.0
+Review: 19 December 2026. Core snapshot remains 8 December 2026; source vintages are explicit.
+
+- Profile register now 35 records (31 projects/cohorts, four financing records), 27 companies, 38 issuer financial observations. Adds Stripe 2021/2026, doTERRA 2020/2023, MGS 2026. No new exact matched hires or actual project expenditure inferred.
+- 14 dated evidence milestones link to discrete profiles including Dexcom's original 2023 plan, later 2024 ground-breaking and 2026 opening (same project), Freudenberg, Stripe, doTERRA, MGS. Target, approximate matched roles, site and national headcounts and facility values remain different measurement bases. The 2023/2024 Dexcom target vintages are not silently conflated.
+- SEC issuer filings add Dexcom USD revenue 2023–25 and Irish long-lived asset stock 2024–25; Medtronic global and Irish customer-location net sales FY2024–26, Irish net PP&E FY2025–26. International excluding US is not Europe. Financial stock is not allocated capex, and Irish customer sales are not Irish subsidiary turnover.
+- Revenue Commissioners' 2025 payments/2024 returns report (7 May 2026), Tables 2, 3 and 5: each year's top ten companies and groups, 2021–25, amounts and published rounded shares; 2025 ownership decomposition reconciles to €32,942m net corporation tax excluding CJEU-related revenues. Top companies and groups are overlapping cohorts, not summed. Ownership shares rounded independently. No named taxpayer attribution.
+- Investment Performance and Retention & Brexit include a searchable evidence ledger and JSON export. Impact Explorer and Allocation Lab show fiscal national context; no model weight or causal calibration changed. Search links and all prior sections retained.
+- Source records, limitations and cohort links in data/accountability-2026.json, mirrored in canonical snapshot, observations API and dedicated accountability endpoint. Project profiles are regenerated deterministically; existing corporate subset and national historical series retained.
+
+## Gates
+Local build, unit and smoke tests; both hosted Chromium suites; deploy exact HTML hash, existing APIs and accountability endpoint parity. Independent review, verified realised capex, comprehensive company and sector history, matched delivery, full fiscal/sector attribution, regional infrastructure, 2025 ABSEI, rights/accessibility acceptance and formal alpha remain open. No unsupported task closure.

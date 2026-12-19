@@ -1,8 +1,8 @@
 {
-  "release": "0.18.0",
+  "release": "0.19.0",
   "snapshot": "2026-12-08",
   "schema_version": "1.0",
-  "reviewed": "2026-12-18",
+  "reviewed": "2026-12-19",
   "status": "selected_public_evidence_not_complete_register",
   "sources": {
     "core:M": {
@@ -190,6 +190,84 @@
       "title": "2025 Form 10-K, geographic sales",
       "date": "2026 (2025 annual report)",
       "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+    },
+    "accountability:dex23": {
+      "publisher": "IDA Ireland",
+      "title": "Dexcom selects Athenry for manufacturing",
+      "date": "2023-05-05",
+      "url": "https://www.idaireland.com/latest-news/press-release/dexcom-selects-ireland-for-first-european-manufacturing-site"
+    },
+    "accountability:dex24": {
+      "publisher": "IDA Ireland",
+      "title": "Athenry ground-breaking and employment target",
+      "date": "2024-01-22",
+      "url": "https://www.idaireland.com/latest-news/press-release/dexcom-officially-breaks-ground-on-athenry-site"
+    },
+    "accountability:dex26": {
+      "publisher": "IDA Ireland",
+      "title": "Athenry opening and recruitment update",
+      "date": "2026-11-19",
+      "url": "https://www.idaireland.com/latest-news/press-release/dexcom-marks-athenry-opening"
+    },
+    "accountability:freu24": {
+      "publisher": "IDA Ireland",
+      "title": "2024 expanded facility and 250 planned roles",
+      "date": "2024-11-07",
+      "url": "https://www.idaireland.com/latest-news/press-release/freudenberg-medical-opens-expanded-facility-in-co-leitrim"
+    },
+    "accountability:freu26": {
+      "publisher": "IDA Ireland",
+      "title": "2026 recruitment update and new plan",
+      "date": "2026-12-11",
+      "url": "https://www.idaireland.com/latest-news/press-release/freudenberg-medical-announces-200-new-jobs-in-co-leitrim"
+    },
+    "accountability:stripe21": {
+      "publisher": "IDA Ireland",
+      "title": "Stripe five-year Dublin hiring plan",
+      "date": "2021-03-15",
+      "url": "https://www.idaireland.com/latest-news/press-release/ida-ireland-welcome-statement-stripe-to-add-1000-new-jobs-in-dublin"
+    },
+    "accountability:stripe26": {
+      "publisher": "IDA Ireland",
+      "title": "Stripe announces further 200 roles",
+      "date": "2026-10-02",
+      "url": "https://www.idaireland.com/latest-news/press-release/stripe-to-create-200-new-roles-in-ireland"
+    },
+    "accountability:doterra20": {
+      "publisher": "IDA Ireland",
+      "title": "doTERRA announces Blarney manufacturing facility",
+      "date": "2020-05-29",
+      "url": "https://www.idaireland.com/latest-news/press-release/doterra-chooses-cork%2C-ireland-for-first-manufacturing-facility-outside-the-united-states"
+    },
+    "accountability:doterra23": {
+      "publisher": "IDA Ireland",
+      "title": "doTERRA opens Cork manufacturing facility",
+      "date": "2023-05-26",
+      "url": "https://www.idaireland.com/latest-news/press-release/doterra-hosts-finance-minister%2C-michael-mcgrath-td%2C-at-opening-of-12m-manufacturing-facility"
+    },
+    "accountability:mgs26": {
+      "publisher": "IDA Ireland",
+      "title": "MGS announces Mullingar manufacturing facility",
+      "date": "2026-12-08",
+      "url": "https://www.idaireland.com/latest-news/press-release/mgs-announces-%24150-million-plus-investment-in-new-ireland-manufacturing-facility%2C-creating-500-jobs"
+    },
+    "accountability:dexfin": {
+      "publisher": "DexCom, Inc. / SEC",
+      "title": "2025 annual report Note 9 — business segment and geographic information",
+      "date": "2026 (FY2025 report)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000063/dxcm2025_ars.pdf#page=149"
+    },
+    "accountability:medfin": {
+      "publisher": "Medtronic plc / SEC",
+      "title": "FY2026 geographic net sales and property, plant and equipment",
+      "date": "2026 (FY2026 filing)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026044354/R28.htm"
+    },
+    "accountability:revenue": {
+      "publisher": "Revenue Commissioners",
+      "title": "Corporation Tax — 2025 payments and 2024 returns, Tables 2, 3, 5",
+      "date": "2026-05-07",
+      "url": "https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2026.pdf"
     },
     "survey:absei": {
       "publisher": "DETE",
@@ -921,6 +999,98 @@
       "note": "Global development centre opening reported; recruitment underway. Up to 125 roles by end 2027, no matched realised count. IDA support reported, amount not disclosed.",
       "related_records": [],
       "geography": "Ireland"
+    },
+    {
+      "id": "stripe-2021",
+      "client": "stripe",
+      "sector": "Financial services",
+      "location": "Dublin",
+      "period": "2021-03-15",
+      "kind": "project",
+      "stage": "company headcount reported; cohort unassessed",
+      "source": "accountability:stripe21",
+      "latest_source": "accountability:stripe26",
+      "amount": null,
+      "currency": null,
+      "amount_basis": null,
+      "planned_jobs": 1000,
+      "job_basis": "Planned additional roles",
+      "actual_jobs": null,
+      "approx_jobs": null,
+      "due_year": 2026,
+      "actual_spend": null,
+      "note": "October 2026 Ireland-wide stock exceeds 1,000; not evidence that the five-year Dublin recruitment cohort was filled. Funding round not treated as Irish capex.",
+      "related_records": [],
+      "geography": "Ireland"
+    },
+    {
+      "id": "stripe-2026",
+      "client": "stripe",
+      "sector": "Financial services",
+      "location": "Dublin",
+      "period": "2026-10-02",
+      "kind": "project",
+      "stage": "announcement",
+      "source": "accountability:stripe26",
+      "latest_source": "accountability:stripe26",
+      "amount": null,
+      "currency": null,
+      "amount_basis": null,
+      "planned_jobs": 200,
+      "job_basis": "Planned additional roles",
+      "actual_jobs": null,
+      "approx_jobs": null,
+      "due_year": null,
+      "actual_spend": null,
+      "note": "Separate further recruitment announcement. More than 1,000 existing employees in Ireland is not delivery of these roles.",
+      "related_records": [],
+      "geography": "Ireland"
+    },
+    {
+      "id": "doterra-2020",
+      "client": "doterra",
+      "sector": "Engineering & manufacturing",
+      "location": "Blarney, Cork",
+      "period": "2020-05-29",
+      "kind": "project",
+      "stage": "facility opened; cohort unassessed",
+      "source": "accountability:doterra20",
+      "latest_source": "accountability:doterra23",
+      "amount": 12,
+      "currency": "EUR",
+      "amount_basis": "Reported facility value at opening",
+      "planned_jobs": 100,
+      "job_basis": "Up to (planned roles)",
+      "actual_jobs": null,
+      "approx_jobs": null,
+      "due_year": 2023,
+      "actual_spend": null,
+      "note": "2023 opening reports 65 site staff; stock not matched additional hires. €12m facility value at opening, not audited actual expenditure.",
+      "related_records": [],
+      "geography": "Ireland"
+    },
+    {
+      "id": "mgs-2026",
+      "client": "mgs",
+      "sector": "Health & Life Sciences",
+      "location": "Mullingar, Westmeath",
+      "period": "2026-12-08",
+      "kind": "project",
+      "stage": "announcement",
+      "source": "accountability:mgs26",
+      "latest_source": "accountability:mgs26",
+      "amount": 150,
+      "currency": "USD",
+      "amount_basis": "More than (announced lower bound)",
+      "planned_jobs": 500,
+      "job_basis": "Expected additional roles",
+      "actual_jobs": null,
+      "approx_jobs": null,
+      "due_year": null,
+      "actual_spend": null,
+      "note": "More than $150m planned; minimum reported amount, not an exact value. Separate from existing Leixlip operations.",
+      "related_records": [],
+      "geography": "Ireland"
     }
   ],
   "clients": [
@@ -1148,7 +1318,96 @@
         "dex-2024"
       ],
       "listedEntities": [],
-      "financials": []
+      "financials": [
+        {
+          "geography": "Global",
+          "metric": "Revenue",
+          "year": 2023,
+          "period": "Fiscal year",
+          "value": 3622.3,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Consolidated worldwide revenue; not Irish operations.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Global",
+          "metric": "Revenue",
+          "year": 2024,
+          "period": "Fiscal year",
+          "value": 4033,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Consolidated worldwide revenue; not Irish operations.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Global",
+          "metric": "Revenue",
+          "year": 2025,
+          "period": "Fiscal year",
+          "value": 4662,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Consolidated worldwide revenue; not Irish operations.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "International (ex-US)",
+          "metric": "Revenue",
+          "year": 2023,
+          "period": "Fiscal year",
+          "value": 997,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Delivery geography; international excluding US, not Europe alone.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "International (ex-US)",
+          "metric": "Revenue",
+          "year": 2024,
+          "period": "Fiscal year",
+          "value": 1143.2,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Delivery geography; international excluding US, not Europe alone.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "International (ex-US)",
+          "metric": "Revenue",
+          "year": 2025,
+          "period": "Fiscal year",
+          "value": 1327.1,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Delivery geography; international excluding US, not Europe alone.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Long-lived assets",
+          "year": 2024,
+          "period": "December 31 balance sheet",
+          "value": 185.7,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Net property and equipment plus operating lease right-of-use assets; stock not capex or cash spend.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Long-lived assets",
+          "year": 2025,
+          "period": "December 31 balance sheet",
+          "value": 438.8,
+          "unit": "USD million",
+          "source": "accountability:dexfin",
+          "note": "Net property and equipment plus operating lease right-of-use assets; stock not capex or cash spend.",
+          "status": "Issuer filing reported"
+        }
+      ]
     },
     {
       "id": "eli-lilly-and-company",
@@ -1504,6 +1763,15 @@
       "financials": []
     },
     {
+      "id": "mgs",
+      "name": "MGS",
+      "projects": [
+        "mgs-2026"
+      ],
+      "listedEntities": [],
+      "financials": []
+    },
+    {
       "id": "manna-air-delivery",
       "name": "Manna Air Delivery",
       "projects": [
@@ -1519,7 +1787,96 @@
         "case-medtronic-2026-h1"
       ],
       "listedEntities": [],
-      "financials": []
+      "financials": [
+        {
+          "geography": "Global",
+          "metric": "Net sales",
+          "year": 2024,
+          "period": "Fiscal year",
+          "value": 32364,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Worldwide consolidated net sales; fiscal year ending April.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Global",
+          "metric": "Net sales",
+          "year": 2025,
+          "period": "Fiscal year",
+          "value": 33537,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Worldwide consolidated net sales; fiscal year ending April.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Global",
+          "metric": "Net sales",
+          "year": 2026,
+          "period": "Fiscal year",
+          "value": 36364,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Worldwide consolidated net sales; fiscal year ending April.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Net sales",
+          "year": 2024,
+          "period": "Fiscal year",
+          "value": 113,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Irish customer location or service delivery, not Irish manufacturing output or subsidiary turnover.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Net sales",
+          "year": 2025,
+          "period": "Fiscal year",
+          "value": 116,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Irish customer location or service delivery, not Irish manufacturing output or subsidiary turnover.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Net sales",
+          "year": 2026,
+          "period": "Fiscal year",
+          "value": 143,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Irish customer location or service delivery, not Irish manufacturing output or subsidiary turnover.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Property, plant and equipment",
+          "year": 2025,
+          "period": "Fiscal year-end balance sheet",
+          "value": 291,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Net physical assets in Ireland; not annual capex or project expenditure.",
+          "status": "Issuer filing reported"
+        },
+        {
+          "geography": "Ireland",
+          "metric": "Property, plant and equipment",
+          "year": 2026,
+          "period": "Fiscal year-end balance sheet",
+          "value": 338,
+          "unit": "USD million",
+          "source": "accountability:medfin",
+          "note": "Net physical assets in Ireland; not annual capex or project expenditure.",
+          "status": "Issuer filing reported"
+        }
+      ]
     },
     {
       "id": "novo-nordisk",
@@ -1574,6 +1931,25 @@
       ],
       "listedEntities": [],
       "financials": []
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "projects": [
+        "stripe-2021",
+        "stripe-2026"
+      ],
+      "listedEntities": [],
+      "financials": []
+    },
+    {
+      "id": "doterra",
+      "name": "doTERRA",
+      "projects": [
+        "doterra-2020"
+      ],
+      "listedEntities": [],
+      "financials": []
     }
   ],
   "themes": [
@@ -1625,7 +2001,8 @@
         "dex-2024",
         "ded-2025",
         "ast-2026",
-        "datavant-2025"
+        "datavant-2025",
+        "mgs-2026"
       ]
     },
     {
@@ -1640,14 +2017,19 @@
       "name": "Financial services",
       "opportunity": "RegTech, funds, payments, risk analytics and UK–EU functions",
       "constraint": "Authorisation, substance and skills",
-      "projects": []
+      "projects": [
+        "stripe-2021",
+        "stripe-2026"
+      ]
     },
     {
       "id": "engineering-manufacturing",
       "name": "Engineering & manufacturing",
       "opportunity": "Industrial automation, robotics and advanced manufacturing",
       "constraint": "Sites, energy, talent and supplier readiness",
-      "projects": []
+      "projects": [
+        "doterra-2020"
+      ]
     },
     {
       "id": "agritech-food",
@@ -6078,12 +6460,12 @@
     }
   ],
   "coverage": {
-    "profile_records": 31,
-    "project_records": 27,
+    "profile_records": 35,
+    "project_records": 31,
     "financing_records": 4,
-    "client_records": 24,
+    "client_records": 27,
     "listed_entities": 18,
-    "financial_observations": 22,
+    "financial_observations": 38,
     "exact_job_delivery": 1,
     "approximate_delivery": 1,
     "actual_spend": 0,
