@@ -119,7 +119,7 @@ test('Alpha candidate model benchmark, gated assessment and release evidence',as
  await page.locator('#transform-stage-0').selectOption('2');
  await expect(page.locator('#transform-result')).toContainText('1 / 5');
  await page.locator('#transform-gate').selectOption('fail');await expect(page.locator('#transform-result')).toContainText('Resolve feasibility');
- await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.17.2'})).toBeVisible();
+ await openView(page,'Service assurance');await expect(page.getByRole('heading',{name:'Release readiness · v0.18.0'})).toBeVisible();
  await openView(page,'Investment Performance');await expect(page.getByRole('heading',{name:'Investment effectiveness · descriptive intensity'})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
@@ -247,7 +247,10 @@ test('Every rendered plot has explicit axis labels and current measurement units
    const errors=[];
    for(const svg of document.querySelectorAll('.impact-chart-scroll svg')){
     for(const axis of ['x','y'])if(!svg.querySelector('.plot-axis-title[data-axis="'+axis+'"]')?.textContent.trim())errors.push('missing '+axis+' title');
-    if(svg.querySelector('[data-axis="x"]')?.textContent!=='Year')errors.push('unexpected time-axis label');
+    const spec=svg.hasAttribute('data-line-spec')?JSON.parse(svg.getAttribute('data-line-spec')):null;
+    const expected=spec?.opts?.xLabel||'Year';
+    if(svg.querySelector('[data-axis="x"]')?.textContent!==expected)errors.push('unexpected time-axis label');
+    if(expected==='Quarter'&&(!spec.years.every(v=>/^\d{4} Q[1-4]$/.test(v))))errors.push('invalid quarterly grain');
    }
    for(const bar of document.querySelectorAll('.viz-bars'))for(const axis of ['x','category','value'])if(!bar.querySelector('.plot-axis-title[data-axis="'+axis+'"]')?.textContent.trim())errors.push('missing bar '+axis+' title');
    if(document.documentElement.scrollWidth>innerWidth+1)errors.push('page overflow');
@@ -358,7 +361,7 @@ test('Predictive benchmark screen, holdout, ten-year abstention and API export',
  const dl=page.waitForEvent('download');await page.locator('#pi-export').click();expect((await dl).suggestedFilename()).toBe('ire-predictive-benchmark.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  const response=await page.request.get('http://127.0.0.1:8000/api/v1/predictive.json');
- expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.2');expect(j.series.length).toBe(104);
+ expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.18.0');expect(j.series.length).toBe(104);
 });
 
 test('Strategic allocation preferences, stress, abstention and API',async({page})=>{
@@ -373,7 +376,7 @@ test('Strategic allocation preferences, stress, abstention and API',async({page}
  await page.locator('#so-reset').click();
  const dl=page.waitForEvent('download');await page.locator('#so-export').click();expect((await dl).suggestedFilename()).toBe('ire-strategic-allocation.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.17.2');expect(j.policy_recommendation).toBeNull();
+ const r=await page.request.get('http://127.0.0.1:8000/api/v1/strategic-allocation.json');expect(r.ok()).toBeTruthy(); const j=await r.json();expect(j.release).toBe('0.18.0');expect(j.policy_recommendation).toBeNull();
 });
 
 test('Linked profiles, geography, survey grain, source scope and API',async({page})=>{
@@ -396,7 +399,7 @@ test('Linked profiles, geography, survey grain, source scope and API',async({pag
  await expect(page.locator('#pr-result')).toContainText('not a validated statistical crosswalk');
  const dl=page.waitForEvent('download');await page.locator('#pr-export').click();expect((await dl).suggestedFilename()).toBe('ire-investment-profile.json');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.17.2');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
+ const response=await page.request.get('http://127.0.0.1:8000/api/v1/profiles.json');expect(response.ok()).toBeTruthy(); const j=await response.json();expect(j.release).toBe('0.18.0');expect(j.coverage.profile_records).toBe(31);expect(j.coverage.actual_spend).toBe(0);
 });
 
 test('institutional shell, curated global search, and profile summaries',async({page})=>{
@@ -473,4 +476,24 @@ test('Regional explorer switches evidence layers and links selected authorities'
  const dl=page.waitForEvent('download');await page.locator('#reg-export').click();expect((await dl).suggestedFilename()).toBe('ire-regional-evidence.csv');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.locator('#reg-national').click();await expect(page.locator('#la-region')).toHaveValue('Midlands');await expect(page.locator('#la-results')).toContainText('573');
+});
+
+test('historical national evidence and revised housing retain source and annual grain',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('#historical-impact')).toContainText('National historical evidence');
+ await expect(page.locator('#historical-impact')).toContainText('2026 CSO publication vintage');
+ await openView(page,'Investment Impact Explorer');
+ await page.locator('#impact-factor').selectOption('growth');
+ await expect(page.locator('#impact-result')).toContainText('Modified GNI*');
+ await page.locator('#impact-factor').selectOption('national_employment');
+ await expect(page.locator('#impact-result')).toContainText('Employment rate');
+ await openView(page,'National development');
+ await expect(page.locator('#historical-housing')).toContainText('36,215');
+ await expect(page.locator('#historical-housing')).toContainText('2026 annual total is withheld');
+ await openView(page,'Investment Allocation Lab');
+ await expect(page.getByRole('heading',{name:'National evidence context for allocation'})).toBeVisible();
+ const res=await page.request.get('http://127.0.0.1:8000/api/v1/historical-impact.json');
+ expect(res.ok()).toBeTruthy(); const j=await res.json();
+ expect(j.release).toBe('0.18.0'); expect(j.economy.rows.length).toBe(11); expect(j.housing.quarterly.length).toBe(47);
+ expect(j.housing.annual.at(-1)).toEqual([2025,5874,18302,12039,36215]);
 });

@@ -110,3 +110,7 @@ Compact visual shell, curated cross-section/profile search, profile evidence sum
 
 ### v0.17.2 — Adaptive visual intelligence and evidence comparison
 Responsive shared line plots, source-qualified two-record comparison, official survey overlays, regional evidence layers and local-authority drill-through. See [release scope and limits](docs/VISUAL_WORKBENCH_V0172.md).
+
+## v0.18.0 — Historical Evidence & National Impact Intelligence
+
+Adds an independent historical national context register (342 published measure-period cells, including annual and quarterly housing grains), national source-linked charts, expanded annual Impact Explorer factors, and descriptive Allocation Lab context. Original core observations and predictive model vintage are preserved; the new housing vintage is explicitly separated. See [review and release gates](docs/HISTORICAL_IMPACT_V018.md). No causal attribution, new sector weights, or formal acceptance is asserted.
