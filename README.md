@@ -121,3 +121,6 @@ Four additional project/cohort profiles and three companies, 14 supplemental sou
 
 ### v0.20.0 Regional investment and infrastructure readiness
 Eight NUTS 3 regional histories (2016–2024), 26 county profiles, reconciled housing completions, selected project links and selected water indications. Regional feasibility evidence is available from the Allocation Lab without a site suitability score. See [method and evidence limits](docs/REGIONAL_READINESS_V020.md) and [regional API](api/v1/regional-readiness.json).
+
+### v0.21.0 Public value and socioeconomic outcomes
+Compare Irish- and foreign-owned enterprises across 2023–2024 by sector and ownership geography; separate agency-assisted domestic expenditure evidence and explicit outcome gates. See [method and evidence limits](docs/PUBLIC_VALUE_V021.md) and [public value API](api/v1/public-value.json).

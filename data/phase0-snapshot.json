@@ -2953,7 +2953,7 @@
       "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.20.0",
+  "version": "0.21.0",
   "deadline": "2026-12-13",
   "releaseStatus": "Integrated decision-support release candidate — Public Alpha acceptance pending",
   "rights": {
@@ -29771,6 +29771,363 @@
       "Housing completions cover 2026 Q3 only; absolute counts are not housing affordability or spare capacity.",
       "Water indications are selected settlement/WRZ records for 2035 population targets, not county averages, network capacity, industrial connection approval or guaranteed supply. LoS means level of service.",
       "No verified site-level grid, wastewater, transport, skills or land capacity integrated; consult source registers and obtain confirmations. No investment suitability score or calibrated allocation recommendation."
+    ]
+  },
+  "publicValue": {
+    "schema_version": "1.0",
+    "reviewed": "2026-12-19",
+    "status": "observed_descriptive_not_causal",
+    "sources": {
+      "cso": {
+        "publisher": "Central Statistics Office",
+        "publication": "Business in Ireland 2024 – Insights on Multinationals, Tables 2.1–2.3",
+        "date": "2026-12-07",
+        "url": "https://www.cso.ie/en/releasesandpublications/ep/p-biiim/businessinireland2024-insightsonmultinationals/foreign-ownedmultinationalsinireland/"
+      },
+      "absei": {
+        "publisher": "Department of Enterprise, Tourism and Employment",
+        "publication": "ABSEI 2024, E.2 and pp. 30, 48",
+        "date": "2026-02",
+        "url": "https://enterprise.gov.ie/en/publications/publication-files/annual-business-survey-of-economic-impact-absei-2024-.pdf"
+      }
+    },
+    "metrics": [
+      {
+        "label": "Enterprises",
+        "unit": "Enterprises"
+      },
+      {
+        "label": "Persons employed",
+        "unit": "Persons"
+      },
+      {
+        "label": "Turnover",
+        "unit": "€ million, current prices"
+      },
+      {
+        "label": "Gross value added",
+        "unit": "€ million, current prices"
+      }
+    ],
+    "ownership": [
+      "Irish-owned",
+      "Foreign-owned",
+      "All enterprises"
+    ],
+    "sector_rows": [
+      {
+        "year": 2023,
+        "sector": "All sectors",
+        "values": [
+          [
+            388306,
+            1677076,
+            399918,
+            131016
+          ],
+          [
+            13053,
+            668381,
+            1018890,
+            315657
+          ],
+          [
+            401359,
+            2345457,
+            1418808,
+            446674
+          ]
+        ]
+      },
+      {
+        "year": 2023,
+        "sector": "Industry",
+        "values": [
+          [
+            20800,
+            149681,
+            56976,
+            16861
+          ],
+          [
+            1216,
+            150749,
+            399124,
+            165137
+          ],
+          [
+            22016,
+            300430,
+            456100,
+            181998
+          ]
+        ]
+      },
+      {
+        "year": 2023,
+        "sector": "Construction",
+        "values": [
+          [
+            80228,
+            191213,
+            40199,
+            10144
+          ],
+          [
+            815,
+            15233,
+            7077,
+            1818
+          ],
+          [
+            81043,
+            206446,
+            47276,
+            11962
+          ]
+        ]
+      },
+      {
+        "year": 2023,
+        "sector": "Services",
+        "values": [
+          [
+            287278,
+            1336182,
+            302744,
+            104011
+          ],
+          [
+            11022,
+            502399,
+            612688,
+            148702
+          ],
+          [
+            298300,
+            1838581,
+            915432,
+            252714
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "sector": "All sectors",
+        "values": [
+          [
+            397569,
+            1755698,
+            449052,
+            139937
+          ],
+          [
+            12636,
+            672766,
+            1062758,
+            352833
+          ],
+          [
+            410205,
+            2428464,
+            1511810,
+            492769
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "sector": "Industry",
+        "values": [
+          [
+            20947,
+            149343,
+            55819,
+            17898
+          ],
+          [
+            1193,
+            156999,
+            389012,
+            167910
+          ],
+          [
+            22140,
+            306342,
+            444831,
+            185807
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "sector": "Construction",
+        "values": [
+          [
+            79225,
+            194360,
+            39653,
+            11898
+          ],
+          [
+            780,
+            15369,
+            7861,
+            1830
+          ],
+          [
+            80005,
+            209729,
+            47515,
+            13728
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "sector": "Services",
+        "values": [
+          [
+            297397,
+            1411995,
+            353580,
+            110141
+          ],
+          [
+            10663,
+            500398,
+            665885,
+            183093
+          ],
+          [
+            308060,
+            1912393,
+            1019465,
+            293234
+          ]
+        ]
+      }
+    ],
+    "nationality_labels": [
+      "United States",
+      "United Kingdom",
+      "Other countries"
+    ],
+    "nationality_rows": [
+      {
+        "year": 2023,
+        "values": [
+          [
+            2703,
+            231884,
+            762190,
+            249092
+          ],
+          [
+            3790,
+            121394,
+            51805,
+            16722
+          ],
+          [
+            6560,
+            315103,
+            204895,
+            49843
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "values": [
+          [
+            2604,
+            238023,
+            790428,
+            274229
+          ],
+          [
+            3658,
+            119074,
+            54583,
+            19144
+          ],
+          [
+            6374,
+            315669,
+            217747,
+            59459
+          ]
+        ]
+      }
+    ],
+    "spend": {
+      "year": 2024,
+      "unit": "€ billion, current prices",
+      "categories": [
+        "Payroll",
+        "Irish materials",
+        "Irish services"
+      ],
+      "rows": [
+        {
+          "ownership": "Irish-owned",
+          "components": [
+            12.7,
+            19.3,
+            8.5
+          ],
+          "total": 40.5
+        },
+        {
+          "ownership": "Foreign-owned",
+          "components": [
+            26,
+            5.1,
+            12.2
+          ],
+          "total": 43.3
+        }
+      ],
+      "published_total": 83.8
+    },
+    "gates": [
+      {
+        "outcome": "Direct employment and economic activity",
+        "status": "Observed aggregate",
+        "note": "CSO structural business economy; not jobs attributable to IDA."
+      },
+      {
+        "outcome": "Domestic expenditure",
+        "status": "Observed aggregate",
+        "note": "Agency-assisted ABSEI population; payroll and Irish purchases, not net benefit."
+      },
+      {
+        "outcome": "Domestic supplier spillovers and indirect jobs",
+        "status": "Not assessed",
+        "note": "No matched input-output or supply-chain attribution."
+      },
+      {
+        "outcome": "Net public return",
+        "status": "Not assessed",
+        "note": "Requires incremental taxes, public costs and counterfactual; gross taxes alone do not measure ROI."
+      },
+      {
+        "outcome": "Housing affordability and household welfare impacts",
+        "status": "Not assessed",
+        "note": "Existing housing and income indicators are descriptive; no attributable pressure or benefit."
+      },
+      {
+        "outcome": "RD&I productivity effects and future realised outcomes",
+        "status": "Not assessed",
+        "note": "No validated causal or forecast model for these outcomes."
+      }
+    ],
+    "limits": [
+      "CSO covers NACE B–S excluding O and S94; services include wholesale and retail. Annual 2023–2024 observations are from the December 2026 release.",
+      "ABSEI covers agency-assisted firms, not the CSO business economy; do not combine or divide these populations. Monetary values are nominal.",
+      "Gross value added is not household income, tax or net public benefit. Direct expenditure is not incremental, and Irish purchases do not imply Irish ownership.",
+      "No causal attribution, multipliers, net returns, or socioeconomic forecast is asserted. No 2025 value is imputed. Published rounding can affect totals."
     ]
   }
 }
