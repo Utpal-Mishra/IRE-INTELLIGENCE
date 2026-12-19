@@ -2953,7 +2953,7 @@
       "2025 completions 36,246; planning benchmark, not a confirmed annual delivery target."
     ]
   ],
-  "version": "0.19.0",
+  "version": "0.20.0",
   "deadline": "2026-12-13",
   "releaseStatus": "Integrated decision-support release candidate — Public Alpha acceptance pending",
   "rights": {
@@ -28913,6 +28913,864 @@
       "No Europe-only breakdown for Dexcom or Medtronic verified; international is not Europe.",
       "Revenue aggregate is anonymised; do not identify top taxpayers or assign their tax to projects.",
       "No new causal outcome, exit completeness, infrastructure capacity or independently validated forecast."
+    ]
+  },
+  "regionalReadiness": {
+    "schema_version": "1.0",
+    "reviewed": "2026-12-19",
+    "status": "descriptive_regional_evidence_no_site_feasibility_score",
+    "sources": {
+      "income": {
+        "title": "County Incomes and GDP 2024 · Figures 1.1, 1.2 and 1.5",
+        "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cirgdp/countyincomesandgdp2024/disposableincomebycounty/",
+        "period": "2026-02-04",
+        "publisher": "Central Statistics Office"
+      },
+      "employment": {
+        "title": "County Incomes and GDP 2024 · Figure 2.1",
+        "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cirgdp/countyincomesandgdp2024/employmentandapparentproductivitybycounty/",
+        "period": "2026-02-04",
+        "publisher": "Central Statistics Office"
+      },
+      "water": {
+        "title": "Water supply capacity register",
+        "url": "https://www.water.ie/connections/developer-services/capacity-registers/water-supply-capacity-register",
+        "period": "Reviewed 2026-12-19",
+        "publisher": "Uisce Éireann"
+      },
+      "wastewater": {
+        "title": "Wastewater treatment capacity register",
+        "url": "https://www.water.ie/connections/developer-services/capacity-registers/wastewater-treatment-capacity-register",
+        "period": "Reviewed 2026-12-19",
+        "publisher": "Uisce Éireann"
+      },
+      "grid": {
+        "title": "Network capacity heatmap",
+        "url": "https://www.esbnetworks.ie/services/get-connected/renewable-connection/network-capacity-heatmap",
+        "period": "Reviewed 2026-12-19",
+        "publisher": "ESB Networks"
+      },
+      "galway": {
+        "title": "Galway water supply register",
+        "url": "https://www.water.ie/connections/developer-services/capacity-registers/water-supply-capacity-register/galway",
+        "period": "April 2026",
+        "publisher": "Uisce Éireann"
+      },
+      "leitrim": {
+        "title": "Leitrim water supply register",
+        "url": "https://www.water.ie/connections/developer-services/capacity-registers/water-supply-capacity-register/leitrim",
+        "period": "April 2026",
+        "publisher": "Uisce Éireann"
+      },
+      "westmeath": {
+        "title": "Westmeath water supply register",
+        "url": "https://www.water.ie/connections/developer-services/capacity-registers/water-supply-capacity-register/westmeath",
+        "period": "April 2026",
+        "publisher": "Uisce Éireann"
+      },
+      "cork-city": {
+        "title": "Cork-City water supply register",
+        "url": "https://www.water.ie/connections/developer-services/capacity-registers/water-supply-capacity-register/cork-city",
+        "period": "April 2026",
+        "publisher": "Uisce Éireann"
+      }
+    },
+    "regions": [
+      "Dublin",
+      "Border",
+      "Mid-East",
+      "Mid-West",
+      "Midlands",
+      "South-East",
+      "South-West",
+      "West"
+    ],
+    "employment": [
+      [
+        2016,
+        748611.5,
+        169740.5,
+        235458.6,
+        206359.2,
+        102647.9,
+        174929.4,
+        309972.3,
+        183662.8
+      ],
+      [
+        2017,
+        766398.4,
+        173704,
+        247335.3,
+        213361.5,
+        107710.8,
+        175888,
+        318916,
+        194656.4
+      ],
+      [
+        2018,
+        802014.9,
+        168170.3,
+        258928.4,
+        213877.1,
+        116259.8,
+        178719.8,
+        326375.6,
+        199789.8
+      ],
+      [
+        2019,
+        832336.5,
+        171745.3,
+        272511.7,
+        216668.4,
+        119881.1,
+        182024.6,
+        331187.6,
+        208955.5
+      ],
+      [
+        2020,
+        803174.5,
+        158931.6,
+        263545.1,
+        210623.3,
+        122597.6,
+        179969,
+        330366.1,
+        207918.6
+      ],
+      [
+        2021,
+        858147.2,
+        174393.1,
+        281887.6,
+        225350.8,
+        132172.5,
+        189675.8,
+        344960.6,
+        219941.6
+      ],
+      [
+        2022,
+        912563.5,
+        183203.3,
+        306014,
+        239206,
+        142234.3,
+        205898,
+        372186.9,
+        233220.1
+      ],
+      [
+        2023,
+        937470.4,
+        189443.8,
+        317325.5,
+        250535,
+        142755.1,
+        214410.8,
+        386376,
+        245887.9
+      ],
+      [
+        2024,
+        969471.5,
+        189407.9,
+        324033.8,
+        265734.4,
+        141218.5,
+        219327.4,
+        397154.2,
+        250019.2
+      ]
+    ],
+    "disposable_income": [
+      [
+        2016,
+        28152.43,
+        7068.864,
+        12946.97,
+        9811.816,
+        5082.284,
+        8381.94,
+        14288.87,
+        8926.68
+      ],
+      [
+        2017,
+        30152.06,
+        7483.153,
+        13809.48,
+        10493.737,
+        5425.783,
+        8981.564,
+        15227.48,
+        9427.871
+      ],
+      [
+        2018,
+        31927.77,
+        7761.244,
+        14401.87,
+        10655.814,
+        5653.748,
+        9164.654,
+        15656.63,
+        9810.269
+      ],
+      [
+        2019,
+        34885.92,
+        8169.047,
+        15569.19,
+        11279.767,
+        6108.541,
+        9714.394,
+        16609.1,
+        10490.953
+      ],
+      [
+        2020,
+        36553.48,
+        8697.086,
+        16367.34,
+        11732.372,
+        6324.732,
+        10096.421,
+        17447.07,
+        11358.341
+      ],
+      [
+        2021,
+        39532.78,
+        8940.322,
+        17105.69,
+        12102.804,
+        6661.754,
+        10532.498,
+        18338.08,
+        11384.762
+      ],
+      [
+        2022,
+        42565.31,
+        9532.012,
+        18180.67,
+        13022.611,
+        7090.242,
+        11352.752,
+        19765.1,
+        12116.185
+      ],
+      [
+        2023,
+        47327.24,
+        10553.203,
+        20556.48,
+        14396.296,
+        7959.372,
+        12634.243,
+        21441.88,
+        13342.152
+      ],
+      [
+        2024,
+        52012.44,
+        11334.246,
+        23020.05,
+        15724.034,
+        8797.52,
+        13686.395,
+        23228.89,
+        14495.912
+      ]
+    ],
+    "counties": [
+      {
+        "county": "Dublin",
+        "region": "Dublin",
+        "income_deviation_2023": 12.3910188,
+        "income_deviation_2024": 12.4415336,
+        "foreign_compensation_share_2024": 39.84278,
+        "authority_ids": [
+          "la20",
+          "la21",
+          "la22",
+          "la23"
+        ],
+        "housing_q3_2026": 3720
+      },
+      {
+        "county": "Limerick",
+        "region": "Mid-West",
+        "income_deviation_2023": 2.2731965,
+        "income_deviation_2024": 2.455937,
+        "foreign_compensation_share_2024": 35.38966,
+        "authority_ids": [
+          "la11"
+        ],
+        "housing_q3_2026": 236
+      },
+      {
+        "county": "Cork",
+        "region": "South-West",
+        "income_deviation_2023": 2.9057195,
+        "income_deviation_2024": 2.0212122,
+        "foreign_compensation_share_2024": 35.45709,
+        "authority_ids": [
+          "la17",
+          "la18"
+        ],
+        "housing_q3_2026": 1341
+      },
+      {
+        "county": "Carlow",
+        "region": "South-East",
+        "income_deviation_2023": 2.1775645,
+        "income_deviation_2024": 1.8996556,
+        "foreign_compensation_share_2024": 25.06419,
+        "authority_ids": [
+          "la13"
+        ],
+        "housing_q3_2026": 57
+      },
+      {
+        "county": "Tipperary",
+        "region": "Mid-West",
+        "income_deviation_2023": 2.4032532,
+        "income_deviation_2024": 1.7069562,
+        "foreign_compensation_share_2024": 28.72354,
+        "authority_ids": [
+          "la12"
+        ],
+        "housing_q3_2026": 148
+      },
+      {
+        "county": "Kildare",
+        "region": "Mid-East",
+        "income_deviation_2023": -2.5922231,
+        "income_deviation_2024": 1.5671313,
+        "foreign_compensation_share_2024": 35.01891,
+        "authority_ids": [
+          "la25"
+        ],
+        "housing_q3_2026": 572
+      },
+      {
+        "county": "Louth",
+        "region": "Mid-East",
+        "income_deviation_2023": -4.7597131,
+        "income_deviation_2024": 1.3362226,
+        "foreign_compensation_share_2024": 30.21732,
+        "authority_ids": [
+          "la24"
+        ],
+        "housing_q3_2026": 370
+      },
+      {
+        "county": "Wicklow",
+        "region": "Mid-East",
+        "income_deviation_2023": -2.3685619,
+        "income_deviation_2024": 0.3182372,
+        "foreign_compensation_share_2024": 33.7308,
+        "authority_ids": [
+          "la27"
+        ],
+        "housing_q3_2026": 266
+      },
+      {
+        "county": "Galway",
+        "region": "West",
+        "income_deviation_2023": -0.8099877,
+        "income_deviation_2024": -1.1036278,
+        "foreign_compensation_share_2024": 30.30362,
+        "authority_ids": [
+          "la6",
+          "la7"
+        ],
+        "housing_q3_2026": 550
+      },
+      {
+        "county": "Waterford",
+        "region": "South-East",
+        "income_deviation_2023": -1.0008928,
+        "income_deviation_2024": -2.3110816,
+        "foreign_compensation_share_2024": 33.62688,
+        "authority_ids": [
+          "la15"
+        ],
+        "housing_q3_2026": 241
+      },
+      {
+        "county": "Westmeath",
+        "region": "Midlands",
+        "income_deviation_2023": -4.8904848,
+        "income_deviation_2024": -3.5182097,
+        "foreign_compensation_share_2024": 29.27823,
+        "authority_ids": [
+          "la31"
+        ],
+        "housing_q3_2026": 224
+      },
+      {
+        "county": "Kilkenny",
+        "region": "South-East",
+        "income_deviation_2023": -7.3765529,
+        "income_deviation_2024": -7.3956084,
+        "foreign_compensation_share_2024": 21.40892,
+        "authority_ids": [
+          "la14"
+        ],
+        "housing_q3_2026": 158
+      },
+      {
+        "county": "Wexford",
+        "region": "South-East",
+        "income_deviation_2023": -5.9955198,
+        "income_deviation_2024": -7.7050206,
+        "foreign_compensation_share_2024": 24.54548,
+        "authority_ids": [
+          "la16"
+        ],
+        "housing_q3_2026": 314
+      },
+      {
+        "county": "Kerry",
+        "region": "South-West",
+        "income_deviation_2023": -7.2156525,
+        "income_deviation_2024": -9.0167174,
+        "foreign_compensation_share_2024": 21.14959,
+        "authority_ids": [
+          "la19"
+        ],
+        "housing_q3_2026": 154
+      },
+      {
+        "county": "Mayo",
+        "region": "West",
+        "income_deviation_2023": -7.6149506,
+        "income_deviation_2024": -9.2784814,
+        "foreign_compensation_share_2024": 29.92429,
+        "authority_ids": [
+          "la8"
+        ],
+        "housing_q3_2026": 145
+      },
+      {
+        "county": "Offaly",
+        "region": "Midlands",
+        "income_deviation_2023": -13.0552019,
+        "income_deviation_2024": -10.5197417,
+        "foreign_compensation_share_2024": 23.88448,
+        "authority_ids": [
+          "la30"
+        ],
+        "housing_q3_2026": 122
+      },
+      {
+        "county": "Monaghan",
+        "region": "Border",
+        "income_deviation_2023": -9.0337207,
+        "income_deviation_2024": -10.7210083,
+        "foreign_compensation_share_2024": 19.20855,
+        "authority_ids": [
+          "la4"
+        ],
+        "housing_q3_2026": 67
+      },
+      {
+        "county": "Sligo",
+        "region": "Border",
+        "income_deviation_2023": -9.9674445,
+        "income_deviation_2024": -10.7909533,
+        "foreign_compensation_share_2024": 26.52771,
+        "authority_ids": [
+          "la5"
+        ],
+        "housing_q3_2026": 77
+      },
+      {
+        "county": "Meath",
+        "region": "Mid-East",
+        "income_deviation_2023": -11.5919337,
+        "income_deviation_2024": -11.8259118,
+        "foreign_compensation_share_2024": 31.41305,
+        "authority_ids": [
+          "la26"
+        ],
+        "housing_q3_2026": 584
+      },
+      {
+        "county": "Cavan",
+        "region": "Border",
+        "income_deviation_2023": -10.3553015,
+        "income_deviation_2024": -12.1717423,
+        "foreign_compensation_share_2024": 24.81026,
+        "authority_ids": [
+          "la1"
+        ],
+        "housing_q3_2026": 95
+      },
+      {
+        "county": "Clare",
+        "region": "Mid-West",
+        "income_deviation_2023": -12.6512557,
+        "income_deviation_2024": -14.9742954,
+        "foreign_compensation_share_2024": 33.68215,
+        "authority_ids": [
+          "la10"
+        ],
+        "housing_q3_2026": 162
+      },
+      {
+        "county": "Laois",
+        "region": "Midlands",
+        "income_deviation_2023": -17.8682651,
+        "income_deviation_2024": -16.1549127,
+        "foreign_compensation_share_2024": 23.05798,
+        "authority_ids": [
+          "la28"
+        ],
+        "housing_q3_2026": 160
+      },
+      {
+        "county": "Leitrim",
+        "region": "Border",
+        "income_deviation_2023": -13.7079575,
+        "income_deviation_2024": -17.1839294,
+        "foreign_compensation_share_2024": 25.90236,
+        "authority_ids": [
+          "la3"
+        ],
+        "housing_q3_2026": 22
+      },
+      {
+        "county": "Donegal",
+        "region": "Border",
+        "income_deviation_2023": -17.7368754,
+        "income_deviation_2024": -18.0936837,
+        "foreign_compensation_share_2024": 22.39701,
+        "authority_ids": [
+          "la2"
+        ],
+        "housing_q3_2026": 220
+      },
+      {
+        "county": "Roscommon",
+        "region": "West",
+        "income_deviation_2023": -15.1688392,
+        "income_deviation_2024": -18.0953851,
+        "foreign_compensation_share_2024": 23.79858,
+        "authority_ids": [
+          "la9"
+        ],
+        "housing_q3_2026": 82
+      },
+      {
+        "county": "Longford",
+        "region": "Midlands",
+        "income_deviation_2023": -18.0378827,
+        "income_deviation_2024": -21.2834022,
+        "foreign_compensation_share_2024": 28.61857,
+        "authority_ids": [
+          "la29"
+        ],
+        "housing_q3_2026": 67
+      }
+    ],
+    "project_links": [
+      {
+        "project": "case-ge-healthcare-2025",
+        "county": "Cork"
+      },
+      {
+        "project": "case-paypal-2025",
+        "county": "Dublin"
+      },
+      {
+        "project": "case-anthropic-2026-h1",
+        "county": "Dublin"
+      },
+      {
+        "project": "case-medtronic-2026-h1",
+        "county": "Galway"
+      },
+      {
+        "project": "case-ibm-2025",
+        "county": "Waterford"
+      },
+      {
+        "project": "lilly-lim-2023",
+        "county": "Limerick"
+      },
+      {
+        "project": "lilly-lim-2024",
+        "county": "Limerick"
+      },
+      {
+        "project": "lilly-kinsale-2024",
+        "county": "Cork"
+      },
+      {
+        "project": "adi-2022",
+        "county": "Limerick"
+      },
+      {
+        "project": "adi-2023",
+        "county": "Limerick"
+      },
+      {
+        "project": "jj-janssen-2022",
+        "county": "Cork"
+      },
+      {
+        "project": "jj-vision-2022",
+        "county": "Limerick"
+      },
+      {
+        "project": "jj-cerenovus-2022",
+        "county": "Galway"
+      },
+      {
+        "project": "jj-cerenovus-2025",
+        "county": "Galway"
+      },
+      {
+        "project": "qcom-2026",
+        "county": "Cork"
+      },
+      {
+        "project": "freu-2024",
+        "county": "Leitrim"
+      },
+      {
+        "project": "freu-2026",
+        "county": "Leitrim"
+      },
+      {
+        "project": "dex-2024",
+        "county": "Galway"
+      },
+      {
+        "project": "ded-2025",
+        "county": "Dublin"
+      },
+      {
+        "project": "oas-2026",
+        "county": "Dublin"
+      },
+      {
+        "project": "inf-2024",
+        "county": "Cork"
+      },
+      {
+        "project": "ast-2026",
+        "county": "Kerry"
+      },
+      {
+        "project": "sony-2025",
+        "county": "Dublin"
+      },
+      {
+        "project": "datavant-2025",
+        "county": "Galway"
+      },
+      {
+        "project": "stripe-2021",
+        "county": "Dublin"
+      },
+      {
+        "project": "stripe-2026",
+        "county": "Dublin"
+      },
+      {
+        "project": "doterra-2020",
+        "county": "Cork"
+      },
+      {
+        "project": "mgs-2026",
+        "county": "Westmeath"
+      }
+    ],
+    "unassigned_projects": [
+      {
+        "project": "case-ericsson-2025",
+        "location": "Athlone",
+        "reason": "County not explicitly resolved by profile location; not attributed."
+      },
+      {
+        "project": "case-novo-nordisk-2026-h1",
+        "location": "Athlone",
+        "reason": "County not explicitly resolved by profile location; not attributed."
+      },
+      {
+        "project": "case-opentext-2026-h1",
+        "location": "Irish sites",
+        "reason": "County not explicitly resolved by profile location; not attributed."
+      }
+    ],
+    "water": [
+      {
+        "county": "Galway",
+        "settlement": "Athenry",
+        "zone": "Lough Corrib (Galway City, Tuam, Loughrea)",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Oranmore",
+        "zone": "Lough Corrib (Galway City, Tuam, Loughrea)",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Bearna",
+        "zone": "Lough Corrib (Galway City, Tuam, Loughrea)",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Maigh Cuilinn",
+        "zone": "Lough Corrib (Galway City, Tuam, Loughrea)",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Baile Chláir",
+        "zone": "Lough Corrib (Galway City, Tuam, Loughrea)",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Headford",
+        "zone": "Lough Corrib (Galway City, Tuam, Loughrea)",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Gort",
+        "zone": "Gort",
+        "status": "Potential Capacity Available - LoS improvement required",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Galway",
+        "settlement": "Oughterard",
+        "zone": "Oughterard",
+        "status": "Capacity Available",
+        "source": "galway",
+        "period": "April 2026"
+      },
+      {
+        "county": "Leitrim",
+        "settlement": "Carrick-On-Shannon",
+        "zone": "Carrick-on-Shannon",
+        "status": "Potential Capacity Available - LoS improvement required",
+        "source": "leitrim",
+        "period": "April 2026"
+      },
+      {
+        "county": "Leitrim",
+        "settlement": "Manorhamilton",
+        "zone": "North Leitrim Regional Water Supply",
+        "status": "Capacity Available",
+        "source": "leitrim",
+        "period": "April 2026"
+      },
+      {
+        "county": "Leitrim",
+        "settlement": "Kinlough",
+        "zone": "Kinlough Tullaghan",
+        "status": "Capacity Available",
+        "source": "leitrim",
+        "period": "April 2026"
+      },
+      {
+        "county": "Leitrim",
+        "settlement": "Ballinamore",
+        "zone": "Carrick-on-Shannon",
+        "status": "Potential Capacity Available - LoS improvement required",
+        "source": "leitrim",
+        "period": "April 2026"
+      },
+      {
+        "county": "Westmeath",
+        "settlement": "Mullingar",
+        "zone": "Mullingar Regional",
+        "status": "Potential Capacity Available - LoS improvement required",
+        "source": "westmeath",
+        "period": "April 2026"
+      },
+      {
+        "county": "Westmeath",
+        "settlement": "Athlone",
+        "zone": "Athlone",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "westmeath",
+        "period": "April 2026"
+      },
+      {
+        "county": "Westmeath",
+        "settlement": "Castlepollard",
+        "zone": "Ballany",
+        "status": "Capacity Available",
+        "source": "westmeath",
+        "period": "April 2026"
+      },
+      {
+        "county": "Westmeath",
+        "settlement": "Delvin",
+        "zone": "Ballany",
+        "status": "Capacity Available",
+        "source": "westmeath",
+        "period": "April 2026"
+      },
+      {
+        "county": "Cork",
+        "settlement": "Blarney",
+        "zone": "Cork City",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "cork-city",
+        "period": "April 2026"
+      },
+      {
+        "county": "Cork",
+        "settlement": "Cork City and suburbs",
+        "zone": "Cork City",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "cork-city",
+        "period": "April 2026"
+      },
+      {
+        "county": "Cork",
+        "settlement": "Tower",
+        "zone": "Cork City",
+        "status": "Capacity Available - LoS improvement required",
+        "source": "cork-city",
+        "period": "April 2026"
+      }
+    ],
+    "limits": [
+      "CSO workplace employment estimates are all-economy, not IDA jobs or available workforce. Household income is nominal; county deviations are relative to the national per-person estimate.",
+      "Foreign-owned compensation share is not employee share, investment share or a causal outcome.",
+      "Housing completions cover 2026 Q3 only; absolute counts are not housing affordability or spare capacity.",
+      "Water indications are selected settlement/WRZ records for 2035 population targets, not county averages, network capacity, industrial connection approval or guaranteed supply. LoS means level of service.",
+      "No verified site-level grid, wastewater, transport, skills or land capacity integrated; consult source registers and obtain confirmations. No investment suitability score or calibrated allocation recommendation."
     ]
   }
 }

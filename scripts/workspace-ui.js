@@ -6,6 +6,7 @@ function initWorkspaceSearch(){
  {view:"Investment Performance",anchor:"accountability-section",label:"Investment accountability",kind:"Delivery evidence",terms:"promised delivered hiring milestone projects headcount"},
  {view:"Investment Performance",anchor:"fiscal-accountability",label:"Corporation-tax concentration",kind:"Fiscal evidence",terms:"tax fiscal receipts multinational revenue"},
  {view:"Investment",anchor:"comparison-workbench",label:"Compare investment evidence",kind:"Comparison workspace",terms:"compare companies projects sectors survey"},
+ {view:"Regions & partners",anchor:"regional-readiness",label:"Regional investment and infrastructure readiness",kind:"Regional workspace",terms:"county income employment water electricity site feasibility"},
  {view:"Regions & partners",anchor:"regional-evidence",label:"Regional evidence explorer",kind:"Regional workspace",terms:"region housing local authority IDA"} ,
  ...P.projects.map(r=>({type:"project",id:r.id,label:company[r.client]+" · "+r.location+" · "+r.period,kind:"Investment / financing",terms:[r.sector,r.location,r.stage].join(" ")})),
  ...P.clients.map(r=>({type:"client",id:r.id,label:r.name,kind:"Company profile",terms:r.name})),
