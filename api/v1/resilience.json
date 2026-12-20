@@ -1,0 +1,301 @@
+{
+  "release": "0.22.0",
+  "snapshot": "2026-12-08",
+  "schema_version": "1.0",
+  "reviewed": "2026-12-20",
+  "status": "observed_exposures_and_conditional_arithmetic_not_forecast",
+  "sources": {
+    "services": {
+      "publisher": "Central Statistics Office",
+      "date": "2026-12-15",
+      "title": "International Trade in Services 2025, headline exports/imports and Table 1",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-its/internationaltradeinservices2025/"
+    },
+    "goods": {
+      "publisher": "Central Statistics Office",
+      "date": "2026-02-17",
+      "title": "Goods Exports and Imports December 2025, first annual estimates",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-gei/goodsexportsandimportsdecember2025/keyfindings/"
+    },
+    "fiscal": {
+      "title": "Corporation Tax — 2025 payments and 2024 returns, Tables 2, 3, 5",
+      "date": "2026-05-07",
+      "url": "https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2026.pdf",
+      "publisher": "Revenue Commissioners"
+    },
+    "business": {
+      "publisher": "Central Statistics Office",
+      "publication": "Business in Ireland 2024 – Insights on Multinationals, Tables 2.1–2.3",
+      "date": "2026-12-07",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-biiim/businessinireland2024-insightsonmultinationals/foreign-ownedmultinationalsinireland/"
+    },
+    "ifac": {
+      "publisher": "Irish Fiscal Advisory Council",
+      "date": "2026-06",
+      "title": "Fiscal Assessment Report June 2026",
+      "url": "https://www.fiscalcouncil.ie/fiscal-assessment-report-june-2026/"
+    }
+  },
+  "services": {
+    "unit": "€ million, current prices",
+    "years": [
+      2024,
+      2025
+    ],
+    "rows": [
+      [
+        "Total services exports",
+        494180,
+        517299
+      ],
+      [
+        "Total services imports",
+        437316,
+        489092
+      ],
+      [
+        "US exports",
+        65879,
+        61589
+      ],
+      [
+        "US imports",
+        224896,
+        264879
+      ],
+      [
+        "UK exports",
+        55274,
+        60318
+      ],
+      [
+        "UK imports",
+        35504,
+        37798
+      ],
+      [
+        "Germany exports",
+        34777,
+        37032
+      ],
+      [
+        "Germany imports",
+        12054,
+        12192
+      ],
+      [
+        "Netherlands exports",
+        18122,
+        20985
+      ],
+      [
+        "Netherlands imports",
+        15906,
+        15896
+      ],
+      [
+        "Computer services exports",
+        281457,
+        308441
+      ],
+      [
+        "Royalties/licences imports",
+        164575,
+        185039
+      ],
+      [
+        "R&D services imports",
+        47033,
+        64183
+      ],
+      [
+        "Other business services exports",
+        89396,
+        73081
+      ]
+    ],
+    "note": "Table 1 computer services exports 2025 are €308,441m whereas narrative says €312.6bn. Use table value and flag discrepancy; headline net for 2024 conflicts with arithmetic, so no published net series is imported. 2024 revised; selected rows overlap and must not be summed."
+  },
+  "goods": {
+    "unit": "€ billion, current prices; rounded preliminary vintage",
+    "years": [
+      2024,
+      2025
+    ],
+    "rows": [
+      [
+        "Total goods exports",
+        null,
+        260.3
+      ],
+      [
+        "US goods exports",
+        73.5,
+        111.7
+      ],
+      [
+        "Medical and pharmaceutical goods exports",
+        99.7,
+        138.6
+      ],
+      [
+        "Netherlands goods exports",
+        null,
+        25.7
+      ],
+      [
+        "Belgium goods exports",
+        null,
+        15.8
+      ]
+    ],
+    "note": "February 2026 first estimates for 2025, not latest revised annual series. Country and commodity exposures overlap. 2024 total not imported from a later vintage."
+  },
+  "exposures": [
+    {
+      "id": "foreign-tax",
+      "label": "Foreign-owned MNE corporation tax",
+      "year": 2025,
+      "base": 28803,
+      "total": 32942,
+      "unit": "€ million",
+      "source": "fiscal",
+      "scope": "National net corporation tax, excluding CJEU-related receipts",
+      "scenario": true
+    },
+    {
+      "id": "top10-tax",
+      "label": "Top ten company group corporation tax",
+      "year": 2025,
+      "base": 19526,
+      "total": 32942,
+      "unit": "€ million",
+      "source": "fiscal",
+      "scope": "National net corporation tax, overlapping ownership population",
+      "scenario": true
+    },
+    {
+      "id": "foreign-jobs",
+      "label": "Foreign-owned enterprise employment",
+      "year": 2024,
+      "base": 672766,
+      "total": 2428464,
+      "unit": "persons",
+      "source": "business",
+      "scope": "CSO structural business economy",
+      "scenario": true
+    },
+    {
+      "id": "us-jobs",
+      "label": "US-owned enterprise employment",
+      "year": 2024,
+      "base": 238023,
+      "total": 2428464,
+      "unit": "persons",
+      "source": "business",
+      "scope": "CSO structural business economy; subset of foreign-owned",
+      "scenario": true
+    },
+    {
+      "id": "us-gva",
+      "label": "US-owned enterprise gross value added",
+      "year": 2024,
+      "base": 274229,
+      "total": 492769,
+      "unit": "€ million",
+      "source": "business",
+      "scope": "CSO structural business economy; current prices",
+      "scenario": true
+    },
+    {
+      "id": "us-goods",
+      "label": "Goods exports to US",
+      "year": 2025,
+      "base": 111.7,
+      "total": 260.3,
+      "unit": "€ billion",
+      "source": "goods",
+      "scope": "Rounded preliminary merchandise exports",
+      "scenario": true
+    },
+    {
+      "id": "pharma-goods",
+      "label": "Medical and pharmaceutical goods exports",
+      "year": 2025,
+      "base": 138.6,
+      "total": 260.3,
+      "unit": "€ billion",
+      "source": "goods",
+      "scope": "Rounded preliminary merchandise exports",
+      "scenario": true
+    },
+    {
+      "id": "us-services",
+      "label": "Services exports to US",
+      "year": 2025,
+      "base": 61589,
+      "total": 517299,
+      "unit": "€ million",
+      "source": "services",
+      "scope": "Gross services exports, current prices",
+      "scenario": true
+    },
+    {
+      "id": "computer-services",
+      "label": "Computer services exports",
+      "year": 2025,
+      "base": 308441,
+      "total": 517299,
+      "unit": "€ million",
+      "source": "services",
+      "scope": "Table 1; narrative discrepancy flagged",
+      "scenario": true
+    },
+    {
+      "id": "us-imports",
+      "label": "Services imports from US",
+      "year": 2025,
+      "base": 264879,
+      "total": 489092,
+      "unit": "€ million",
+      "source": "services",
+      "scope": "Gross services imports; not cost impact",
+      "scenario": false
+    },
+    {
+      "id": "royalties",
+      "label": "Royalties/licences services imports",
+      "year": 2025,
+      "base": 185039,
+      "total": 489092,
+      "unit": "€ million",
+      "source": "services",
+      "scope": "Gross services imports; not cost impact",
+      "scenario": false
+    }
+  ],
+  "limits": [
+    "No scores or probabilities of economic shocks are estimated. A user-selected decline is an isolated mechanical sensitivity, not a forecast, liquidity or budget plan.",
+    "All trade values are gross nominal flows, not domestic value added; ownership, destination and product are distinct dimensions and can overlap. Do not add scenario impacts.",
+    "Employment is persons employed in the CSO structural business economy, not net job losses or IDA employment. Fiscal figures use net national corporation tax receipts excluding CJEU-related revenues.",
+    "No multiplier, employment elasticity, tax elasticity, tariff incidence or causal link is assumed. The residual is an arithmetic total with other components held fixed.",
+    "Goods series retains first-estimate vintage. Detailed services tables are used where narrative differs. Country data are not an exhaustive partition."
+  ],
+  "mitigations": [
+    {
+      "exposure": "Fiscal concentration",
+      "action": "Monitor recurring versus exceptional receipts; test expenditure plans against lower corporation tax receipts.",
+      "evidence": "IFAC policy context; no quantified mitigation benefit."
+    },
+    {
+      "exposure": "Trade concentration",
+      "action": "Monitor destination and product exposure independently; assess export diversification and supplier dependencies.",
+      "evidence": "CSO trade observations; no cross-product destination exposure inferred."
+    },
+    {
+      "exposure": "Employment concentration",
+      "action": "Track skills transfer, retention and domestic enterprise capacity.",
+      "evidence": "CSO employment stock; no realised job-loss or transfer assumption."
+    }
+  ]
+}
