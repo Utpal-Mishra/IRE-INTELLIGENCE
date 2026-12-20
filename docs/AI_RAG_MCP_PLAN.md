@@ -57,3 +57,6 @@ Demo 3: Run a bounded resilience stress scenario; show denominator and input, to
 Demo 4: Show evidence lineage from article to candidate to curated event to profile and answer, with version/provenance.
 Demo 5 (developer only): show GitHub CI/Asana sync and deployment approval. Public showcase should describe architecture/limitations and current measured outcomes, not claim unbuilt AI or institution endorsement.
 Portfolio descriptor after acceptance: "Designed and built an evidence-governed multi-source RAG and MCP-enabled economic intelligence platform integrating official statistics, corporate and policy evidence, reproducible analytical tools, human validation and audited CI/CD." Before acceptance say "proposed / in development." 
+
+## Implementation checkpoint — 20 December 2026
+Private v0.23.0-dev workflow prototype implemented on existing static API snapshot: local lexical retrieval, six read-only MCP tools, exact evidence parity and optional local-only model query planner (inference not tested). Twenty local checks pass including real MCP transport. Semantic retrieval, full rights review, reviewed document/news pipelines, generative synthesis, hosted service and public release remain planned. See [prototype guide](AI_WORKFLOW_PROTOTYPE.md).
