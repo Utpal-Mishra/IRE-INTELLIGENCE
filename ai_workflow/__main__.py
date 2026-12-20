@@ -1,0 +1,25 @@
+"""Run private local workflow: python -m ai_workflow manifest|ask|indicator|search|scenario."""
+import argparse
+import json
+from .engine import EvidenceEngine
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest="action",required=True)
+    sub.add_parser("manifest")
+    for action in ("ask","search"):
+        p=sub.add_parser(action);p.add_argument("query")
+    p=sub.add_parser("indicator");p.add_argument("identifier");p.add_argument("--period",default="")
+    p=sub.add_parser("scenario");p.add_argument("exposure_id");p.add_argument("decline_percent",type=float)
+    a=parser.parse_args()
+    engine=EvidenceEngine()
+    try:
+        if a.action=="manifest": result=engine.manifest()
+        elif a.action=="ask": result=engine.ask(a.query)
+        elif a.action=="search": result=engine.search(a.query)
+        elif a.action=="indicator": result=engine.get_indicator(a.identifier,a.period)
+        else: result=engine.scenario(a.exposure_id,a.decline_percent)
+        print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
+    finally: engine.close()
+
+if __name__=="__main__": main()
