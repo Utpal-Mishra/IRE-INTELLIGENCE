@@ -130,3 +130,6 @@ Observed trade, employment and fiscal exposure with explicit denominators and an
 
 ## Dashboard Plan Part 2 — Proposed AI intelligence workstream (20 December 2026)
 Governed multi-source RAG and MCP-enabled deterministic analytical tools, optional AI research copilot and source-linked news/policy event intelligence. The existing public dashboard remains unchanged; no AI features built/deployed by this documentation update. [AI architecture and rollout plan](docs/AI_RAG_MCP_PLAN.md) · [Development and decision log](docs/DASHBOARD_PLAN_PART2_LOG_2026-12-20.md).
+
+### Private AI workflow prototype (v0.23.0-dev)
+A local, read-only workflow now indexes selected existing dashboard records with SQLite FTS5, verifies source references, and exposes six analytical tools using real MCP stdio transport. The optional local model planner is unverified and disabled by default; no new generative AI, vector index or public AI deployment. See [prototype guide](docs/AI_WORKFLOW_PROTOTYPE.md). Current public dashboard version remains v0.22.0.
