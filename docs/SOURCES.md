@@ -33,3 +33,6 @@
 
 ## Source record fields
 source_id, publisher, dataset_id, URL, licence, access_method, release_frequency, release_date, retrieved_at, coverage, definitions, geography, unit, caveats, owner, validation_status, last_success, next_expected_release.
+
+## Part 2 AI source eligibility and acquisition — 20 December 2026 (proposed)
+Existing official source inventory and reviewed snapshot remain authoritative, not every catalogue source is ingested. CSO PxStat API: https://www.cso.ie/en/databases/userguides/pxstatuserguide/ . Add EU EUR-Lex, issuer disclosures and official agency/company release feeds where rights allow. Assess GDELT/news discovery and deduplicate by underlying source; NewsAPI free developer plan not permitted for staging/production (https://newsapi.org/pricing). Provider access is not copyright permission. Each document/section has version, hash, release/data period, page/anchor, rights, review state and related canonical entity IDs; unknown rights prevent indexing/publication. Unverified news stays in candidate tier; numeric claims use structured approved records. See [AI plan](AI_RAG_MCP_PLAN.md).
