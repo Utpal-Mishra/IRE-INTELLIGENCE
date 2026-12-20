@@ -3,7 +3,7 @@ Ireland's Economic, Innovation & National Development Intelligence Platform
 
 An independent public-interest initiative to connect Ireland's economic performance, investment, innovation, infrastructure, environmental sustainability and societal well-being with transparent, reproducible evidence.
 
-**Status:** Integrated decision-support technical candidate (v0.15.0); formal Public Alpha acceptance remains open, target 13 December 2026. Previous v0.10.0 browser, acquisition and deployment runs passed; check current release evidence. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
+**Status:** Integrated decision-support technical candidate (v0.22.0); production release recorded verified 20 December 2026. Formal Public Alpha acceptance remains open; 13 December target has passed. See latest reconciliation. This is not an official Irish Government, IDA Ireland or other agency product. No endorsement, partnership or confidential access is implied.
 
 ## Mission
 Help residents, policymakers, enterprises, researchers and prospective investors understand Ireland's past, present and possible futures, and assess development opportunities and trade-offs.
@@ -127,3 +127,6 @@ Compare Irish- and foreign-owned enterprises across 2023–2024 by sector and ow
 
 ### v0.22.0 Economic resilience and dependency risk
 Observed trade, employment and fiscal exposure with explicit denominators and an isolated conditional stress-test calculator. See [method and evidence limits](docs/RESILIENCE_V022.md) and [resilience API](api/v1/resilience.json).
+
+## Dashboard Plan Part 2 — Proposed AI intelligence workstream (20 December 2026)
+Governed multi-source RAG and MCP-enabled deterministic analytical tools, optional AI research copilot and source-linked news/policy event intelligence. The existing public dashboard remains unchanged; no AI features built/deployed by this documentation update. [AI architecture and rollout plan](docs/AI_RAG_MCP_PLAN.md) · [Development and decision log](docs/DASHBOARD_PLAN_PART2_LOG_2026-12-20.md).
