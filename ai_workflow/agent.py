@@ -40,6 +40,26 @@ async def run(question: str, model: str|None=None) -> dict:
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     question=check_text(question)
+    # Explicit command routes avoid guessing which entity the user meant.
+    route=re.fullmatch(r"(resolve|related):\s*(.+)",question,re.IGNORECASE)
+    if route:
+        tool="resolve_entity" if route[1].lower()=="resolve" else "find_related_events"
+        args={"query" if tool=="resolve_entity" else "entity":route[2]}
+        engine=EvidenceEngine()
+        try:
+            expected=engine.resolve_entity(route[2]) if tool=="resolve_entity" else engine.find_related_events(route[2])
+        finally:
+            engine.close()
+        params=StdioServerParameters(command=sys.executable,args=["-m","ai_workflow.mcp_server"])
+        async with stdio_client(params) as (read,write):
+            async with ClientSession(read,write) as session:
+                await session.initialize()
+                result=await session.call_tool(tool,args)
+                if result.isError: raise RuntimeError("Relationship MCP execution failed")
+                payload=result.structuredContent or json.loads(result.content[0].text)
+                if payload!=expected: raise RuntimeError("Relationship evidence parity failed")
+        payload["trace"]={"transport":"MCP stdio","tool":tool,"input":args,"snapshot_parity":True}
+        return payload
     engine=EvidenceEngine()
     try:
         baseline=engine.ask(question)

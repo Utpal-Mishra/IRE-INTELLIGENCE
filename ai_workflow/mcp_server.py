@@ -41,5 +41,15 @@ def get_release_manifest() -> dict:
     """Return snapshot hash, release, index coverage and limitations."""
     return invoke("manifest")
 
+@mcp.tool()
+def resolve_entity(query: str) -> dict:
+    """Resolve exact canonical IDs or names; ambiguous aliases require clarification."""
+    return invoke("resolve_entity",query)
+
+@mcp.tool()
+def find_related_events(entity: str, predicate: str = "", limit: int = 20) -> dict:
+    """Retrieve one-hop evidence-linked relationships, not inferred ownership or causality."""
+    return invoke("find_related_events",entity,predicate,limit)
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")

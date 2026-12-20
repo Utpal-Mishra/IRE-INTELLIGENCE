@@ -9,6 +9,8 @@ def main():
     sub.add_parser("manifest")
     for action in ("ask","search"):
         p=sub.add_parser(action);p.add_argument("query")
+    p=sub.add_parser("resolve");p.add_argument("query")
+    p=sub.add_parser("related");p.add_argument("entity");p.add_argument("--predicate",default="");p.add_argument("--limit",type=int,default=20)
     p=sub.add_parser("indicator");p.add_argument("identifier");p.add_argument("--period",default="")
     p=sub.add_parser("scenario");p.add_argument("exposure_id");p.add_argument("decline_percent",type=float)
     a=parser.parse_args()
@@ -17,6 +19,8 @@ def main():
         if a.action=="manifest": result=engine.manifest()
         elif a.action=="ask": result=engine.ask(a.query)
         elif a.action=="search": result=engine.search(a.query)
+        elif a.action=="resolve": result=engine.resolve_entity(a.query)
+        elif a.action=="related": result=engine.find_related_events(a.entity,a.predicate,a.limit)
         elif a.action=="indicator": result=engine.get_indicator(a.identifier,a.period)
         else: result=engine.scenario(a.exposure_id,a.decline_percent)
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))

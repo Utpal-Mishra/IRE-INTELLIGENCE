@@ -133,3 +133,6 @@ Governed multi-source RAG and MCP-enabled deterministic analytical tools, option
 
 ### Private AI workflow prototype (v0.23.0-dev)
 A local, read-only workflow now indexes selected existing dashboard records with SQLite FTS5, verifies source references, and exposes six analytical tools using real MCP stdio transport. The optional local model planner is unverified and disabled by default; no new generative AI, vector index or public AI deployment. See [prototype guide](docs/AI_WORKFLOW_PROTOTYPE.md). Current public dashboard version remains v0.22.0.
+
+### Curated evidence relationships (v0.24.0-dev)
+Read-only exact entity resolution and one-hop relationship traversal over published project, listed-entity, milestone and partnership records. Eight MCP tools including two graph tools; unresolved legacy references remain candidates. Public dashboard stays v0.22.0; no hosted AI service or public copilot. See [relationship implementation and gates](docs/AI_RELATIONSHIPS_V024.md).

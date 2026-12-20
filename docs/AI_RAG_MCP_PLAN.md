@@ -60,3 +60,6 @@ Portfolio descriptor after acceptance: "Designed and built an evidence-governed 
 
 ## Implementation checkpoint — 20 December 2026
 Private v0.23.0-dev workflow prototype implemented on existing static API snapshot: local lexical retrieval, six read-only MCP tools, exact evidence parity and optional local-only model query planner (inference not tested). Twenty local checks pass including real MCP transport. Semantic retrieval, full rights review, reviewed document/news pipelines, generative synthesis, hosted service and public release remain planned. See [prototype guide](AI_WORKFLOW_PROTOTYPE.md).
+
+## 20 December implementation checkpoint — v0.24.0-dev
+The local FTS5/MCP prototype is extended by the curated relationship index in [AI_RELATIONSHIPS_V024.md](AI_RELATIONSHIPS_V024.md). Exact canonical/alias lookup, bounded one-hop traversal, source URL deduplication and unresolved-reference quarantine are implemented. The full hybrid retrieval, rights clearance, remote MCP hosting, authentication, generative copilot, ingestion, independent evaluation and formal acceptance gates remain open.

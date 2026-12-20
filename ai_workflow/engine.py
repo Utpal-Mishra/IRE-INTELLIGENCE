@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SNAPSHOT = ROOT / "api/v1/observations.json"
-VERSION = "0.23.0-dev"
+VERSION = "0.24.0-dev"
 STOP = set("a an and are as at be by can could do does for from give how i in is it me of on or please show tell that the this to was were what when where which who will with would ireland irish latest current explain about".split())
 LIMIT = "Local technical candidate; source-specific rights and independent methodology review remain open. No external documents or private records indexed."
 
@@ -54,6 +54,8 @@ class EvidenceEngine:
         self.db = sqlite3.connect(":memory:")
         self.db.execute("CREATE VIRTUAL TABLE evidence USING fts5(evidence_id UNINDEXED, title, context, tokenize='unicode61')")
         self._build()
+        from .relationships import RelationshipIndex
+        self.graph = RelationshipIndex(self)
 
     def _source(self, namespace: str, key: str, doc: Any) -> str:
         sid = namespace + ":" + key
@@ -99,6 +101,8 @@ class EvidenceEngine:
             self._source("resilience",key,doc)
         for exp in r["exposures"]:
             self._add("exposure:"+exp["id"],exp["label"],f'{exp["year"]} {exp["scope"]}',["resilience:"+exp["source"]],exp,"exposures")
+        for key, doc in self.snapshot["accountability"]["sources"].items():
+            self._source("accountability",key,doc)
         for sid, source in self.sources.items():
             self._add("source:"+sid,source["title"] or sid,f'{source["publisher"]} {source["published"]}',[sid],source,"sources")
         self.db.commit()
@@ -112,7 +116,13 @@ class EvidenceEngine:
             k = record["collection"]
             counts[k] = counts.get(k, 0) + 1
         distinct = {s["url"] for s in self.sources.values()}
-        return self.envelope("technical_candidate",{"collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 lexical (not embeddings)","external_model_calls":False,"public_release":False})
+        return self.envelope("technical_candidate",{"collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 lexical (not embeddings)","external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
+
+    def resolve_entity(self, query: str) -> dict:
+        return self.graph.resolve(query)
+
+    def find_related_events(self, entity: str, predicate: str = "", limit: int = 20) -> dict:
+        return self.graph.related(entity,predicate,limit)
 
     def get_indicator(self, identifier: str, period: str = "") -> dict:
         identifier = check_text(identifier,160)

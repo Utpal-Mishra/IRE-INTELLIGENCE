@@ -17,7 +17,7 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
             async with ClientSession(read,write) as session:
                 await session.initialize()
                 tools=await session.list_tools()
-                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest"})
+                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events"})
                 result=await session.call_tool("get_indicator",{"identifier":"gni","period":"2025"})
                 self.assertFalse(result.isError)
                 payload=result.structuredContent or json.loads(result.content[0].text)
@@ -27,6 +27,10 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(result.isError)
                 payload=result.structuredContent or json.loads(result.content[0].text)
                 self.assertEqual(payload["status"],"conditional_only")
+                related=await session.call_tool("find_related_events",{"entity":"project:dex-2024","predicate":"reported_milestone"})
+                self.assertFalse(related.isError)
+                payload=related.structuredContent or json.loads(related.content[0].text)
+                self.assertEqual(payload["data"]["total"],4)
                 invalid=await session.call_tool("run_resilience_scenario",{"exposure_id":"foreign-tax","decline_percent":51})
                 self.assertTrue(invalid.isError)
 
@@ -37,6 +41,14 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response["data"]["trace"][-1]["transport"],"MCP stdio")
         self.assertTrue(response["data"]["trace"][-1]["snapshot_parity"])
         result=await run("Predict Modified GNI* in 2030")
+        self.assertEqual(result["status"],"insufficient_evidence")
+
+    async def test_relationship_host_orchestration(self):
+        from ai_workflow.agent import run
+        result=await run("related: project:dex-2024")
+        self.assertEqual(result["status"],"ok")
+        self.assertTrue(result["trace"]["snapshot_parity"])
+        result=await run("resolve: nonexistent entity")
         self.assertEqual(result["status"],"insufficient_evidence")
 
     async def test_planner_allowlist(self):
