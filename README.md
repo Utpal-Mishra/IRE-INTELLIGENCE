@@ -124,3 +124,6 @@ Eight NUTS 3 regional histories (2016–2024), 26 county profiles, reconciled ho
 
 ### v0.21.0 Public value and socioeconomic outcomes
 Compare Irish- and foreign-owned enterprises across 2023–2024 by sector and ownership geography; separate agency-assisted domestic expenditure evidence and explicit outcome gates. See [method and evidence limits](docs/PUBLIC_VALUE_V021.md) and [public value API](api/v1/public-value.json).
+
+### v0.22.0 Economic resilience and dependency risk
+Observed trade, employment and fiscal exposure with explicit denominators and an isolated conditional stress-test calculator. See [method and evidence limits](docs/RESILIENCE_V022.md) and [resilience API](api/v1/resilience.json).
