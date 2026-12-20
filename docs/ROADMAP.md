@@ -23,3 +23,6 @@ New 2027–2031/2036 workstream: national count and monetary models, sector allo
 
 ## Four-day investment outlook sprint — revised 2026-12-08
 The investment outlook and investor discovery implementation dates in the preceding entry are superseded. Four calendar days, 9–12 December 2026; target tested live release 12 December, with Public Alpha 13 December unchanged. See [sprint plan](INVESTMENT_OUTLOOK_SPRINT.md). Data and independent review gates remain mandatory.
+
+## Dashboard Plan Part 2 — 20 December 2026
+Current technical release v0.22.0, formal v1.0.0 acceptance remains open and prior 13 December deadline passed. See [development reconciliation](DASHBOARD_PLAN_PART2_LOG_2026-12-20.md). New user-endorsed AI workstream: proposed v0.23.0 evidence/RAG foundation; v0.24.0 curated entity/event intelligence; v0.25.0 read-only MCP analytical tools; v0.26.0 private copilot beta; v0.27.0 news and policy intelligence; v0.28.0 evaluation and ops hardening. Target 6–8 focused weeks subject to rights, budget, source readiness and independent acceptance; no deployment or deadline reset implied. [Full implementation plan](AI_RAG_MCP_PLAN.md).
