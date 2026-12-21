@@ -51,7 +51,7 @@ def find_related_events(entity: str, predicate: str = "", limit: int = 20) -> di
     """Retrieve one-hop evidence-linked relationships, not inferred ownership or causality."""
     return invoke("find_related_events",entity,predicate,limit)
 
-from . import analytics
+from . import analytics, services
 
 def analytical_call(method, *args):
     engine = EvidenceEngine()
@@ -80,5 +80,31 @@ def compare_observations(earlier_id: str, later_id: str) -> dict:
     """Compare only explicitly approved compatible observations; otherwise abstain."""
     return analytical_call(analytics.compare_observations, earlier_id, later_id)
 
+@mcp.tool()
+def get_county_profile(county: str, limit: int = 20) -> dict:
+    """Selected county income, housing, explicit project links and water evidence."""
+    return analytical_call(services.county_profile, county, limit)
+
+@mcp.tool()
+def get_region_profile(region: str, limit: int = 20) -> dict:
+    """Exact NUTS3 region's county evidence, with no inferred regional aggregates."""
+    return analytical_call(services.region_profile, region, limit)
+
+@mcp.tool()
+def get_survey_series(sector_id: str, measure_id: str, limit: int = 20, offset: int = 0) -> dict:
+    """Exact survey sector and measure; preserve source, units, years and nulls."""
+    return analytical_call(services.survey_series, sector_id, measure_id, limit, offset)
+
+@mcp.tool()
+def get_policy_evidence(source_id: str = "", limit: int = 20) -> dict:
+    """List selected policy sources or retrieve one source's linked observations."""
+    return analytical_call(services.policy_evidence, source_id, limit)
+
+@mcp.tool()
+def get_planning_context(topic: str) -> dict:
+    """Read existing outlook or allocation assumptions and evidence gates; not a forecast."""
+    return analytical_call(services.planning_context, topic)
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")
+
