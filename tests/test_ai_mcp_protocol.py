@@ -17,7 +17,7 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
             async with ClientSession(read,write) as session:
                 await session.initialize()
                 tools=await session.list_tools()
-                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events","get_company_profile","get_sector_projects","get_indicator_series","compare_observations","get_county_profile","get_region_profile","get_survey_series","get_policy_evidence","get_planning_context"})
+                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events","get_company_profile","get_sector_projects","get_indicator_series","compare_observations","get_county_profile","get_region_profile","get_survey_series","get_policy_evidence","get_planning_context","get_forecast_benchmark","run_outlook_scenario","run_sector_allocation","run_strategic_allocation"})
                 result=await session.call_tool("get_indicator",{"identifier":"gni","period":"2025"})
                 self.assertFalse(result.isError)
                 payload=result.structuredContent or json.loads(result.content[0].text)
@@ -38,6 +38,12 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
                     ("get_policy_evidence", {"source_id":"core:Y"}, "ok"),
                     ("get_planning_context", {"topic":"allocation"}, "conditional_only"),
                     ("compare_observations", {"earlier_id":"gni24","later_id":"gni"}, "conditional_comparison"),
+                    ("get_forecast_benchmark", {"series_id":"housing_completions"}, "historical_benchmark_only"),
+                    ("get_forecast_benchmark", {"series_id":"ida_projects"}, "historical_benchmark_only"),
+                    ("get_forecast_benchmark", {"series_id":"GDP"}, "insufficient_evidence"),
+                    ("run_outlook_scenario", {"scenario":"upside","horizon":10}, "conditional_only"),
+                    ("run_sector_allocation", {"scenario":"downside","horizon":3,"growth_pct":50,"headroom_pct":[10]*7}, "conditional_only"),
+                    ("run_strategic_allocation", {"scenario":"base","horizon":5,"growth_pct":20,"weights":[40,30,20,10],"stress_pct":100}, "conditional_only"),
                 ]
                 for tool,args,status in calls:
                     result=await session.call_tool(tool,args)
@@ -46,6 +52,18 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(payload["status"],status,tool)
                 invalid=await session.call_tool("run_resilience_scenario",{"exposure_id":"foreign-tax","decline_percent":51})
                 self.assertTrue(invalid.isError)
+                invalid_calls = [
+                    ("run_outlook_scenario", {"horizon":True}),
+                    ("run_outlook_scenario", {"horizon":"5"}),
+                    ("run_sector_allocation", {"growth_pct":True}),
+                    ("run_sector_allocation", {"headroom_pct":[50]*6}),
+                    ("run_strategic_allocation", {"weights":[0]*4}),
+                    ("run_strategic_allocation", {"preferences":[[50]*3]*7}),
+                    ("run_strategic_allocation", {"concentration_pct":14}),
+                ]
+                for tool,args in invalid_calls:
+                    bad=await session.call_tool(tool,args)
+                    self.assertTrue(bad.isError,(tool,args))
 
     async def test_host_orchestration(self):
         from ai_workflow.agent import run
@@ -87,3 +105,21 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(result["trace"]["snapshot_parity"])
         with self.assertRaises(ValueError):
             await run("compare: gni24")
+
+    async def test_model_host_orchestration(self):
+        from ai_workflow.agent import run
+        for question, tool in (
+            ("benchmark: housing_completions", "get_forecast_benchmark"),
+            ("benchmark: ida_projects", "get_forecast_benchmark"),
+            ("outlook: upside | 10", "run_outlook_scenario"),
+            ("allocation: downside | 3 | 50", "run_sector_allocation"),
+            ("strategic: base | 5 | 20.25", "run_strategic_allocation"),
+        ):
+            result=await run(question)
+            self.assertEqual(result["trace"]["tool"],tool)
+            self.assertTrue(result["trace"]["snapshot_parity"])
+        for question in ("outlook: base | 4", "allocation: base | 5 | 201",
+                         "strategic: base | 10 | NaN", "allocation: base | 5",
+                         "outlook: base | 5.0"):
+            with self.assertRaises(ValueError):
+                await run(question)
