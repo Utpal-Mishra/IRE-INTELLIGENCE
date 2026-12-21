@@ -1,5 +1,7 @@
 """Local stdio-only MCP server. Not a public web service."""
 from mcp.server.fastmcp import FastMCP
+from pydantic import StrictFloat, StrictInt, Field
+from typing import Annotated
 from .engine import EvidenceEngine
 
 mcp = FastMCP("IRE-INTELLIGENCE local evidence")
@@ -51,7 +53,7 @@ def find_related_events(entity: str, predicate: str = "", limit: int = 20) -> di
     """Retrieve one-hop evidence-linked relationships, not inferred ownership or causality."""
     return invoke("find_related_events",entity,predicate,limit)
 
-from . import analytics, services
+from . import analytics, services, models
 
 def analytical_call(method, *args):
     engine = EvidenceEngine()
@@ -104,6 +106,40 @@ def get_policy_evidence(source_id: str = "", limit: int = 20) -> dict:
 def get_planning_context(topic: str) -> dict:
     """Read existing outlook or allocation assumptions and evidence gates; not a forecast."""
     return analytical_call(services.planning_context, topic)
+
+# Numeric types are strict at transport and model boundaries; vectors use
+# the exact seven-sector/four-objective order returned by planning context.
+SectorVector = Annotated[list[StrictFloat], Field(min_length=7, max_length=7)]
+ObjectiveVector = Annotated[list[StrictFloat], Field(min_length=4, max_length=4)]
+PreferenceMatrix = Annotated[list[ObjectiveVector], Field(min_length=7, max_length=7)]
+
+@mcp.tool()
+def get_forecast_benchmark(series_id: str) -> dict:
+    """Execute historical housing_completions or ida_projects benchmark/backtest; not a validated forecast."""
+    return analytical_call(models.forecast_benchmark, series_id)
+
+@mcp.tool()
+def run_outlook_scenario(scenario: str = "base", horizon: StrictInt = 5) -> dict:
+    """Illustrative downside/base/upside pathway for 3, 5 or 10 years, not a forecast."""
+    return analytical_call(models.outlook_scenario, scenario, horizon)
+
+@mcp.tool()
+def run_sector_allocation(scenario: str = "base", horizon: StrictInt = 5,
+                          growth_pct: StrictFloat = 20, headroom_pct: SectorVector | None = None,
+                          return_indices: SectorVector | None = None, return_weight: StrictFloat = 60,
+                          diversification_cap_pct: StrictFloat = 30) -> dict:
+    """Focused and diversified conditional allocation with hypothetical inputs; not measured returns."""
+    return analytical_call(models.sector_allocation, scenario, horizon, growth_pct, headroom_pct,
+                           return_indices, return_weight, diversification_cap_pct)
+
+@mcp.tool()
+def run_strategic_allocation(scenario: str = "base", horizon: StrictInt = 5,
+                             growth_pct: StrictFloat = 20, headroom_pct: SectorVector | None = None,
+                             preferences: PreferenceMatrix | None = None, weights: ObjectiveVector | None = None,
+                             concentration_pct: StrictFloat = 30, stress_pct: StrictFloat = 25) -> dict:
+    """Conditional strategic optimisation, base/fixed/reoptimised stress and objective alternatives."""
+    return analytical_call(models.strategic_allocation, scenario, horizon, growth_pct, headroom_pct,
+                           preferences, weights, concentration_pct, stress_pct)
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
