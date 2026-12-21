@@ -51,5 +51,29 @@ def find_related_events(entity: str, predicate: str = "", limit: int = 20) -> di
     """Retrieve one-hop evidence-linked relationships, not inferred ownership or causality."""
     return invoke("find_related_events",entity,predicate,limit)
 
+from . import analytics
+
+def analytical_call(method, *args):
+    engine = EvidenceEngine()
+    try:
+        return method(engine, *args)
+    finally:
+        engine.close()
+
+@mcp.tool()
+def get_company_profile(company_id: str, limit: int = 20) -> dict:
+    """Selected company projects and financial disclosures by exact canonical ID."""
+    return analytical_call(analytics.company_profile, company_id, limit)
+
+@mcp.tool()
+def get_sector_projects(sector: str, limit: int = 20) -> dict:
+    """Selected projects by exact editorial sector label, not official industry totals."""
+    return analytical_call(analytics.sector_projects, sector, limit)
+
+@mcp.tool()
+def get_indicator_series(identifier: str, limit: int = 20) -> dict:
+    """Raw source-linked observations, without inferred cross-period comparability."""
+    return analytical_call(analytics.indicator_series, identifier, limit)
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")
