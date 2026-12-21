@@ -31,3 +31,11 @@ class AnalyticalContracts(unittest.TestCase):
             for limit in (0, 21, True):
                 with self.assertRaises(ValueError):
                     fn(self.e, "gni", limit)
+
+    def test_comparison(self):
+        from ai_workflow.analytics import compare_observations
+        result = compare_observations(self.e, "gni24", "gni")
+        self.assertEqual(result["data"]["absolute_change"], 12)
+        for a,b in (("gni15","gni"),("gni","gni24"),("fdi","gni"),("gni","gni")):
+            self.assertEqual(compare_observations(self.e,a,b)["status"],"incompatible_or_unreviewed")
+        self.assertEqual(compare_observations(self.e,"missing","gni")["status"],"insufficient_evidence")

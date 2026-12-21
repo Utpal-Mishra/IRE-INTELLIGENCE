@@ -17,7 +17,7 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
             async with ClientSession(read,write) as session:
                 await session.initialize()
                 tools=await session.list_tools()
-                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events","get_company_profile","get_sector_projects","get_indicator_series"})
+                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events","get_company_profile","get_sector_projects","get_indicator_series","compare_observations"})
                 result=await session.call_tool("get_indicator",{"identifier":"gni","period":"2025"})
                 self.assertFalse(result.isError)
                 payload=result.structuredContent or json.loads(result.content[0].text)

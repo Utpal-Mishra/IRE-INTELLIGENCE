@@ -34,3 +34,25 @@ def indicator_series(engine, identifier, limit=20):
     return engine.envelope(result["status"], {"total": len(rows), "truncated": len(rows)>limit,
         "observations": rows[:limit]},
         "Raw observations only. No growth, aggregation or comparison inferred across populations, units or vintages.")
+
+
+# Explicit fixture-level comparability only: same ANA release, nominal GNI*.
+# No inference from shared units or similar metric labels.
+REVIEWED_PAIRS = {frozenset(("gni24", "gni"))}
+
+def compare_observations(engine, earlier_id, later_id):
+    earlier_id = check_text(earlier_id,160)
+    later_id = check_text(later_id,160)
+    rows = [engine.records.get("observation:"+i) for i in (earlier_id,later_id)]
+    if any(r is None for r in rows):
+        return engine.envelope("insufficient_evidence", None)
+    a,b = [r["data"] for r in rows]
+    if (frozenset((earlier_id,later_id)) not in REVIEWED_PAIRS
+        or any(a[k]!=b[k] for k in ("metric","unit","domain","source_id","source_url","status"))
+        or a["status"]!="Observed" or not (a["period"].isdigit() and b["period"].isdigit())
+        or int(a["period"])>=int(b["period"])):
+        return engine.envelope("incompatible_or_unreviewed", {"observations":rows},
+            "Comparison requires an explicitly approved population, price basis, vintage and chronological pair.")
+    return engine.envelope("conditional_comparison", {"observations":rows,
+        "absolute_change":round(b["value"]-a["value"],10),"unit":a["unit"]},
+        "Nominal change in published rounded levels; not real economic growth or causal attribution.")

@@ -75,5 +75,10 @@ def get_indicator_series(identifier: str, limit: int = 20) -> dict:
     """Raw source-linked observations, without inferred cross-period comparability."""
     return analytical_call(analytics.indicator_series, identifier, limit)
 
+@mcp.tool()
+def compare_observations(earlier_id: str, later_id: str) -> dict:
+    """Compare only explicitly approved compatible observations; otherwise abstain."""
+    return analytical_call(analytics.compare_observations, earlier_id, later_id)
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")
