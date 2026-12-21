@@ -116,7 +116,11 @@ class EvidenceEngine:
             k = record["collection"]
             counts[k] = counts.get(k, 0) + 1
         distinct = {s["url"] for s in self.sources.values()}
-        return self.envelope("technical_candidate",{"collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 lexical (not embeddings)","external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
+        from .models import MODEL_VERSION
+        model_execution = {"version": MODEL_VERSION, "historical_benchmarks": ["housing_completions","ida_projects"],
+                           "conditional_tools": ["run_outlook_scenario","run_sector_allocation","run_strategic_allocation"],
+                           "validated_forecast": False, "policy_recommendation": False}
+        return self.envelope("technical_candidate",{"model_execution":model_execution,"collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 lexical (not embeddings)","external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
 
     def resolve_entity(self, query: str) -> dict:
         return self.graph.resolve(query)
