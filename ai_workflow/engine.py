@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SNAPSHOT = ROOT / "api/v1/observations.json"
-VERSION = "0.24.0-dev"
+VERSION = "0.25.0-dev"
 STOP = set("a an and are as at be by can could do does for from give how i in is it me of on or please show tell that the this to was were what when where which who will with would ireland irish latest current explain about".split())
 LIMIT = "Local technical candidate; source-specific rights and independent methodology review remain open. No external documents or private records indexed."
 
@@ -136,7 +136,11 @@ class EvidenceEngine:
         return self.envelope("ok" if r else "insufficient_evidence",r)
 
     def get_source(self, source_id: str) -> dict:
-        s = self.sources.get(check_text(source_id,160))
+        source_id = check_text(source_id,160)
+        s = self.sources.get(source_id)
+        if s is None and source_id.startswith("regional:"):
+            from .services import _regional_source
+            s = _regional_source(self, source_id.split(":",1)[1])
         return self.envelope("ok" if s else "insufficient_evidence",s)
 
     def search(self, query: str, collection: str = "", limit: int = 5) -> dict:
@@ -194,3 +198,4 @@ class EvidenceEngine:
 
     def close(self):
         self.db.close()
+

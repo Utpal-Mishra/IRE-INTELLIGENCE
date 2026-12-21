@@ -40,14 +40,32 @@ async def run(question: str, model: str|None=None) -> dict:
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     question=check_text(question)
-    # Explicit command routes avoid guessing which entity the user meant.
-    route=re.fullmatch(r"(resolve|related):\s*(.+)",question,re.IGNORECASE)
+    # Explicit allowlisted commands; no tool/argument generation by the LLM.
+    route=re.fullmatch(r"(resolve|related|company|sector|series|compare|county|region|survey|policy|planning):\s*(.*)",question,re.IGNORECASE)
     if route:
-        tool="resolve_entity" if route[1].lower()=="resolve" else "find_related_events"
-        args={"query" if tool=="resolve_entity" else "entity":route[2]}
+        from . import analytics, services
+        route_name, raw = route[1].lower(), route[2].strip()
+        routes = {
+            "resolve": ("resolve_entity", ("query",), lambda e, **kw: e.resolve_entity(**kw)),
+            "related": ("find_related_events", ("entity",), lambda e, **kw: e.find_related_events(**kw)),
+            "company": ("get_company_profile", ("company_id",), analytics.company_profile),
+            "sector": ("get_sector_projects", ("sector",), analytics.sector_projects),
+            "series": ("get_indicator_series", ("identifier",), analytics.indicator_series),
+            "compare": ("compare_observations", ("earlier_id", "later_id"), analytics.compare_observations),
+            "county": ("get_county_profile", ("county",), services.county_profile),
+            "region": ("get_region_profile", ("region",), services.region_profile),
+            "survey": ("get_survey_series", ("sector_id", "measure_id"), services.survey_series),
+            "policy": ("get_policy_evidence", ("source_id",), services.policy_evidence),
+            "planning": ("get_planning_context", ("topic",), services.planning_context),
+        }
+        tool, fields, method = routes[route_name]
+        parts = [part.strip() for part in raw.split("|")] if len(fields) > 1 else [raw]
+        if len(parts) != len(fields) or (route_name != "policy" and not all(parts)):
+            raise ValueError("Invalid explicit tool arguments")
+        args = dict(zip(fields, parts))
         engine=EvidenceEngine()
         try:
-            expected=engine.resolve_entity(route[2]) if tool=="resolve_entity" else engine.find_related_events(route[2])
+            expected=method(engine, **args)
         finally:
             engine.close()
         params=StdioServerParameters(command=sys.executable,args=["-m","ai_workflow.mcp_server"])
@@ -55,9 +73,9 @@ async def run(question: str, model: str|None=None) -> dict:
             async with ClientSession(read,write) as session:
                 await session.initialize()
                 result=await session.call_tool(tool,args)
-                if result.isError: raise RuntimeError("Relationship MCP execution failed")
+                if result.isError: raise RuntimeError("Explicit MCP execution failed")
                 payload=result.structuredContent or json.loads(result.content[0].text)
-                if payload!=expected: raise RuntimeError("Relationship evidence parity failed")
+                if payload!=expected: raise RuntimeError("MCP evidence parity failed")
         payload["trace"]={"transport":"MCP stdio","tool":tool,"input":args,"snapshot_parity":True}
         return payload
     engine=EvidenceEngine()
@@ -107,3 +125,4 @@ if __name__=="__main__":
     parser.add_argument("--local-model",help="Optional installed local Ollama model; only question sent, never evidence")
     a=parser.parse_args()
     print(json.dumps(asyncio.run(run(a.question,a.local_model)),ensure_ascii=False,indent=2,allow_nan=False))
+

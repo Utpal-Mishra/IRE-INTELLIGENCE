@@ -17,7 +17,7 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
             async with ClientSession(read,write) as session:
                 await session.initialize()
                 tools=await session.list_tools()
-                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events","get_company_profile","get_sector_projects","get_indicator_series","compare_observations"})
+                self.assertEqual({tool.name for tool in tools.tools},{"search_evidence","get_indicator","get_investment_profile","get_source","run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events","get_company_profile","get_sector_projects","get_indicator_series","compare_observations","get_county_profile","get_region_profile","get_survey_series","get_policy_evidence","get_planning_context"})
                 result=await session.call_tool("get_indicator",{"identifier":"gni","period":"2025"})
                 self.assertFalse(result.isError)
                 payload=result.structuredContent or json.loads(result.content[0].text)
@@ -31,6 +31,19 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(related.isError)
                 payload=related.structuredContent or json.loads(related.content[0].text)
                 self.assertEqual(payload["data"]["total"],4)
+                calls = [
+                    ("get_county_profile", {"county":"Cork"}, "ok"),
+                    ("get_region_profile", {"region":"West"}, "ok"),
+                    ("get_survey_series", {"sector_id":"absei:food-drink-primary-production","measure_id":"employment","offset":20}, "ok"),
+                    ("get_policy_evidence", {"source_id":"core:Y"}, "ok"),
+                    ("get_planning_context", {"topic":"allocation"}, "conditional_only"),
+                    ("compare_observations", {"earlier_id":"gni24","later_id":"gni"}, "conditional_comparison"),
+                ]
+                for tool,args,status in calls:
+                    result=await session.call_tool(tool,args)
+                    self.assertFalse(result.isError, tool)
+                    payload=result.structuredContent or json.loads(result.content[0].text)
+                    self.assertEqual(payload["status"],status,tool)
                 invalid=await session.call_tool("run_resilience_scenario",{"exposure_id":"foreign-tax","decline_percent":51})
                 self.assertTrue(invalid.isError)
 
@@ -56,3 +69,21 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(validate_plan({"tool":"search_evidence","query":"Analog Devices"},"Analog Devices Cork")["query"],"Analog Devices")
         for plan in ({"tool":"delete","query":"Analog Devices"},{"tool":"search_evidence","query":"unrelatedxyz"},{"tool":"search_evidence","query":"Analog","args":{}}):
             with self.assertRaises(ValueError): validate_plan(plan,"Analog Devices")
+
+
+    async def test_analytical_host_orchestration(self):
+        from ai_workflow.agent import run
+        for question, tool in (
+            ("company: analog-devices", "get_company_profile"),
+            ("compare: gni24 | gni", "compare_observations"),
+            ("county: Cork", "get_county_profile"),
+            ("region: Dublin", "get_region_profile"),
+            ("survey: absei:food-drink-primary-production | employment", "get_survey_series"),
+            ("policy:", "get_policy_evidence"),
+            ("planning: outlook", "get_planning_context"),
+        ):
+            result = await run(question)
+            self.assertEqual(result["trace"]["tool"],tool)
+            self.assertTrue(result["trace"]["snapshot_parity"])
+        with self.assertRaises(ValueError):
+            await run("compare: gni24")
