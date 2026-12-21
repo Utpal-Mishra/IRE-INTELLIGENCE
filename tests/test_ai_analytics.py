@@ -25,7 +25,7 @@ class AnalyticalContracts(unittest.TestCase):
     def test_indicator(self):
         result = indicator_series(self.e, "gni")
         self.assertEqual(result["status"], "ok")
-        self.assertEqual(result["data"]["observations"], self.e.get_indicator("gni")["data"][:20])
+        self.assertEqual(result["data"]["observations"], self.e.get_indicator("Modified GNI*")["data"][:20])
     def test_bounds(self):
         for fn in (company_profile, sector_projects, indicator_series):
             for limit in (0, 21, True):
@@ -39,3 +39,4 @@ class AnalyticalContracts(unittest.TestCase):
         for a,b in (("gni15","gni"),("gni","gni24"),("fdi","gni"),("gni","gni")):
             self.assertEqual(compare_observations(self.e,a,b)["status"],"incompatible_or_unreviewed")
         self.assertEqual(compare_observations(self.e,"missing","gni")["status"],"insufficient_evidence")
+
