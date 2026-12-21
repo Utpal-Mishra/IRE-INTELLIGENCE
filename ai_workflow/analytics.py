@@ -1,4 +1,5 @@
 """Read-only analytical contracts over the existing evidence engine."""
+from math import isfinite
 from .engine import check_text, check_limit
 
 def company_profile(engine, company_id, limit=20):
@@ -29,7 +30,9 @@ def sector_projects(engine, sector, limit=20):
 
 def indicator_series(engine, identifier, limit=20):
     limit = check_limit(limit)
-    result = engine.get_indicator(check_text(identifier,160))
+    identifier = check_text(identifier,160)
+    matched = engine.records.get("observation:" + identifier)
+    result = engine.get_indicator(matched["data"]["metric"] if matched else identifier)
     rows = result["data"]
     return engine.envelope(result["status"], {"total": len(rows), "truncated": len(rows)>limit,
         "observations": rows[:limit]},
@@ -49,6 +52,7 @@ def compare_observations(engine, earlier_id, later_id):
     a,b = [r["data"] for r in rows]
     if (frozenset((earlier_id,later_id)) not in REVIEWED_PAIRS
         or any(a[k]!=b[k] for k in ("metric","unit","domain","source_id","source_url","status"))
+        or any(type(r["value"]) not in (int,float) or not isfinite(r["value"]) for r in (a,b))
         or a["status"]!="Observed" or not (a["period"].isdigit() and b["period"].isdigit())
         or int(a["period"])>=int(b["period"])):
         return engine.envelope("incompatible_or_unreviewed", {"observations":rows},
@@ -56,3 +60,4 @@ def compare_observations(engine, earlier_id, later_id):
     return engine.envelope("conditional_comparison", {"observations":rows,
         "absolute_change":round(b["value"]-a["value"],10),"unit":a["unit"]},
         "Nominal change in published rounded levels; not real economic growth or causal attribution.")
+
