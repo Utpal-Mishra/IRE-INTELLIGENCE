@@ -23,6 +23,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ed659218e66b29d28428a45564b3d7b91714458a
+          path: baseline-p1
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,6 +38,11 @@ jobs:
       - run: python -m ai_workflow manifest > ai-workflow-manifest.json
       - run: python -m ai_workflow.benchmark > retrieval-benchmark.json
       - run: python -m ai_workflow.review > review-queue.json
+      - run: python -m ai_workflow.acceptance review-template > independent-review-template.json
+      - run: python -m ai_workflow.acceptance labels-template > independent-labels-template.json
+      - run: python -m ai_workflow.acceptance validate-reviews independent-review-template.json > independent-review-status.json
+      - run: python -m ai_workflow.release_ops package --commit "$GITHUB_SHA" --output private-ai-local-release.zip > private-ai-local-release-manifest.json
+      - run: python -m ai_workflow.release_smoke drill --candidate-commit "$GITHUB_SHA" --baseline-root baseline-p1 --baseline-commit ed659218e66b29d28428a45564b3d7b91714458a > local-rollback-drill.json
       - uses: actions/upload-artifact@v4
         with:
           name: ai-workflow-validation-manifest
@@ -38,4 +50,10 @@ jobs:
             ai-workflow-manifest.json
             retrieval-benchmark.json
             review-queue.json
+            independent-review-template.json
+            independent-labels-template.json
+            independent-review-status.json
+            private-ai-local-release.zip
+            private-ai-local-release-manifest.json
+            local-rollback-drill.json
           retention-days: 14
