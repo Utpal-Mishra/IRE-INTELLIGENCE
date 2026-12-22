@@ -1,4 +1,4 @@
-"""Local stdio-only MCP server. Not a public web service."""
+"""Local read-only MCP tool contracts; stdio default, secured loopback staging optional."""
 from mcp.server.fastmcp import FastMCP
 from pydantic import StrictFloat, StrictInt, Field
 from typing import Annotated
@@ -14,9 +14,9 @@ def invoke(method, *args):
         engine.close()
 
 @mcp.tool()
-def search_evidence(query: str, collection: str = "", limit: int = 5) -> dict:
-    """Search local published evidence candidates. Rights review pending; do not treat as verified answer."""
-    return invoke("search",query,collection,limit)
+def search_evidence(query: str, collection: str = "", limit: StrictInt = 5, mode: str = "hybrid") -> dict:
+    """Search local evidence using hybrid curated-concept and lexical retrieval, or explicitly lexical/semantic mode. Candidates only; rights review pending."""
+    return invoke("search",query,collection,limit,mode)
 
 @mcp.tool()
 def get_indicator(identifier: str, period: str = "") -> dict:
@@ -79,7 +79,7 @@ def get_indicator_series(identifier: str, limit: int = 20) -> dict:
 
 @mcp.tool()
 def compare_observations(earlier_id: str, later_id: str) -> dict:
-    """Compare only explicitly approved compatible observations; otherwise abstain."""
+    """Compare only allowlisted same-vintage observation pairs; independent review pending."""
     return analytical_call(analytics.compare_observations, earlier_id, later_id)
 
 @mcp.tool()
