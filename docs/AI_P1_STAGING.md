@@ -96,3 +96,11 @@ Statistical reviewers must check original sources, analytical scope, revised
 vintage, uncertainty, temporal holdout, sector capacity and hypothetical
 objective weights. No validated forecast, causal model, policy recommendation
 or measured economic return is implied. Rights/empirical review remains open.
+
+### 22 Dec 2026 — local/private decision
+
+The operator chose local/private operation until review completes. See
+[local release and independent acceptance handoff](AI_LOCAL_ACCEPTANCE_V025.md)
+for checksum-bound artifacts, review templates, actual local process rollback
+drill and independent-label scoring. Persistent hosting is intentionally deferred,
+not a completed deployment. No credentials or external endpoint.
