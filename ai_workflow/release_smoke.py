@@ -1,0 +1,133 @@
+"""Authenticated local-only release smoke and real process rollback drill."""
+from __future__ import annotations
+import argparse
+import asyncio
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import subprocess
+import sys
+import tempfile
+from .release_ops import package,install,activate,rollback,verify_installed
+from .private_http import read_token
+
+TOOLS={"search_evidence","get_indicator","get_investment_profile","get_source",
+       "run_resilience_scenario","get_release_manifest","resolve_entity","find_related_events",
+       "get_company_profile","get_sector_projects","get_indicator_series","compare_observations",
+       "get_county_profile","get_region_profile","get_survey_series","get_policy_evidence",
+       "get_planning_context","get_forecast_benchmark","run_outlook_scenario","run_sector_allocation",
+       "run_strategic_allocation"}
+
+def require(condition,message):
+    if not condition:raise RuntimeError(message)
+
+async def smoke(port,token,expected,legacy=False):
+    import httpx
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+    read_token(token)
+    if type(port) is not int or not 1024<=port<=65535:raise ValueError("Invalid local port")
+    url=f"http://127.0.0.1:{port}/mcp"
+    headers={"Authorization":"Bearer "+token}
+    async with httpx.AsyncClient(trust_env=False,timeout=10) as c:
+        unauthorized=await c.post(url)
+        require(unauthorized.status_code==401,"Unauthenticated request not rejected")
+        require(unauthorized.headers.get("cache-control")=="no-store","Missing no-store")
+        require((await c.post(url,headers={**headers,"Origin":"https://invalid.example"})).status_code==403,"Origin not rejected")
+        require((await c.post(url,headers=headers,content=b"X"*16385)).status_code==413,"Body limit not enforced")
+    async with httpx.AsyncClient(headers=headers,trust_env=False,timeout=10) as c:
+        async with streamable_http_client(url,http_client=c,terminate_on_close=False) as (read,write,_):
+            async with ClientSession(read,write) as session:
+                await session.initialize()
+                found={t.name for t in (await session.list_tools()).tools}
+                require(found==TOOLS,"Unexpected MCP tool inventory")
+                async def call(tool,args):
+                    result=await session.call_tool(tool,args)
+                    require(not result.isError,"MCP tool failure: "+tool)
+                    return result.structuredContent or json.loads(result.content[0].text)
+                manifest=await call("get_release_manifest",{})
+                require(manifest["snapshot_sha256"]==expected["snapshot_sha256"],"Live snapshot mismatch")
+                if not legacy:
+                    require(manifest["data"]["runtime_sha256"]==expected["runtime_sha256"],"Live runtime mismatch")
+                result=await call("search_evidence",{"query":"clean energy fraction","collection":"observations","mode":"hybrid"})
+                require(result["data"][0]["evidence_id"]=="observation:renewables","Retrieval contract mismatch")
+                result=await call("compare_observations",{"earlier_id":"dw2024","later_id":"dw2025"})
+                require(result["data"]["absolute_change"]==6110,"Comparison contract mismatch")
+                result=await call("get_forecast_benchmark",{"series_id":"ida_projects"})
+                require(result["status"]=="historical_benchmark_only","Benchmark contract mismatch")
+                require(manifest["data"]["public_release"] is False,"Unexpected release promotion")
+    return {"status":"passed","snapshot_sha256":manifest["snapshot_sha256"],
+            "runtime_sha256":manifest["data"].get("runtime_sha256"),"tool_count":len(found),
+            "checks":["authentication","origin","request_limit","tool_inventory","snapshot","hybrid_retrieval","comparison","historical_benchmark","no_public_release"],
+            "legacy_runtime_identity_unavailable":legacy}
+
+def _process_smoke(root, expected, legacy=False):
+    import httpx
+    token=secrets.token_urlsafe(32)
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
+    env={**os.environ,"IRE_MCP_TOKEN":token}
+    env.pop("PYTHONPATH",None)
+    proc=subprocess.Popen([sys.executable,"-m","ai_workflow.private_http","--port",str(port)],
+                          cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    async def verify():
+        async with httpx.AsyncClient(trust_env=False,timeout=1) as c:
+            for _ in range(100):
+                require(proc.poll() is None,"Local service exited")
+                try:
+                    if (await c.post(f"http://127.0.0.1:{port}/mcp")).status_code==401:break
+                except httpx.TransportError:pass
+                await asyncio.sleep(.05)
+            else:raise RuntimeError("Local service did not start")
+        return await smoke(port,token,expected,legacy)
+    try:
+        # Legacy P1 release did not advertise runtime identity. Verify its
+        # exact on-disk bundle independently before starting the process.
+        require(verify_installed(root)==expected,"Installed release mismatch")
+        result=asyncio.run(verify())
+    finally:
+        proc.terminate()
+        try:out,err=proc.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill();out,err=proc.communicate()
+        require(token.encode() not in out+err,"Credential leak in process logs")
+        require(b"clean energy fraction" not in out+err,"Query leak in process logs")
+    return result
+
+def drill(candidate_root,candidate_commit,baseline_root,baseline_commit):
+    with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
+        work=Path(work);local=work/"local"
+        bundle_a=work/"previous.zip";bundle_b=work/"candidate.zip"
+        a=package(baseline_root,baseline_commit,bundle_a)
+        b=package(candidate_root,candidate_commit,bundle_b)
+        require(a["runtime_sha256"]!=b["runtime_sha256"],"Candidate and prior runtime identical; rollback not meaningful")
+        base=install(bundle_a,a["archive_sha256"],local)
+        current=install(bundle_b,b["archive_sha256"],local)
+        path=lambda: (local/"current").resolve()
+        activate(local,baseline_commit)
+        old=_process_smoke(path(),base,legacy=True)
+        activate(local,candidate_commit)
+        new=_process_smoke(path(),current)
+        rollback(local)
+        require(path().name==baseline_commit,"Rollback pointer not restored")
+        restored=_process_smoke(path(),base,legacy=True)
+        require(restored==old,"Rollback smoke differs from original")
+        return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
+                "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
+                "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
+                "baseline":old,"candidate":new,"rollback":restored}
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest="action",required=True)
+    p=sub.add_parser("smoke");p.add_argument("--port",type=int,default=8765);p.add_argument("--manifest",type=Path,required=True)
+    p=sub.add_parser("drill");p.add_argument("--candidate-root",type=Path,default=Path.cwd());p.add_argument("--candidate-commit",required=True);p.add_argument("--baseline-root",type=Path,required=True);p.add_argument("--baseline-commit",required=True)
+    a=parser.parse_args()
+    if a.action=="smoke":
+        result=asyncio.run(smoke(a.port,os.environ.get("IRE_MCP_TOKEN"),json.loads(a.manifest.read_text())))
+    else:result=drill(a.candidate_root,a.candidate_commit,a.baseline_root,a.baseline_commit)
+    print(json.dumps(result,sort_keys=True,indent=2))
+
+if __name__=="__main__":main()
