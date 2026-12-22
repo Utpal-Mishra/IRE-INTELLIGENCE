@@ -74,6 +74,18 @@ class MCPProtocolTests(unittest.IsolatedAsyncioTestCase):
         result=await run("Predict Modified GNI* in 2030")
         self.assertEqual(result["status"],"insufficient_evidence")
 
+    async def test_hybrid_host_orchestration(self):
+        from ai_workflow.agent import run
+        from ai_workflow.engine import EvidenceEngine
+        question="clean energy fraction 2024"
+        result=await run(question)
+        self.assertEqual(result["status"],"retrieved_candidates")
+        e=EvidenceEngine()
+        try:
+            self.assertEqual(result["data"]["evidence"],e.search(question)["data"])
+        finally:e.close()
+        self.assertEqual(result["data"]["trace"][-1]["input"]["mode"],"hybrid")
+
     async def test_relationship_host_orchestration(self):
         from ai_workflow.agent import run
         result=await run("related: project:dex-2024")

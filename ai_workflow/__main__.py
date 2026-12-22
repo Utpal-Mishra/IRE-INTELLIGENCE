@@ -9,6 +9,7 @@ def main():
     sub.add_parser("manifest")
     for action in ("ask","search"):
         p=sub.add_parser(action);p.add_argument("query")
+        if action=="search": p.add_argument("--mode",choices=("lexical","semantic","hybrid"),default="hybrid")
     p=sub.add_parser("resolve");p.add_argument("query")
     p=sub.add_parser("related");p.add_argument("entity");p.add_argument("--predicate",default="");p.add_argument("--limit",type=int,default=20)
     p=sub.add_parser("indicator");p.add_argument("identifier");p.add_argument("--period",default="")
@@ -18,7 +19,7 @@ def main():
     try:
         if a.action=="manifest": result=engine.manifest()
         elif a.action=="ask": result=engine.ask(a.query)
-        elif a.action=="search": result=engine.search(a.query)
+        elif a.action=="search": result=engine.search(a.query,mode=a.mode)
         elif a.action=="resolve": result=engine.resolve_entity(a.query)
         elif a.action=="related": result=engine.find_related_events(a.entity,a.predicate,a.limit)
         elif a.action=="indicator": result=engine.get_indicator(a.identifier,a.period)
@@ -27,3 +28,4 @@ def main():
     finally: engine.close()
 
 if __name__=="__main__": main()
+

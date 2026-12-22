@@ -32,10 +32,10 @@ All explicit routes independently compute expected results and check exact MCP s
 
 ## Remaining release gates
 - Regional capacity data and policy coverage are selected, not comprehensive; independent source-rights and methodology review.
-- Expand explicitly reviewed comparable observation pairs.
+- P1 candidate: 17 same-vintage comparison groups (208 chronological pairs); independent statistical review remains open.
 - Execute the existing historical and conditional models using the P0 contracts below; independent empirical forecast/optimization methodology and input validation remain open.
-- Hybrid lexical/semantic retrieval and benchmark; no embeddings presently indexed.
-- Authenticated private service with rate limits, privacy and logging review, staging endpoint, deployment/smoke tests and rollback plan.
+- P1 candidate: FTS5 lexical + curated concept-vector rank fusion, developer-labelled benchmark; learned dense embeddings and independent retrieval evaluation remain open.
+- P1 candidate: authenticated loopback-only MCP HTTP staging with rate/concurrency/body limits, real transport smoke and rollback plan. Persistent private hosting, independent security/privacy review, credential rotation and remote smoke remain open.
 - Do not expose the private MCP process to the public frontend or mark v0.25.0 production-ready based on preview publishing alone.
 
 ## P0 model execution checkpoint
@@ -63,4 +63,4 @@ python -m ai_workflow.agent "strategic: base | 5 | 20"
 
 The simple explicit command forms use neutral defaults and validate parsed numbers; custom scenario vectors are supported through typed MCP tool calls. The optional LLM planner cannot select these tools or generate numeric inputs. Full dashboard parity tests evaluate the actual JavaScript function bodies in Node using 31 deterministic scenario fixtures (including 15 seeded varied cases), compare both historical benchmarks and three scenario outputs for each fixture, and check accounting, capacity, concentration, invalid schema, source lineage, unsupported requests and full stdio transport. No browser model changes or extra packages in the public dashboard.
 
-P0 integration acceptance means those existing models are callable, bounded and numerically consistent; empirical forecast validation, sector capital data, estimated outcome coefficients, calibrated uncertainty, and independent methodology review are not implied. The remaining platform gates are hybrid RAG, retrieval benchmark, wider reviewed comparisons, authentication/rate limiting and private hosting, plus independent review. Public GitHub Pages serves only the static dashboard and must not be described as a remote AI endpoint.
+P0 integration acceptance means those existing models are callable, bounded and numerically consistent; empirical forecast validation, sector capital data, estimated outcome coefficients, calibrated uncertainty, and independent methodology review are not implied. The P1 technical candidate implements hybrid retrieval, a developer benchmark, wider conditional comparisons and authenticated loopback staging. Independent review, learned embedding evaluation if required, and persistent private hosting remain open. See [AI_P1_STAGING.md](AI_P1_STAGING.md). Public GitHub Pages serves only the static dashboard and must not be described as a remote AI endpoint.

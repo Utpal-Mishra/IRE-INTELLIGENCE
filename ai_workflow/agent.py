@@ -111,7 +111,10 @@ async def run(question: str, model: str|None=None) -> dict:
             try: query=local_plan(question,model)["query"]
             except (ValueError,RuntimeError,OSError,KeyError,TypeError):
                 trace.append("local_model_unavailable_or_invalid; original query retained")
-        args={"query":query,"limit":5}
+        args={"query":query,"limit":5,"mode":"hybrid"}
+        engine=EvidenceEngine()
+        try: expected_search=engine.search(query,limit=5,mode="hybrid")
+        finally: engine.close()
     params=StdioServerParameters(command=sys.executable,args=["-m","ai_workflow.mcp_server"])
     async with stdio_client(params) as (read,write):
         async with ClientSession(read,write) as session:
@@ -127,6 +130,8 @@ async def run(question: str, model: str|None=None) -> dict:
         if payload["data"]!=baseline["data"]["evidence"]:
             raise RuntimeError("Exact evidence parity failed")
     else:
+        if payload!=expected_search:
+            raise RuntimeError("Hybrid retrieval parity failed")
         baseline["status"]=payload["status"]
         baseline["data"]["evidence"]=payload["data"]
         baseline["data"]["answer"]="Related evidence candidates only; not a verified answer to the question." if payload["data"] else "No matching evidence in this local snapshot."

@@ -39,9 +39,40 @@ def indicator_series(engine, identifier, limit=20):
         "Raw observations only. No growth, aggregation or comparison inferred across populations, units or vintages.")
 
 
-# Explicit fixture-level comparability only: same ANA release, nominal GNI*.
-# No inference from shared units or similar metric labels.
-REVIEWED_PAIRS = {frozenset(("gni24", "gni"))}
+# Candidate same-vintage temporal comparisons, explicitly enumerated from
+# source-linked snapshot metadata. Independent statistical review remains open.
+# IDs, source, and period type are pinned; shared units alone are insufficient.
+GROUPS = (
+    ("nominal_gni", "C", "annual", ("gni24", "gni")),
+    ("annual_dwellings", "T", "annual", tuple(f"dw{y}" for y in range(2015, 2026))),
+    ("q3_dwellings", "AE", "q3", ("home25q3", "home26q3")),
+    ("q3_employment", "D", "q3", ("jobs25", "jobs")),
+    ("poverty_risk", "AD", "silc", ("poverty23", "poverty24", "poverty25")),
+    ("renewable_share", "AK", "annual", ("renewables24", "renewables")),
+    ("life_satisfaction", "AP", "silc", ("lifeLow24", "lifeLow25")),
+    ("ehealth_indicator", "Z", "annual", ("ehealth22", "ehealth25")),
+    ("inward_fdi_return", "AV", "annual", tuple(f"inroi{y}" for y in range(2014, 2025))),
+    ("outward_fdi_return", "AV", "annual", tuple(f"outroi{y}" for y in range(2014, 2025))),
+    ("historical_fdi_transactions", "AU", "annual", tuple(f"fdiflow{y}" for y in range(2017, 2025))),
+    ("fdi_stock", "AU", "annual", ("fdistock23", "fdistock24")),
+    ("equity_flows", "AU", "annual", ("equity2023", "equity2024")),
+    ("reinvested_earnings", "AU", "annual", ("reinvest2023", "reinvest2024")),
+    ("other_capital", "AU", "annual", ("other2023", "other2024")),
+    ("revised_fdi_transactions", "AW", "annual", ("fdiflowLatest24", "fdiflowLatest25")),
+    ("revised_fdi_ytd", "AW", "ytd", ("fdiflowLatest25YTD", "fdiflowLatest26YTD")),
+)
+
+def _year(period, kind):
+    import re
+    patterns = {"annual": r"([0-9]{4})", "q3": r"([0-9]{4}) Q3",
+                "silc": r"SILC ([0-9]{4})", "ytd": r"([0-9]{4}) Q1–Q3"}
+    match = re.fullmatch(patterns[kind], period)
+    return int(match[1]) if match else None
+
+def comparison_inventory():
+    return [{"group": name, "source_id": "core:"+source, "period_kind": kind,
+             "observation_ids": list(ids), "chronological_pairs": len(ids)*(len(ids)-1)//2,
+             "independent_review": "pending"} for name, source, kind, ids in GROUPS]
 
 def compare_observations(engine, earlier_id, later_id):
     earlier_id = check_text(earlier_id,160)
@@ -50,14 +81,16 @@ def compare_observations(engine, earlier_id, later_id):
     if any(r is None for r in rows):
         return engine.envelope("insufficient_evidence", None)
     a,b = [r["data"] for r in rows]
-    if (frozenset((earlier_id,later_id)) not in REVIEWED_PAIRS
+    group = next((g for g in GROUPS if earlier_id in g[3] and later_id in g[3]), None)
+    ya,yb = (_year(r["period"],group[2]) for r in (a,b)) if group else (None,None)
+    if (not group or a["source_id"] != group[1]
         or any(a[k]!=b[k] for k in ("metric","unit","domain","source_id","source_url","status"))
         or any(type(r["value"]) not in (int,float) or not isfinite(r["value"]) for r in (a,b))
-        or a["status"]!="Observed" or not (a["period"].isdigit() and b["period"].isdigit())
-        or int(a["period"])>=int(b["period"])):
+        or a["status"]!="Observed" or ya is None or yb is None or ya >= yb):
         return engine.envelope("incompatible_or_unreviewed", {"observations":rows},
-            "Comparison requires an explicitly approved population, price basis, vintage and chronological pair.")
+            "Comparison requires an allowlisted same-vintage population, unit, period type and chronological pair.")
     return engine.envelope("conditional_comparison", {"observations":rows,
-        "absolute_change":round(b["value"]-a["value"],10),"unit":a["unit"]},
-        "Nominal change in published rounded levels; not real economic growth or causal attribution.")
-
+        "group": group[0], "absolute_change":round(b["value"]-a["value"],10),
+        "unit":"percentage points" if a["unit"]=="%" else a["unit"],
+        "observation_unit":a["unit"], "independent_review":"pending"},
+        "Difference between published observations, retaining original scope and caveats; not causal attribution, real growth or project ROI. Independent methodology review pending.")

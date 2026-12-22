@@ -117,10 +117,12 @@ class EvidenceEngine:
             counts[k] = counts.get(k, 0) + 1
         distinct = {s["url"] for s in self.sources.values()}
         from .models import MODEL_VERSION
+        from .analytics import comparison_inventory
+        comparison_groups = comparison_inventory()
         model_execution = {"version": MODEL_VERSION, "historical_benchmarks": ["housing_completions","ida_projects"],
                            "conditional_tools": ["run_outlook_scenario","run_sector_allocation","run_strategic_allocation"],
                            "validated_forecast": False, "policy_recommendation": False}
-        return self.envelope("technical_candidate",{"model_execution":model_execution,"collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 lexical (not embeddings)","external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
+        return self.envelope("technical_candidate",{"model_execution":model_execution,"comparison_groups":len(comparison_groups),"comparison_pairs":sum(g["chronological_pairs"] for g in comparison_groups),"private_transport":"loopback staging; remote hosting pending","collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 + curated concept-vector rank fusion (not learned embeddings)","retrieval_version":"concept-fusion-1","external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
 
     def resolve_entity(self, query: str) -> dict:
         return self.graph.resolve(query)
@@ -147,19 +149,25 @@ class EvidenceEngine:
             s = _regional_source(self, source_id.split(":",1)[1])
         return self.envelope("ok" if s else "insufficient_evidence",s)
 
-    def search(self, query: str, collection: str = "", limit: int = 5) -> dict:
+    def search(self, query: str, collection: str = "", limit: int = 5, mode: str = "hybrid") -> dict:
         query = check_text(query)
         limit = check_limit(limit)
         if collection not in {"","observations","projects","financials","exposures","sources"}:
             raise ValueError("Unsupported collection")
+        if mode not in {"lexical", "hybrid", "semantic"}:
+            raise ValueError("Unsupported retrieval mode")
         terms = tokens(query)
         if not terms:
             return self.envelope("insufficient_evidence",[])
         # Tokens are alphanumeric, quoted and parameterised: not executable SQL.
         match = " OR ".join('"'+term+'"' for term in terms)
         hits = self.db.execute("SELECT evidence_id, bm25(evidence, 0.0, 5.0, 1.0) AS score FROM evidence WHERE evidence MATCH ? ORDER BY score, evidence_id",(match,)).fetchall()
-        found = [self.records[eid] for eid,_ in hits if not collection or self.records[eid]["collection"]==collection]
-        return self.envelope("retrieved_candidates" if found else "insufficient_evidence",found[:limit])
+        lexical = [eid for eid,_ in hits if not collection or self.records[eid]["collection"]==collection]
+        from .retrieval import semantic_rank, fuse
+        semantic = semantic_rank(self.records, query, collection) if mode != "lexical" else []
+        ids = lexical if mode == "lexical" else semantic if mode == "semantic" else fuse(lexical, semantic)
+        found = [self.records[eid] for eid in ids[:limit]]
+        return self.envelope("retrieved_candidates" if found else "insufficient_evidence",found)
 
     def scenario(self, exposure_id: str, decline_percent: float) -> dict:
         r = self.records.get("exposure:"+check_text(exposure_id,100))
@@ -197,7 +205,7 @@ class EvidenceEngine:
             claims=[f'{r["data"]["metric"]}: {r["data"]["value"]} {r["data"]["unit"]} ({r["data"]["period"]}; {r["data"]["status"]}). {r["data"]["caveat"]} [{r["evidence_id"]}]' for r in rows]
             return self.envelope("grounded",{"answer":"\n".join(claims),"trace":trace+["render_exact_source_fields"],"evidence":rows})
         result=self.search(question)
-        trace.append({"tool":"search_evidence","mode":"lexical"})
+        trace.append({"tool":"search_evidence","mode":"hybrid"})
         return self.envelope(result["status"],{"answer":"Related evidence candidates only; not a verified answer to the question." if result["data"] else "No matching evidence in this local snapshot.","trace":trace,"evidence":result["data"]})
 
     def close(self):
