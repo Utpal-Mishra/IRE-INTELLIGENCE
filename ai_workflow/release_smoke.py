@@ -96,7 +96,25 @@ def _process_smoke(root, expected, legacy=False):
         require(b"clean energy fraction" not in out+err,"Query leak in process logs")
     return result
 
-def drill(candidate_root,candidate_commit,baseline_root,baseline_commit):
+def _orchestration_smoke(root, expected):
+    env={**os.environ}
+    env.pop("PYTHONPATH",None)
+    env.pop("IRE_MCP_TOKEN",None)
+    result=subprocess.run([sys.executable,"-m","ai_workflow","orchestrate",
+                          "brief: gni | 2025; jobs | 2026 Q3; renewables | 2025"],
+                          cwd=root,env=env,capture_output=True,timeout=60,check=True)
+    r=json.loads(result.stdout);d=r["data"]
+    require(r["status"]=="grounded","Installed orchestration did not produce grounded brief")
+    require(r["snapshot_sha256"]==expected["snapshot_sha256"] and d["runtime_sha256"]==expected["runtime_sha256"],
+            "Installed orchestration identity mismatch")
+    require([c["value"] for c in d["claims"]]==[334,2884100,17.3] and d["distinct_source_urls"]==3,
+            "Installed orchestration brief mismatch")
+    require(d["production_ready"] is False and d["tool_calls"]==8,"Orchestration gate mismatch")
+    return {"status":"passed","claims":3,"distinct_source_urls":3,"verified_tool_calls":8,
+            "snapshot_sha256":r["snapshot_sha256"],"runtime_sha256":d["runtime_sha256"]}
+
+
+def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline_legacy=False):
     with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
         work=Path(work);local=work/"local"
         bundle_a=work/"previous.zip";bundle_b=work/"candidate.zip"
@@ -107,27 +125,28 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit):
         current=install(bundle_b,b["archive_sha256"],local)
         path=lambda: (local/"current").resolve()
         activate(local,baseline_commit)
-        old=_process_smoke(path(),base,legacy=True)
+        old=_process_smoke(path(),base,legacy=baseline_legacy)
         activate(local,candidate_commit)
         new=_process_smoke(path(),current)
+        orchestration=_orchestration_smoke(path(),current)
         rollback(local)
         require(path().name==baseline_commit,"Rollback pointer not restored")
-        restored=_process_smoke(path(),base,legacy=True)
+        restored=_process_smoke(path(),base,legacy=baseline_legacy)
         require(restored==old,"Rollback smoke differs from original")
         return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
                 "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
                 "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
-                "baseline":old,"candidate":new,"rollback":restored}
+                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="action",required=True)
     p=sub.add_parser("smoke");p.add_argument("--port",type=int,default=8765);p.add_argument("--manifest",type=Path,required=True)
-    p=sub.add_parser("drill");p.add_argument("--candidate-root",type=Path,default=Path.cwd());p.add_argument("--candidate-commit",required=True);p.add_argument("--baseline-root",type=Path,required=True);p.add_argument("--baseline-commit",required=True)
+    p=sub.add_parser("drill");p.add_argument("--candidate-root",type=Path,default=Path.cwd());p.add_argument("--candidate-commit",required=True);p.add_argument("--baseline-root",type=Path,required=True);p.add_argument("--baseline-commit",required=True);p.add_argument("--legacy-baseline",action="store_true")
     a=parser.parse_args()
     if a.action=="smoke":
         result=asyncio.run(smoke(a.port,os.environ.get("IRE_MCP_TOKEN"),json.loads(a.manifest.read_text())))
-    else:result=drill(a.candidate_root,a.candidate_commit,a.baseline_root,a.baseline_commit)
+    else:result=drill(a.candidate_root,a.candidate_commit,a.baseline_root,a.baseline_commit,a.legacy_baseline)
     print(json.dumps(result,sort_keys=True,indent=2))
 
 if __name__=="__main__":main()
