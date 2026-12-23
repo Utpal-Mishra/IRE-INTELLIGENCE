@@ -5,6 +5,7 @@ on:
       - 'ai_workflow/**'
       - 'tests/test_ai*.py'
       - 'requirements-ai.txt'
+      - 'requirements-ai-lock-linux-py312.txt'
       - 'api/v1/observations.json'
       - '.github/workflows/ai-workflow.yml'
   push:
@@ -13,6 +14,7 @@ on:
       - 'ai_workflow/**'
       - 'tests/test_ai*.py'
       - 'requirements-ai.txt'
+      - 'requirements-ai-lock-linux-py312.txt'
       - 'api/v1/observations.json'
       - '.github/workflows/ai-workflow.yml'
 permissions:
@@ -33,7 +35,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-ai.txt
+      - name: Resolve frozen Linux runtime wheels
+        run: |
+          python -m pip download --only-binary=:all: --no-deps -r requirements-ai-lock-linux-py312.txt -d "$RUNNER_TEMP/ire-wheels"
+          python -m ai_workflow.dependency_assurance requirements-ai-lock-linux-py312.txt wheels "$RUNNER_TEMP/ire-wheels" > resolved-requirements-ai-lock.txt
+      - name: Install hash-verified runtime in isolated environment
+        run: |
+          python -m venv "$RUNNER_TEMP/ire-runtime"
+          "$RUNNER_TEMP/ire-runtime/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/ire-wheels" --no-deps --require-hashes --only-binary=:all: -r resolved-requirements-ai-lock.txt
+          "$RUNNER_TEMP/ire-runtime/bin/python" -m pip check
+          echo "$RUNNER_TEMP/ire-runtime/bin" >> "$GITHUB_PATH"
+      - name: Scan exact runtime dependency versions
+        run: |
+          python -m venv "$RUNNER_TEMP/ire-audit"
+          "$RUNNER_TEMP/ire-audit/bin/python" -m pip install pip-audit==2.10.1
+          sed 's/ --hash=sha256:.*//' resolved-requirements-ai-lock.txt > audit-pins.txt
+          set +e
+          "$RUNNER_TEMP/ire-audit/bin/python" -m pip_audit --no-deps --disable-pip -r audit-pins.txt --format json --output dependency-audit.json
+          scanner_status=$?
+          set -e
+          python -m ai_workflow.dependency_assurance requirements-ai-lock-linux-py312.txt audit dependency-audit.json > dependency-audit-status.json
+          exit "$scanner_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-assurance-evidence
+          path: |
+            resolved-requirements-ai-lock.txt
+            dependency-audit.json
+            dependency-audit-status.json
+          retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_ai*.py' -v
       - run: python -m ai_workflow manifest > ai-workflow-manifest.json
       - run: python -m ai_workflow.benchmark > retrieval-benchmark.json
