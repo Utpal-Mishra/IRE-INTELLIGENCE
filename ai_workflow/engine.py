@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SNAPSHOT = ROOT / "api/v1/observations.json"
-VERSION = "0.27.0-dev"
+VERSION = "0.28.0-dev"
 STOP = set("a an and are as at be by can could do does for from give how i in is it me of on or please show tell that the this to was were what when where which who will with would ireland irish latest current explain about".split())
 LIMIT = "Local technical candidate; source-specific rights and independent methodology review remain open. No external documents or private records indexed."
 
@@ -123,7 +123,7 @@ class EvidenceEngine:
         model_execution = {"version": MODEL_VERSION, "historical_benchmarks": ["housing_completions","ida_projects"],
                            "conditional_tools": ["run_outlook_scenario","run_sector_allocation","run_strategic_allocation"],
                            "validated_forecast": False, "policy_recommendation": False}
-        return self.envelope("technical_candidate",{"runtime_sha256":identity(),"model_execution":model_execution,"comparison_groups":len(comparison_groups),"comparison_pairs":sum(g["chronological_pairs"] for g in comparison_groups),"private_transport":"loopback staging; remote hosting pending","collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 + curated concept-vector rank fusion (not learned embeddings)","retrieval_version":"concept-fusion-1","orchestration":{"version":"bounded-evidence-1","modes":["exact_indicator","comparison","multi_source_brief","retrieval"],"external_model_calls":False,"production_ready":False},"assistant":{"version":"bounded-conversation-1","context":"ephemeral_runtime_bound","model_routes":["historical_benchmark","outlook_scenario","sector_allocation","strategic_allocation"],"optional_local_refinement":"retrieval_candidates_only","production_ready":False},"external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
+        return self.envelope("technical_candidate",{"runtime_sha256":identity(),"model_execution":model_execution,"comparison_groups":len(comparison_groups),"comparison_pairs":sum(g["chronological_pairs"] for g in comparison_groups),"private_transport":"loopback staging; remote hosting pending","collections":counts,"source_aliases":len(self.sources),"distinct_source_urls":len(distinct),"quarantined":self.quarantined,"retrieval":"SQLite FTS5 + curated concept-vector rank fusion (not learned embeddings)","retrieval_version":"concept-fusion-1","orchestration":{"version":"bounded-evidence-1","modes":["exact_indicator","comparison","multi_source_brief","retrieval"],"external_model_calls":False,"production_ready":False},"assistant":{"version":"bounded-conversation-1","context":"ephemeral_runtime_bound","model_routes":["historical_benchmark","outlook_scenario","sector_allocation","strategic_allocation"],"optional_local_refinement":"retrieval_candidates_only","production_ready":False},"candidate_ingestion":{"version":"metadata-ledger-1","separate_stdio_tools":4,"canonical_promotion":False,"default_network":False,"live_rights_review":"pending"},"external_model_calls":False,"public_release":False,"relationships":self.graph.manifest()})
 
     def resolve_entity(self, query: str) -> dict:
         return self.graph.resolve(query)
