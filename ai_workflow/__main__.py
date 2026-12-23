@@ -7,6 +7,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="action",required=True)
     sub.add_parser("manifest")
+    p=sub.add_parser("orchestrate");p.add_argument("question")
     for action in ("ask","search"):
         p=sub.add_parser(action);p.add_argument("query")
         if action=="search": p.add_argument("--mode",choices=("lexical","semantic","hybrid"),default="hybrid")
@@ -15,6 +16,13 @@ def main():
     p=sub.add_parser("indicator");p.add_argument("identifier");p.add_argument("--period",default="")
     p=sub.add_parser("scenario");p.add_argument("exposure_id");p.add_argument("decline_percent",type=float)
     a=parser.parse_args()
+    if a.action=="orchestrate":
+        import asyncio
+        from .orchestration import run
+        result=asyncio.run(run(a.question))
+        print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
+        if result["status"]=="verification_failed": raise SystemExit(1)
+        return
     engine=EvidenceEngine()
     try:
         if a.action=="manifest": result=engine.manifest()
