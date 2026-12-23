@@ -2,6 +2,7 @@
 import asyncio
 import copy
 import json
+import importlib.util
 import os
 import tempfile
 import unittest
@@ -332,6 +333,7 @@ class LedgerContracts(unittest.TestCase):
 
 
 class Integration(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("mcp") is not None, "optional MCP SDK; dedicated AI CI runs this test")
     def test_real_candidate_mcp_and_labelled_evaluation(self):
         report=asyncio.run(evaluate())
         self.assertEqual(report["passed"],report["total"],report)
