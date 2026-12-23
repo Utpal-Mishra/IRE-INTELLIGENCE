@@ -139,6 +139,21 @@ def _assistant_smoke(root, expected):
             "snapshot_sha256":expected["snapshot_sha256"],"runtime_sha256":expected["runtime_sha256"]}
 
 
+def _ingestion_smoke(root, expected):
+    env={**os.environ}
+    env.pop("PYTHONPATH",None)
+    env.pop("IRE_MCP_TOKEN",None)
+    result=subprocess.run([sys.executable,"-m","ai_workflow.ingestion_eval"], cwd=root,env=env,
+                          capture_output=True,timeout=60,check=True)
+    report=json.loads(result.stdout)
+    require(report["passed"]==report["total"] and report["total"]==20,"Installed ingestion evaluation mismatch")
+    require(report["runtime_sha256"]==expected["runtime_sha256"] and report["snapshot_sha256"]==expected["snapshot_sha256"],
+            "Installed ingestion identity mismatch")
+    require(report["live_feed_requests"]==0 and report["source_rights_approved"]==0 and report["production_ready"] is False,
+            "Unexpected live ingestion or promotion")
+    return {"status":"passed","checks":report["total"],"runtime_sha256":report["runtime_sha256"],
+            "snapshot_sha256":report["snapshot_sha256"],"live_feed_requests":0}
+
 def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline_legacy=False):
     with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
         work=Path(work);local=work/"local"
@@ -155,6 +170,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         new=_process_smoke(path(),current)
         orchestration=_orchestration_smoke(path(),current)
         assistant=_assistant_smoke(path(),current)
+        ingestion=_ingestion_smoke(path(),current)
         rollback(local)
         require(path().name==baseline_commit,"Rollback pointer not restored")
         restored=_process_smoke(path(),base,legacy=baseline_legacy)
@@ -162,7 +178,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
                 "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
                 "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
-                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant}
+                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
