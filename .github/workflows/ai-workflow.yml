@@ -1,5 +1,8 @@
 name: Validate private AI workflow
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
   pull_request:
     paths:
       - 'ai_workflow/**'
@@ -35,14 +38,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Resolve frozen Linux runtime wheels
+      - name: Verify committed Linux runtime wheel hashes
         run: |
-          python -m pip download --only-binary=:all: --no-deps -r requirements-ai-lock-linux-py312.txt -d "$RUNNER_TEMP/ire-wheels"
-          python -m ai_workflow.dependency_assurance requirements-ai-lock-linux-py312.txt wheels "$RUNNER_TEMP/ire-wheels" > resolved-requirements-ai-lock.txt
+          python -c "import platform, sys; assert sys.version_info[:2] == (3, 12) and platform.system() == 'Linux' and platform.machine() == 'x86_64'"
+          python -m pip download --require-hashes --only-binary=:all: --no-deps -r requirements-ai-lock-linux-py312.txt -d "$RUNNER_TEMP/ire-wheels"
+          python -m ai_workflow.dependency_assurance requirements-ai-lock-linux-py312.txt wheels "$RUNNER_TEMP/ire-wheels" --require-committed-hashes > resolved-requirements-ai-lock.txt
+          cmp requirements-ai-lock-linux-py312.txt resolved-requirements-ai-lock.txt
       - name: Install hash-verified runtime in isolated environment
         run: |
           python -m venv "$RUNNER_TEMP/ire-runtime"
-          "$RUNNER_TEMP/ire-runtime/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/ire-wheels" --no-deps --require-hashes --only-binary=:all: -r resolved-requirements-ai-lock.txt
+          "$RUNNER_TEMP/ire-runtime/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/ire-wheels" --no-deps --require-hashes --only-binary=:all: -r requirements-ai-lock-linux-py312.txt
           "$RUNNER_TEMP/ire-runtime/bin/python" -m pip check
           echo "$RUNNER_TEMP/ire-runtime/bin" >> "$GITHUB_PATH"
       - name: Scan exact runtime dependency versions
