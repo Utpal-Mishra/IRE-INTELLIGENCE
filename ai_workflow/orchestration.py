@@ -328,7 +328,7 @@ async def execute(engine, plan: Plan, call, *, transport="MCP stdio"):
         return empty_result(engine,runtime_hash,plan.route,trace,"verification_failed","verification_failed")
 
 
-async def _session(engine,plan,params,errlog,stdio_client,ClientSession):
+async def _session(engine,plan,params,errlog,stdio_client,ClientSession,executor=execute):
     async with stdio_client(params,errlog=errlog) as (read,write):
         async with ClientSession(read,write) as session:
             await session.initialize()
@@ -358,24 +358,27 @@ async def _session(engine,plan,params,errlog,stdio_client,ClientSession):
                         result[key]=value
                     return result
                 return json.loads(raw,object_pairs_hook=unique)
-            return await execute(engine,plan,call)
+            return await executor(engine,plan,call)
+
+async def run_plan(engine,plan,executor=execute):
+    """Run a prevalidated internal plan over the same bounded stdio transport."""
+    if plan.route=="abstain":
+        return empty_result(engine,identity(),plan.route,[],"abstained",plan.reason)
+    try:
+        from mcp import ClientSession, StdioServerParameters
+        from mcp.client.stdio import stdio_client
+        async with asyncio.timeout(WORKFLOW_TIMEOUT):
+            params = StdioServerParameters(command=sys.executable,args=["-m","ai_workflow.mcp_server"])
+            with open(os.devnull,"w") as errlog:
+                return await _session(engine,plan,params,errlog,stdio_client,ClientSession,executor)
+    except Exception:
+        return empty_result(engine,identity(),plan.route,[],"verification_failed","verification_failed")
+
 
 async def run(question: str):
     engine = EvidenceEngine()
     try:
-        plan = plan_question(engine,question)
-        if plan.route=="abstain":
-            return empty_result(engine,identity(),plan.route,[],"abstained",plan.reason)
-        try:
-            from mcp import ClientSession, StdioServerParameters
-            from mcp.client.stdio import stdio_client
-            async with asyncio.timeout(WORKFLOW_TIMEOUT):
-                params = StdioServerParameters(command=sys.executable,args=["-m","ai_workflow.mcp_server"])
-                # Do not persist SDK stderr that could include private input.
-                with open(os.devnull,"w") as errlog:
-                    return await _session(engine,plan,params,errlog,stdio_client,ClientSession)
-        except Exception:
-            return empty_result(engine,identity(),plan.route,[],"verification_failed","verification_failed")
+        return await run_plan(engine,plan_question(engine,question))
     finally:
         engine.close()
 

@@ -114,6 +114,31 @@ def _orchestration_smoke(root, expected):
             "snapshot_sha256":r["snapshot_sha256"],"runtime_sha256":d["runtime_sha256"]}
 
 
+def _assistant_smoke(root, expected):
+    env={**os.environ}
+    env.pop("PYTHONPATH",None)
+    env.pop("IRE_MCP_TOKEN",None)
+    result=subprocess.run([sys.executable,"-m","ai_workflow","assistant",
+                           "How many homes were completed in 2025?",
+                           "What about 2024?", "Compare with 2025",
+                           "Show the downside outlook for 10 years", "Show sources"],
+                          cwd=root,env=env,capture_output=True,timeout=90,check=True)
+    turns=json.loads(result.stdout)
+    require([r["status"] for r in turns]==["grounded","grounded","conditional_comparison","conditional_only","source_references"],
+            "Installed conversational workflow mismatch")
+    for r in turns:
+        require(r["snapshot_sha256"]==expected["snapshot_sha256"] and r["data"]["runtime_sha256"]==expected["runtime_sha256"],
+                "Installed assistant identity mismatch")
+        require(r["data"]["production_ready"] is False,"Unexpected assistant promotion")
+    require(turns[2]["data"]["claims"][-1]["value"]==6110,"Installed assistant comparison mismatch")
+    require(turns[3]["data"]["analytical_summary"]["illustrative_client_capex_eur_bn"]==100 and not turns[3]["data"]["claims"],
+            "Installed conditional model mismatch")
+    require(bool(turns[4]["data"]["model_references"]) and "model_data" not in turns[4]["data"],
+            "Installed source followup mismatch")
+    return {"status":"passed","turns":len(turns),"comparison_delta":6110,"conditional_model":"downside_10_years",
+            "snapshot_sha256":expected["snapshot_sha256"],"runtime_sha256":expected["runtime_sha256"]}
+
+
 def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline_legacy=False):
     with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
         work=Path(work);local=work/"local"
@@ -129,6 +154,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         activate(local,candidate_commit)
         new=_process_smoke(path(),current)
         orchestration=_orchestration_smoke(path(),current)
+        assistant=_assistant_smoke(path(),current)
         rollback(local)
         require(path().name==baseline_commit,"Rollback pointer not restored")
         restored=_process_smoke(path(),base,legacy=baseline_legacy)
@@ -136,7 +162,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
                 "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
                 "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
-                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration}
+                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
