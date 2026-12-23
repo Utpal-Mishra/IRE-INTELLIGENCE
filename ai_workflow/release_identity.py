@@ -6,6 +6,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = "api/v1/observations.json"
 REQUIREMENTS = "requirements-ai.txt"
+LOCK = "requirements-ai-lock-linux-py312.txt"
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
@@ -13,7 +14,7 @@ def sha256(data):
 def runtime_paths(root=ROOT):
     root=Path(root)
     return sorted([p.relative_to(root).as_posix() for p in (root/"ai_workflow").glob("*.py")]
-                  + [SNAPSHOT, REQUIREMENTS])
+                  + [SNAPSHOT, REQUIREMENTS] + ([LOCK] if (root/LOCK).exists() or (root/LOCK).is_symlink() else []))
 
 def file_hashes(root=ROOT):
     root=Path(root)
