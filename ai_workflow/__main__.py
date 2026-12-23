@@ -8,6 +8,7 @@ def main():
     sub=parser.add_subparsers(dest="action",required=True)
     sub.add_parser("manifest")
     p=sub.add_parser("orchestrate");p.add_argument("question")
+    p=sub.add_parser("assistant");p.add_argument("questions",nargs="+");p.add_argument("--local-model")
     for action in ("ask","search"):
         p=sub.add_parser(action);p.add_argument("query")
         if action=="search": p.add_argument("--mode",choices=("lexical","semantic","hybrid"),default="hybrid")
@@ -16,6 +17,13 @@ def main():
     p=sub.add_parser("indicator");p.add_argument("identifier");p.add_argument("--period",default="")
     p=sub.add_parser("scenario");p.add_argument("exposure_id");p.add_argument("decline_percent",type=float)
     a=parser.parse_args()
+    if a.action=="assistant":
+        import asyncio
+        from .assistant import conversation
+        results=asyncio.run(conversation(a.questions,a.local_model))
+        print(json.dumps(results,ensure_ascii=False,indent=2,allow_nan=False))
+        if any(result["status"]=="verification_failed" for result in results): raise SystemExit(1)
+        return
     if a.action=="orchestrate":
         import asyncio
         from .orchestration import run
