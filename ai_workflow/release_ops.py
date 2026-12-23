@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import tempfile
 import zipfile
-from .release_identity import ROOT, SNAPSHOT, REQUIREMENTS, file_hashes, runtime_identity, sha256
+from .release_identity import ROOT, SNAPSHOT, REQUIREMENTS, LOCK, file_hashes, runtime_identity, sha256
 
 META="release.json"
 FORMAT=1
@@ -28,7 +28,7 @@ def _digest(value):
     return value
 
 def _valid_path(path):
-    return path in (SNAPSHOT,REQUIREMENTS) or bool(re.fullmatch(r"ai_workflow/[A-Za-z_][A-Za-z0-9_]*\.py",path))
+    return path in (SNAPSHOT,REQUIREMENTS,LOCK) or bool(re.fullmatch(r"ai_workflow/[A-Za-z_][A-Za-z0-9_]*\.py",path))
 
 def package(root, commit, output):
     root,output=Path(root),Path(output)
