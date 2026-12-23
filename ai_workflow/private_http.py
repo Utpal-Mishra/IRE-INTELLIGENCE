@@ -12,7 +12,6 @@ import logging
 import os
 import re
 import time
-from urllib.parse import urlsplit
 
 BODY_LIMIT = 16384
 BODY_TIMEOUT = 5
@@ -39,12 +38,10 @@ def read_token(value):
     return value.encode("ascii")
 
 def local_authority(value):
-    try:
-        u = urlsplit("//" + value)
-        return (u.hostname in ("localhost", "127.0.0.1", "::1") and
-                not u.username and not u.password and not u.path and not u.query and not u.fragment)
-    except ValueError:
+    if not isinstance(value, str):
         return False
+    match = re.fullmatch(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::([0-9]{1,5}))?", value, re.IGNORECASE | re.ASCII)
+    return bool(match and (match[1] is None or 1 <= int(match[1]) <= 65535))
 
 class PrivateGate:
     def __init__(self, app, token, requests_per_minute=60, concurrent=4, clock=time.monotonic):
@@ -73,7 +70,8 @@ class PrivateGate:
         headers = {}
         for key, value in scope["headers"]:
             key=key.lower()
-            if key in headers and key in {b"host",b"authorization",b"origin",b"content-length"}:
+            if key in headers and key in {b"host",b"authorization",b"origin",b"content-length",
+                                          b"content-type",b"content-encoding",b"transfer-encoding"}:
                 return await reject(400,"Ambiguous headers")
             headers[key] = value
         host = headers.get(b"host",b"").decode("latin1")
@@ -94,7 +92,13 @@ class PrivateGate:
             return await reject(503,"Busy",((b"retry-after",b"1"),))
         self.active += 1
         try:
+            encoding = headers.get(b"content-encoding", b"identity")
+            transfer = headers.get(b"transfer-encoding")
             length = headers.get(b"content-length")
+            if encoding.lower() != b"identity":
+                return await reject(415,"Unsupported content encoding")
+            if transfer is not None and (length is not None or transfer.lower() != b"chunked"):
+                return await reject(400,"Ambiguous request framing")
             if length is not None:
                 if not re.fullmatch(rb"[0-9]{1,10}", length):
                     return await reject(400,"Invalid content length")
@@ -115,6 +119,8 @@ class PrivateGate:
                             break
             except TimeoutError:
                 return await reject(408,"Request timeout")
+            if length is not None and int(length) != len(data):
+                return await reject(400,"Content length mismatch")
             # Replay bounded body once; preserve disconnect behaviour.
             delivered = False
             async def replay():
