@@ -8,7 +8,7 @@ snapshot. This checkpoint does not approve any methodology or reuse rights.
 ## Local release artifact
 
 The dedicated AI CI workflow builds a deterministic ZIP of the read-only Python
-runtime, exact canonical snapshot and pinned MCP requirement. It excludes
+runtime, exact canonical snapshot, pinned MCP requirement and hash-locked Linux runtime dependencies. It excludes
 credentials, generated caches, Git metadata and irrelevant files.
 `private-ai-local-release-manifest.json` contains the exact checked-out commit,
 snapshot SHA-256, runtime file digests, runtime SHA-256 and archive SHA-256.
@@ -17,9 +17,10 @@ local smoke to match the staged files, not only the data.
 The ZIP and checksums are **not a digital signature**. Obtain the manifest from
 a trusted successful GitHub workflow; do not trust a digest provided with an
 untrusted archive. Use a private, operator-controlled directory and a trusted
-Python environment. The existing MCP SDK requirement does not lock every
-transitive dependency; create a separately reviewed dependency lock and
-vulnerability assessment before production.
+Python environment. The Linux x86_64 CPython 3.12 lock covers all 29 runtime
+distributions with SHA-256 wheel hashes, and the dedicated advisory gate fails
+closed. See [technical assurance](AI_TECHNICAL_ASSURANCE_V025.md) for the
+installation and scan requirements. Independent security approval is still pending.
 
 Example, from the reviewed checkout (replace placeholders with exact values in
 the successful action artifact; the operator supplies the SHA out of band):
@@ -37,7 +38,7 @@ symlinks, oversized archives, digest mismatch and tampered installed runtime.
 Release directories are versioned; only the local 'current' pointer is changed
 atomically. Stop the old process before switching and run the new process from
 the resolved current release directory. Use a Python 3.12 virtual environment
-with requirements installed for each approved release; no automatic package
+with hash-locked requirements installed for each approved release; no automatic package
 installation or network access by the packaging code. Generate a random bearer
 secret and inject it from your local secret manager; never save it in source,
 ZIP, logs, chat or the public site.
@@ -62,7 +63,8 @@ No persistent service is configured, and no secret is retained by CI.
 
 If smoke fails, stop the process, restore the previous release, restart from
 its resolved path with the correct local environment and rotate the secret if
-appropriate. Use the same smoke and independently verified manifest. The
+appropriate. Never reinstate a vulnerable SDK; use only a separately validated
+non-vulnerable environment or stop the service. Use the same smoke and independently verified manifest. The
 previous P1 release did not advertise runtime identity; its reviewed archive
 membership and canonical snapshot are checked before its legacy smoke.
 Do not start a failed or unreviewed deployment on a public interface.
@@ -75,7 +77,8 @@ CI checks out the **actual P1 merge** ed659218e66b29d28428a45564b3d7b91714458a,
 packages it and the checked-out candidate, installs both and launches a real
 loopback MCP process for baseline, candidate and restored baseline. Each uses
 a separate ephemeral random secret; the local rollback must restore the
-baseline pointer and produce the same smoke report. It does not claim a
+baseline pointer and produce the same smoke report using the candidate
+CI Python environment; it does not recreate a historical dependency environment. It does not claim a
 remote rollback or persistent deployment. See `local-rollback-drill.json`.
 
 ## Independent acceptance
