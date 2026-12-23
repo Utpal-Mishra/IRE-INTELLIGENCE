@@ -56,9 +56,10 @@ No OAuth or multi-tenant identity, distributed limit, TLS termination, or
 external monitoring is claimed. Rates reset at restart; this is a single
 trusted operator staging service, not a public API.
 
-Prerequisites: approved private Linux host with Python 3.12, Git access and
-SSH or equivalent encrypted tunnel. Checkout the reviewed exact commit; use
-a fresh virtualenv and install `requirements-ai.txt`. Generate a random secret
+Prerequisites: local/private Linux x86_64 with Python 3.12. Remote hosting is
+not authorised before review. Checkout the reviewed exact commit; use a fresh
+virtualenv and follow the [hash-verified dependency installation and advisory
+gate](AI_TECHNICAL_ASSURANCE_V025.md). Generate a random secret
 via a trusted local password manager or `secrets.token_urlsafe(32)`; inject
 `IRE_MCP_TOKEN` from the host secret manager (never CLI argument, repository,
 chat, logs or static site). One token per private staging instance; rotation
@@ -82,7 +83,8 @@ secret/query logging. It does **not** prove a persistent remote deployment.
 
 Rollback: stop service; revoke old credential; restore last verified git
 commit (P0 baseline 7e1bbe529a08469a2c0cb5c3018262afb8e7039b) in a separate
-virtualenv; verify stdio manifest and tests. The public Pages rollback is
+virtualenv with a verified non-vulnerable dependency set; do not restore MCP
+1.29.0. Verify stdio manifest and tests, or leave service stopped. The public Pages rollback is
 independent. If remote HTTP fails, keep private service stopped and retain
 stdio-only access. No public release promotion.
 
