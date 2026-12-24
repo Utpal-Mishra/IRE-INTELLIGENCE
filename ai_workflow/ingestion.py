@@ -58,6 +58,8 @@ def main():
     p.add_argument("revision")
     p = sub.add_parser("history")
     p.add_argument("revision")
+    p = sub.add_parser("review-history")
+    p.add_argument("revision")
     p = sub.add_parser("event")
     p.add_argument("event_key")
     p = sub.add_parser("purge-source")
@@ -97,6 +99,9 @@ def main():
                 result = db.get(a.revision)
             elif a.action == "history":
                 result = db.history(a.revision)
+            elif a.action == "review-history":
+                from .review_history import review_chain
+                result = review_chain(db, a.revision)
             else:
                 result = db.event(a.event_key)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
