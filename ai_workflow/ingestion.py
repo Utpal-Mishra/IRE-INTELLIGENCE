@@ -58,6 +58,8 @@ def main():
     p.add_argument("revision")
     p = sub.add_parser("history")
     p.add_argument("revision")
+    p = sub.add_parser("handoff-preview")
+    p.add_argument("revision")
     p = sub.add_parser("review-history")
     p.add_argument("revision")
     p = sub.add_parser("event")
@@ -99,6 +101,9 @@ def main():
                 result = db.get(a.revision)
             elif a.action == "history":
                 result = db.history(a.revision)
+            elif a.action == "handoff-preview":
+                from .handoff_preview import handoff_preview
+                result = handoff_preview(db, a.revision)
             elif a.action == "review-history":
                 from .review_history import review_chain
                 result = review_chain(db, a.revision)
