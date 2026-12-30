@@ -207,7 +207,11 @@ def _assurance_smoke(root, expected):
     u=run("ai_workflow.unified_eval")
     require(u["passed"]==u["total"] and u["runtime_sha256"]==expected["runtime_sha256"]
             and u["snapshot_sha256"]==expected["snapshot_sha256"],"Installed unified research parity failed")
-    return {"unified_research":u,"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
+    b=run("ai_workflow.beta_eval")
+    require(b["passed"]==b["total"] and b["runtime_sha256"]==expected["runtime_sha256"] and b["snapshot_sha256"]==expected["snapshot_sha256"] and b["participant_access_enabled"] is False and b["production_ready"] is False,"Installed controlled-beta assurance failed")
+    review=run("ai_workflow.beta_control",("status",))
+    require(review["runtime_sha256"]==expected["runtime_sha256"] and review["snapshot_sha256"]==expected["snapshot_sha256"] and review["recorded_approvals"]==0 and review["participant_access_enabled"] is False,"Installed beta review gate failed")
+    return {"controlled_beta":b,"beta_review":review,"unified_research":u,"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
             "reconciled_records":q["data"]["reconciled_lineage_records"],
             "answer_evaluation":{k:{field:r[k][field],"total":r[k]["total"]} for k,field in (
                 ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))}}

@@ -151,3 +151,7 @@ The next private candidate introduces selected opportunity dossiers, separate
 conditional project/capex sensitivities, retrospective holdout checks and an explicit
 multi-MCP research packet. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V035_V036.md).
 Run `python -m ai_workflow.unified_eval` for actual local tool verification.
+
+### Private v0.37–v0.38 actionable research and controlled beta
+
+Explicit research mandates, source-linked dependency-ordered due diligence, read-only targeting MCP routes, and local controlled-beta rehearsal with independent human gates. Participant access and production promotion remain disabled. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V037_V038.md).
