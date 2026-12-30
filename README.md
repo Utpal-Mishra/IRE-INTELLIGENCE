@@ -155,3 +155,7 @@ Run `python -m ai_workflow.unified_eval` for actual local tool verification.
 ### Private v0.37–v0.38 actionable research and controlled beta
 
 Explicit research mandates, source-linked dependency-ordered due diligence, read-only targeting MCP routes, and local controlled-beta rehearsal with independent human gates. Participant access and production promotion remain disabled. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V037_V038.md).
+
+### Private v0.39–v0.40 monitoring and beta operations
+
+Evidence-maintenance queues and explicit local snapshot comparison, read-only monitoring MCP, structured local issue and incident rehearsal with deny-by-default role labels. Actual participant authorization and persistent hosting remain withheld. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V039_V040.md).

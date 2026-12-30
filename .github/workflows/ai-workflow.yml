@@ -79,6 +79,8 @@ jobs:
       - run: python -m ai_workflow.profile_eval > profile-evaluation.json
       - run: python -m ai_workflow.evidence_quality > evidence-quality.json
       - run: python -m ai_workflow.unified_eval > unified-research-evaluation.json
+      - run: python -m ai_workflow.monitoring_eval > monitoring-operations-evaluation.json
+      - run: python -m ai_workflow.beta_operations status > beta-operations-status.json
       - run: python -m ai_workflow.beta_eval > controlled-beta-evaluation.json
       - run: python -m ai_workflow.beta_control review-template > controlled-beta-review-template.json
       - run: python -m ai_workflow.beta_control status > controlled-beta-review-status.json
@@ -103,6 +105,8 @@ jobs:
             profile-evaluation.json
             evidence-quality.json
             unified-research-evaluation.json
+            monitoring-operations-evaluation.json
+            beta-operations-status.json
             controlled-beta-evaluation.json
             controlled-beta-review-template.json
             controlled-beta-review-status.json

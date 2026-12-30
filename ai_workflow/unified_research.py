@@ -9,7 +9,7 @@ from contextlib import AsyncExitStack
 import json
 import sys
 from .engine import EvidenceEngine, check_text
-from . import analytics, models, investment_intelligence as investment, opportunity_intelligence as opportunity, targeting
+from . import analytics, models, investment_intelligence as investment, opportunity_intelligence as opportunity, targeting, monitoring
 from .profile_views import profile
 from .orchestration import canonical, digest, same
 from .release_identity import identity
@@ -26,6 +26,7 @@ INVENTORIES={
  "profile":("ai_workflow.profile_mcp",{"search_entities","get_entity_profile","get_graph_neighborhood","get_contextual_evidence","compare_profile_coverage"}),
  "investment":("ai_workflow.intelligence_mcp",{"discover_investment_research","get_corporate_financial_intelligence","get_investment_delivery","get_regional_intelligence","get_sector_intelligence"}),
  "targeting":("ai_workflow.targeting_mcp",{"discover_targeting_research","get_targeting_research_queue","get_due_diligence_plan"}),
+ "monitoring":("ai_workflow.monitoring_mcp",{"discover_monitoring","get_monitoring_queue","get_monitoring_item"}),
  "opportunity":("ai_workflow.opportunity_mcp",{"discover_opportunity_research","get_opportunity_dossier","compare_conditional_pathways","get_retrospective_holdout"}),
 }
 # All argument keys explicit. No arbitrary MCP invocation accepted.
@@ -40,6 +41,8 @@ ROUTES={
  "opportunity":("opportunity","get_opportunity_dossier",opportunity.opportunity,{"name"},{"research_lead_only"}),
  "target_queue":("targeting","get_targeting_research_queue",targeting.queue,{"mandate","sector"},{"targeting_queue_candidate"}),
  "due_diligence":("targeting","get_due_diligence_plan",targeting.action_plan,{"name","mandate"},{"targeting_research_only"}),
+ "monitor_queue":("monitoring","get_monitoring_queue",monitoring.queue,{"as_of","category"},{"monitor_queue_candidate"}),
+ "monitor_item":("monitoring","get_monitoring_item",monitoring.item,{"as_of","alert_id"},{"monitor_item_candidate"}),
  "pathways":("opportunity","compare_conditional_pathways",opportunity.pathways,{"horizon","project_shock_pct","capex_shock_pct"},{"conditional_only"}),
  "holdout":("opportunity","get_retrospective_holdout",opportunity.holdout,{"series_id"},{"retrospective_holdout_only"}),
  "outlook":("canonical","run_outlook_scenario",models.outlook_scenario,{"scenario","horizon"},{"conditional_only"}),
