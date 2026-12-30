@@ -19,7 +19,7 @@ from .beta_operations import status as operational_status, demo as operational_d
 from .precision_benchmark import evaluate as precision_benchmark
 from .intelligence_quality import coverage as intelligence_coverage, source_portfolio, conflicts, explain
 from .decision_evaluation import template as decision_review_template
-from . import acquisition, independent_holdout
+from . import acquisition, independent_holdout, reviewer_handoff
 
 
 def dataset(engine):
@@ -52,6 +52,7 @@ def dataset(engine):
             "acquisition":acquisition.candidates(engine)["data"],"acquisition_plan":acquisition.plan(engine)["data"],
             "fdi_reconciliation":acquisition.reconciliation(engine)["data"],"cro_template":acquisition.cro_template(engine),
             "independent_holdout":independent_holdout.status(engine)["data"],"holdout_template":independent_holdout.template(engine),
+            "candidate_review":reviewer_handoff.review_status(engine),
             "indicators":[r for r in engine.records.values() if r["collection"]=="observations"],
             "benchmarks": [forecast_benchmark(engine, key) for key in ("ida_projects", "housing_completions")],
             "scenarios": [outlook_scenario(engine, s, h) for s in ("downside", "base", "upside") for h in (3, 5, 10)]}
@@ -281,15 +282,29 @@ function decisionReviewView(p){
  let t=el("textarea");t.readOnly=true;t.setAttribute("aria-label","Decision review template JSON");t.style.width="100%";t.rows=8;t.value=JSON.stringify(d,null,2);p.append(t);
 }
 function acquisitionView(p){
- let d=D.acquisition,a=D.acquisition_plan,f=D.fdi_reconciliation;
- heading(p,"Source-checked evidence acquisition","Selected public statistical figures, separately quarantined from canonical RAG. Publication terms documented; operator review pending.");
- metrics(p,[["Candidate evidence rows",d.candidate_total],["Canonical promoted",d.canonical_promoted],["CRO account rows imported",a.company_accounts_imported],["FDI groups source checked",f.source_checked_groups]]);
- let result=el("div"),pick=chooser(p,"Acquisition view",[["regional","Regional context"],["innovation","R&D evidence"],["energy","Energy comparison"],["fdi","FDI source values"],["reconcile","FDI reconciliation"],["sources","Acquisition sources"],["corporate","Corporate gaps"]],show);p.append(result);
+ let d=D.acquisition,a=D.acquisition_plan,f=D.fdi_reconciliation,L=a.live_acquisition,S=L.summary;
+ heading(p,"Evidence acquisition","Original source evidence, with distinct filing references, issuer facts and delivery candidates. None promoted to canonical RAG.");
+ metrics(p,[["Earlier statistical candidates",d.candidate_total],["New financial facts",S.financial_candidate_rows],["CRO filing references",S.filing_rows],["Canonical promoted",d.canonical_promoted]]);
+ table(p,["Coverage (selected companies/projects)","Canonical", "Including unapproved candidates"],[["Companies with financial facts",S.baseline_financial_companies+" / "+S.selected_companies,S.candidate_financial_companies+" / "+S.selected_companies],["Irish financial facts",S.baseline_irish_financial_companies+" / "+S.selected_companies,S.candidate_irish_financial_companies+" / "+S.selected_companies],["Exact matched job reports",S.baseline_exact_jobs_projects+" / "+S.selected_projects,S.candidate_exact_jobs_projects+" / "+S.selected_projects],["Exact actual spend",S.canonical_actual_spend_projects+" / "+S.selected_projects,"Unchanged"]]);
+ let result=el("div"),pick=chooser(p,"Acquisition view",[["livefinancial","New financial evidence"],["livedelivery","New delivery evidence"],["registry","CRO registry matches"],["filings","CRO filing references"],["corporate","Remaining accounts / shortlist"],["regional","Regional context"],["innovation","R&D evidence"],["energy","Energy comparison"],["fdi","FDI source values"],["reconcile","FDI reconciliation"],["sources","Acquisition sources"]],show);p.append(result);
  function show(k){
   result.replaceChildren();
+  const ref=(n,url,title,publisher="Original publisher")=>links(n,[{url,title,publisher,rights_status:"Independent review pending"}]);
+  if(k==="livefinancial"||k==="livedelivery"){
+   let chosen=L.facts.filter(r=>k==="livedelivery"?r.category==="delivery":r.category!=="delivery");
+   result.append(el("p",k==="livefinancial"?"Ireland CbCR is not audited legal-entity accounts or consolidated global revenue. Native currency and fiscal dates retained.":"Directly linked project candidates only; exact, approximate, site stock and ambiguous wording remain distinct.","caution"));
+   for(let id of new Set(chosen.map(r=>r.company_id))){let group=chosen.filter(r=>r.company_id===id),n=el("article",undefined,"entry");n.append(el("h3",id.replaceAll("-"," ")));table(n,["Metric and scope","Period end","Value / unit","Status"],group.map(r=>[r.metric+" · "+r.geography,r.period_end||"Not stated",r.value.toLocaleString()+" "+r.unit,r.status.replaceAll("_"," ")]));for(let r of new Map(group.map(r=>[r.source_url,r])).values()){n.append(el("p",r.definition,"caution"));ref(n,r.source_url,r.source_locator);if(r.corroborating_source)ref(n,r.corroborating_source,"Related source (not necessarily independent)")}result.append(n)}
+   for(let x of L.exceptions){result.append(el("p",x.company+": "+x.reason,"caution"));ref(result,x.source_url,"Source for unresolved exception")}return;
+  }
+  if(k==="registry"||k==="filings"){
+    result.append(el("p",L.cro.attribution,"muted"),el("p",L.cro.limitation,"caution"));ref(result,L.cro.license_url,"Licence CC BY 4.0","CRO");
+    if(k==="registry"){table(result,["Registered entity","CRO number","Register status","Selected profile"],L.cro.registry.map(r=>[r.company_name,r.company_num,r.company_status.trim(),r.client_id]));for(let r of L.cro.registry.filter(r=>r.issuer_reference)){let n=el("div",undefined,"entry");n.append(el("strong",r.company_name),el("p",r.issuer_context));ref(n,r.issuer_reference,"Issuer / public source context");result.append(n)}ref(result,L.cro.register_resource,"Registry resource","CRO")}
+    else{table(result,["Registered entity","CRO / submission","Accounts to","PDF reference"],L.cro.filings.map(r=>[r.company_name,r.company_num+" / "+r.submission_num,r.submissions_accounts_to_date.slice(0,10),r.file_name]));ref(result,L.cro.source_resource,"2024 filing metadata resource","CRO")}
+    for(let q of L.cro.query_batches.filter(q=>q.id.startsWith(k==="registry"?"registry":"filing")))ref(result,q.url,q.id+" · original query","CRO");return;
+  }
   if(k==="reconcile"){for(let g of f.groups){let n=el("article",undefined,"entry");n.append(el("h3",g.metric),el("p",g.explanation),el("p","Operator resolution pending; no preferred record.","caution"));table(n,["Vintage","Value (€bn)"],g.published_values.map(r=>[r.source.published,r.value]));links(n,g.published_values.map(r=>r.source));result.append(n)}return}
   if(k==="sources"){for(let r of a.source_catalog){let n=el("article",undefined,"entry");n.append(el("h3",r.title),el("p",r.scope),el("p",r.access));links(n,[{url:r.url,title:r.title,publisher:"Original publisher",rights_status:r.license},{url:r.license_url,title:"Reuse terms",publisher:"Licence"}]);if(r.resource_url)links(n,[{url:r.resource_url,title:"Resource metadata",publisher:"Source"}]);result.append(n)}return}
-  if(k==="corporate"){result.append(el("p","No company account or project actuals imported. These are acquisition gaps, not absent companies.","caution"));table(result,["Company","Next action"],a.companies_missing_financials.map(r=>[r.name,r.next]));let t=el("textarea");t.readOnly=true;t.setAttribute("aria-label","CRO extract template JSON");t.style.width="100%";t.rows=6;t.value=JSON.stringify(D.cro_template,null,2);result.append(el("h3","Local normalized extract template"),t);return}
+  if(k==="corporate"){result.append(el("p","Actual account documents remain unacquired. No purchase initiated. These are selected acquisition gaps, not absent companies.","caution"));metrics(result,[["Original missing-company registry leads",S.registry_missing_company_coverage+" / "+S.missing_company_denominator],["Filing metadata coverage",S.filing_missing_company_coverage+" / "+S.missing_company_denominator],["Estimated shortlist only","€"+L.estimated_shortlist_cost_eur.toFixed(2)]]);table(result,["Company","Entity / CRO","Submission","Accounts to"],L.purchase_shortlist.map(r=>[r.company,r.legal_entity+" / "+r.cro_number,r.submission_num,r.accounts_to]));ref(result,L.fee_source,"CRO document fee information","CRO");result.append(el("p","Remaining registry discovery: "+L.remaining_registry_gap.join(", ")),el("p","No 2024 filing reference yet: "+L.remaining_2024_filing_gap.join(", ")));let t=el("textarea");t.readOnly=true;t.setAttribute("aria-label","CRO extract template JSON");t.style.width="100%";t.rows=6;t.value=JSON.stringify(D.cro_template,null,2);result.append(el("h3","Local normalized extract template"),t);return}
   let records=d.rows.filter(r=>r.category===k);
   table(result,["Geography","Metric","Period","Value / unit","Status"],records.map(r=>[r.geography,r.metric,r.period,r.value+" "+r.unit,r.observation_status]));
   for(let caveat of new Set(records.map(r=>r.caveat)))result.append(el("p",caveat,"caution"));
@@ -298,7 +313,8 @@ function acquisitionView(p){
 }
 function independentView(p){
  let d=D.independent_holdout;heading(p,"Independent holdout protocol","Independent labels have not been supplied. A two-phase commitment separates reviewer labels from the question-only prediction run.");
- metrics(p,[["Minimum questions",d.minimum_total],["Independent cases scored",d.independent_cases_scored],["Participant access","Withheld"]]);
+ metrics(p,[["Minimum questions",d.minimum_total],["Independent cases scored",d.independent_cases_scored],["Candidate review items",D.candidate_review.candidate_inventory],["Recorded candidate decisions",D.candidate_review.decisions_recorded],["Participant access","Withheld"]]);
+ p.append(el("p","Private handoff ready on this release: use python -m ai_workflow.reviewer_handoff export /private/new-review-directory. Reviewer supplies real labels and source decisions; no developer-generated independent results.","caution"));
  let list=el("ol");for(let x of d.instructions)list.append(el("li",x));p.append(list,el("h3","Proposed acceptance criteria"));
  table(p,["Criterion","Threshold"],Object.entries(d.criteria).map(([k,v])=>[k.replaceAll("_"," "),Math.round(100*v)+"%"]));
  p.append(el("p","No score is an approval. Reviewers supply their own questions and labels; preserve the commitment before the prediction run. This file does not run or authenticate a review.","caution"));

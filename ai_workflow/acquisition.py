@@ -92,6 +92,8 @@ def reconciliation(e):
     return _env(e,"reconciliation_candidates",{"groups":r,"source_checked_groups":len(r),"operator_resolved":0})
 
 def plan(e):
+    from .acquisition_live import report as live_report
+    live=live_report(e)
     s=coverage(e)["data"]["summary"];clients=e.snapshot["profile_intelligence"]["clients"]
     companies=[]
     for c in clients:
@@ -99,13 +101,14 @@ def plan(e):
             companies.append({"company_id":c["id"],"name":c["name"],"listed_legal_entities":[x["name"] for x in c["listedEntities"]],
                               "next":"Find exact Irish legal entity and CRO registration number; then inspect filed entity-level accounts.","acquired":False})
     return _env(e,"acquisition_plan_candidate",{"source_catalog":[
-        {"id":"cro-register","title":"CRO Company Records","url":CRO_REGISTER,"resource_url":CRO_REGISTER_RESOURCE,"license":"CC BY 4.0","license_url":CC,"scope":"Company identity and registry status only; no personal addresses, ownership or financial inference.","access":"Bulk/API listed; no rows downloaded."},
-        {"id":"cro-accounts","title":"CRO Financial Statements","url":CRO_FINANCE,"resource_url":CRO_2024,"license":"CC BY 4.0","license_url":CC,"scope":"2022, 2023 and 2024 resources listed; 2024 metadata updated 2026-10-12. Verify field definitions, entity, currency, filing and fiscal period.","access":"Resource metadata checked; no account rows downloaded."},
+        {"id":"cro-register","title":"CRO Company Records","url":CRO_REGISTER,"resource_url":CRO_REGISTER_RESOURCE,"license":"CC BY 4.0","license_url":CC,"scope":"Company identity and registry status only; no personal addresses, ownership or financial inference.","access":"Public CKAN API rows acquired for selected names; see live acquisition report."},
+        {"id":"cro-accounts","title":"CRO Financial Statements","url":CRO_FINANCE,"resource_url":CRO_2024,"license":"CC BY 4.0","license_url":CC,"scope":"2022, 2023 and 2024 resources listed; 2024 metadata updated 2026-10-12. Verify field definitions, entity, currency, filing and fiscal period.","access":"Selected 2024 filing-reference rows acquired; underlying account PDFs and line items not downloaded."},
         {"id":"cso-statistics","title":"CSO statistical reuse","url":CSO_RIGHTS,"license":"CC BY 4.0","license_url":CC,"scope":"Statistical figures, subject to attribution and exceptions.","access":"Selected published figures transcribed."},
         {"id":"eurostat","title":"Eurostat statistical reuse","url":EU_RIGHTS,"license":"Reuse with attribution; exceptions apply","license_url":EU_RIGHTS,"scope":"Selected EU/Ireland statistical data, no images or third-party content.","access":"Selected published figures transcribed."}],
         "companies_missing_financials":companies,"remaining_project_gaps":s["project_fields"],"remaining_survey_missing_cells":s["survey_missing_cells"],
         "company_accounts_imported":0,"matched_project_actuals_imported":0,"candidate_records":len(rows(e)),"canonical_promoted":0,
-        "next_steps":["Obtain exact CRO registry/account extracts under documented terms; review ownership separately.","Match dated realised delivery to original project scope, units and period.","Review county infrastructure/site evidence and missing survey cells.","Independent review of every promotion candidate."],"no_network_ingestion":True})
+        "live_acquisition":live,
+        "next_steps":["Review acquired CRO registration and filing references, confirm entity scope and acquire underlying accounts only with authorisation.","Independently review Datavant cohort and other labelled delivery candidates; no exact actual spend inferred.","Review county infrastructure/site evidence and missing survey cells.","Independent review of every promotion candidate and sealed holdout labels before any canonical change."],"no_network_ingestion":True})
 
 def cro_template(e):
     return {"schema":1,"snapshot_sha256":e.snapshot_hash,"runtime_sha256":identity(),"register_resource":CRO_REGISTER_RESOURCE,"financial_resource":CRO_2024,
