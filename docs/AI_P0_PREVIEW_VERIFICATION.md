@@ -21,3 +21,5 @@ No network or source grants required for synthetic tests. Never commit actual re
 6. Verify existing dashboard and canonical 21-tool contracts remain unchanged; record actual results before merge.
 
 Independent source rights, evidence accuracy, methodology and security acceptance remain open. No remote deployment or public AI activation. No tests or package verification claimed by this document.
+
+Successor implementation: [v0.29.0-dev review and workbench](AI_PRIVATE_DEVELOPMENT_V029.md). The dedicated workflow now includes the renamed AI test modules and real ledger/profile transport checks; prior list remains historical.

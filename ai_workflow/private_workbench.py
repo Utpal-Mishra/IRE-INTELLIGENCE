@@ -1,0 +1,122 @@
+"""Generate a local, offline, source-linked research workbench (no server)."""
+import argparse
+import json
+import os
+from pathlib import Path
+from .engine import EvidenceEngine, ROOT
+from .profile_navigation import KINDS, contextual_evidence
+from .profile_views import profile, graph_neighborhood
+from .profile_comparison import coverage_summary
+from .models import forecast_benchmark, outlook_scenario
+from .release_identity import identity
+
+
+def dataset(engine):
+    entities = []
+    for node in sorted(engine.graph.nodes.values(), key=lambda n: (n["kind"], n["label"].casefold(), n["id"])):
+        if node["kind"] not in KINDS:
+            continue
+        key = node["id"]
+        result = profile(engine, key)
+        entities.append({"node": node, "profile": result["data"],
+                         "coverage": coverage_summary(result["data"]),
+                         "graph": graph_neighborhood(engine, key)["data"],
+                         "brief": contextual_evidence(engine, key, "brief")["data"]})
+    return {"snapshot_sha256": engine.snapshot_hash, "runtime_sha256": identity(),
+            "public_release": engine.snapshot["release"], "snapshot_date": engine.snapshot["snapshot"],
+            "entities": entities, "record_count": len(engine.records), "production_ready": False,
+            "benchmarks": [forecast_benchmark(engine, key) for key in ("ida_projects", "housing_completions")],
+            "scenarios": [outlook_scenario(engine, s, h) for s in ("downside", "base", "upside") for h in (3, 5, 10)]}
+
+
+PAGE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IRE-INTELLIGENCE | Private research workbench</title>
+<style>
+:root{--ink:#18232e;--muted:#52636e;--green:#006b4b;--mint:#e5f3ec;--paper:#f5f7f9;--line:#d5dfe5;--forest:#102f29}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}header{background:var(--forest);color:white;padding:22px max(5vw,16px)}header strong{font-size:21px;border-left:4px solid #45d6a0;padding-left:12px;letter-spacing:.04em}header p{margin:5px 0;color:#d4e4df}main{max-width:1450px;margin:auto;padding:24px min(4vw,36px)}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.caution{border-left:4px solid #92611e;background:#fff5e3;padding:11px 15px;margin:15px 0}.layout{display:grid;grid-template-columns:minmax(230px,285px) minmax(0,1fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:9px;padding:20px;min-width:0;margin-bottom:16px;box-shadow:0 1px 3px #162c3510}label{font-weight:650;display:block;margin:10px 0 4px}input,select,button{font:inherit;min-height:44px;border:1px solid #b9c9cf;background:white;color:var(--ink);border-radius:6px;padding:8px 11px}input,select{width:100%}button{cursor:pointer;text-align:left}button:hover,button[aria-pressed=true]{background:var(--mint);border-color:var(--green)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b67a23;outline-offset:2px}a{color:var(--green);overflow-wrap:anywhere}#results{max-height:62vh;overflow:auto;display:grid;gap:4px}#results button{width:100%;display:grid;gap:1px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.tabs button[aria-pressed=true]{background:var(--green);color:white}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.metric{border:1px solid var(--line);border-left:3px solid var(--green);border-radius:6px;padding:12px;background:#f8faf9}.metric strong{display:block;font-size:26px}.entry{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}dl{display:grid;grid-template-columns:minmax(100px,160px) 1fr;gap:4px 12px;margin:10px 0}dt{font-weight:650;color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.source{display:block;margin:5px 0}.graph{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);align-items:center;gap:24px}.hub{background:var(--forest);color:white;border-radius:8px;text-align:center;padding:15px;overflow-wrap:anywhere}.branches{display:grid;gap:8px}.branch{position:relative;border-left:2px solid #699b8c;padding-left:14px;min-width:0}.branch:before{content:"";position:absolute;left:0;top:50%;width:14px;border-top:2px solid #699b8c}.branch button,.branch span{display:block;width:100%;overflow-wrap:anywhere}.branch span{padding:8px;background:#f5f7f9;border-radius:5px}.bar{height:15px;background:#e5eeea;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#167956}.bar-row{display:grid;grid-template-columns:minmax(65px,1fr) minmax(80px,3fr) 100px;gap:10px;align-items:center;margin:8px 0}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meta{font-size:12px;overflow-wrap:anywhere;margin-top:18px}.primary{background:var(--green);color:white}.primary:hover{color:var(--green)}
+@media(max-width:750px){.layout{grid-template-columns:1fr}#results{max-height:230px}.card{padding:15px}.graph{grid-template-columns:1fr;gap:10px}.branch{margin-left:15px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:5px}.bar-row{grid-template-columns:60px 1fr 85px}}
+@media print{aside,.tabs,.filters,#print,.meta{display:none!important}.layout{display:block}.card{box-shadow:none;border:0}header{background:white;color:var(--ink)}header p{color:var(--muted)}}
+</style></head><body>
+<header><strong>IRE-INTELLIGENCE</strong><p>Private research workbench · Ireland Investment Platform</p></header>
+<main><h1>Investment intelligence explorer</h1><p class="muted" id="snapshot"></p>
+<div class="caution" role="note">Technical candidate only. Evidence is selected and independently unreviewed. Announcements are not realised outcomes; no company-level forecast, ownership inference or investment-intent claim.</div>
+<div class="layout"><aside class="card"><h2>Entity discovery</h2>
+<label for="query">Search entities</label><input id="query" type="search" placeholder="Company, project, sector or location">
+<label for="kind">Entity type</label><select id="kind"><option value="">All types</option><option value="company">Companies</option><option value="project">Investments</option><option value="sector_label">Sectors</option><option value="location_label">Locations</option></select>
+<p id="count" class="muted" aria-live="polite"></p><div id="results"></div></aside>
+<div><div class="tabs" aria-label="Research view"><button data-tab="profile" aria-pressed="true">Profile</button><button data-tab="graph" aria-pressed="false">Relationships</button><button data-tab="brief" aria-pressed="false">Evidence brief</button><button data-tab="coverage" aria-pressed="false">Research coverage</button><button data-tab="compare" aria-pressed="false">Compare coverage</button><button data-tab="outlook" aria-pressed="false">Conditional outlook</button></div>
+<section class="card" id="content" aria-live="polite"></section></div></div>
+<p class="meta" id="identity"></p></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const E=new Map(D.entities.map(e=>[e.node.id,e])); let selected=null,tab="profile";
+const kinds={company:"Company",project:"Investment",sector_label:"Sector label",location_label:"Location label",listed_entity:"Listed entity",event:"Event",participant:"Participant"};
+const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
+const pretty=v=>v===null?"Not available":typeof v==="object"?JSON.stringify(v):String(v);
+const heading=(parent,title,subtitle)=>{parent.append(el("h2",title));if(subtitle)parent.append(el("p",subtitle,"muted"))};
+function links(parent, sources){for(const s of sources){try{let u=new URL(s.url);if(u.protocol!=="https:")continue;let a=el("a",s.publisher+" — "+(s.title||s.source_id)+" ("+(s.published||"date unavailable")+")","source");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";parent.append(a,el("small",s.source_id+" · "+s.rights_status))}catch{}}}
+function fields(parent,data){let dl=el("dl");for(const [k,v] of Object.entries(data)){dl.append(el("dt",k.replaceAll("_"," ")),el("dd",pretty(v)))}parent.append(dl)}
+function record(parent,r){let n=el("article",undefined,"entry");n.append(el("h3",r.title),el("small",r.evidence_id+" · "+r.review_status),el("p",r.context));fields(n,r.data);links(n,r.sources);parent.append(n)}
+function metrics(parent,items){let n=el("div",undefined,"metrics");for(const [k,v]of items){let box=el("div",undefined,"metric");box.append(el("small",k),el("strong",v));n.append(box)}parent.append(n)}
+function select(id){if(!E.has(id))return;selected=id;tab="profile";render();drawList()}
+function drawList(){const q=$("query").value.trim().toLocaleLowerCase(),k=$("kind").value;let matches=D.entities.filter(e=>(!k||e.node.kind===k)&&(!q||(e.node.label+" "+e.node.id).toLocaleLowerCase().includes(q)));$("count").textContent=matches.length+" matches · select explicitly";$("results").replaceChildren();for(const e of matches){let b=el("button");b.type="button";b.setAttribute("aria-pressed",String(selected===e.node.id));b.append(el("strong",e.node.label),el("small",kinds[e.node.kind]));b.onclick=()=>select(e.node.id);$("results").append(b)}}
+function coverage(p){heading(p,"Research coverage","Inventory of selected evidence, not an investment ranking or an assessment of opportunity. Missing records mean not covered in this snapshot.");let subset=D.entities.filter(e=>["sector_label","location_label"].includes(e.node.kind));metrics(p,[["Companies",D.entities.filter(e=>e.node.kind==="company").length],["Investments",D.entities.filter(e=>e.node.kind==="project").length],["Sector labels",subset.filter(e=>e.node.kind==="sector_label").length],["Location labels",subset.filter(e=>e.node.kind==="location_label").length]]);for(let kind of ["sector_label","location_label"]){p.append(el("h3",kinds[kind]+"s — selected record counts"));let rows=subset.filter(e=>e.node.kind===kind);let max=Math.max(1,...rows.map(e=>e.profile.record_total));for(let e of rows){let row=el("div",undefined,"bar-row"),b=el("button",e.node.label),bar=el("div",undefined,"bar"),fill=el("i");b.onclick=()=>select(e.node.id);fill.style.width=(100*e.profile.record_total/max)+"%";bar.append(fill);row.append(b,bar,el("span",e.profile.record_total+" records"));p.append(row)}}p.append(el("p","Counts can overlap; do not aggregate into totals. Use the profiles and source links to identify evidence gaps before considering research targets.","muted"))}
+function compare(p){
+ heading(p,"Compare evidence coverage","Compare two distinct entities of the same kind. Evidence counts do not measure performance, economics or investment potential.");
+ let controls=el("div",undefined,"filters"),a=el("select"),b=el("select"),result=el("div");
+ a.setAttribute("aria-label","First entity");b.setAttribute("aria-label","Second entity");
+ function options(target,list,placeholder){target.replaceChildren();let o=el("option",placeholder);o.value="";target.append(o);for(let e of list){let o=el("option",e.node.label+" · "+kinds[e.node.kind]);o.value=e.node.id;target.append(o)}}
+ options(a,D.entities,"Select first entity");options(b,[],"Select second entity");
+ let update=()=>{result.replaceChildren();let x=E.get(a.value),y=E.get(b.value);if(!x||!y){result.append(el("p","Choose two matching entity types explicitly.","muted"));return}
+ let t=el("table");t.style.width="100%";t.style.tableLayout="fixed";t.style.overflowWrap="anywhere";
+ let head=el("tr");for(let title of ["Coverage",x.node.label,y.node.label]){let c=el("th",title);c.scope="col";head.append(c)}t.append(head);
+ for(let [label,key] of [["Selected records","record_total"],["Direct relationships","relationship_total"],["Shown project records","shown_project_records"],["Shown financial records","shown_financial_records"],["Distinct shown source URLs","shown_source_urls"]]){let tr=el("tr"),th=el("th",label);th.scope="row";tr.append(th);for(let e of [x,y]){let v=e.coverage[key];tr.append(el("td",Array.isArray(v)?v.length:v))}t.append(tr)}
+ result.append(t);if(x.coverage.truncated||y.coverage.truncated)result.append(el("p","One or both profiles are truncated; shown counts describe only the first 20 records and relationships.","caution"));
+ let shared=x.coverage.shown_source_urls.filter(u=>y.coverage.shown_source_urls.includes(u));result.append(el("h3","Shared shown sources ("+shared.length+")"),el("p","Shared URLs are not independent corroboration.","muted"));
+ let sourceMap=new Map([...x.brief.sources,...y.brief.sources].map(s=>[s.url,s]));links(result,shared.map(u=>sourceMap.get(u)).filter(Boolean));
+ for(let entity of [x,y]){let button=el("button","Open "+entity.node.label);button.onclick=()=>select(entity.node.id);result.append(button)}
+ };
+ a.onchange=()=>{let x=E.get(a.value);options(b,x?D.entities.filter(e=>e.node.kind===x.node.kind&&e.node.id!==x.node.id):[],"Select second entity");update()};b.onchange=update;controls.append(a,b);p.append(controls,result);if(selected){a.value=selected;a.onchange()}else update()
+}
+function outlook(p){heading(p,"National outlook","Illustrative planning scenarios and historical model benchmarks. Not predictions about specific companies, sectors or investment returns.");let controls=el("div",undefined,"filters"),a=el("select"),h=el("select");a.setAttribute("aria-label","Scenario");h.setAttribute("aria-label","Horizon");for(let x of ["downside","base","upside"]){let o=el("option",x);o.value=x;a.append(o)}a.value="base";for(let x of [3,5,10]){let o=el("option",x+" years");o.value=x;h.append(o)}h.value="5";controls.append(a,h);let result=el("div");p.append(controls,result);let update=()=>{let envelope=D.scenarios.find(s=>s.data.scenario===a.value&&s.data.annual.length===Number(h.value)),d=envelope.data;result.replaceChildren(el("p",envelope.caveat,"caution"));metrics(result,[["Illustrative projects",d.projects],["Client capex · 2024 €bn",d.capex_eur_bn.toFixed(1)]]);let max=Math.max(...d.annual.map(y=>y.capex_eur_bn));for(let y of d.annual){let row=el("div",undefined,"bar-row"),bar=el("div",undefined,"bar"),fill=el("i");fill.style.width=100*y.capex_eur_bn/max+"%";bar.append(fill);row.append(el("span",y.year),bar,el("span",y.capex_eur_bn.toFixed(2)+" €bn"));result.append(row)}result.append(el("h3","Scenario assumptions"));fields(result,d.assumptions);result.append(el("h3","Historical anchors and official targets"));for(let r of [...d.historical_anchors,d.official_targets]){let n=el("div",undefined,"entry");fields(n,r);if(r.source)links(n,[{url:r.source,publisher:"Original source",title:r.label||"Reference",source_id:"stored scenario anchor",rights_status:"Review pending"}]);result.append(n)}};a.onchange=h.onchange=update;update();p.append(el("h2","Historical model evaluation"));for(let b of D.benchmarks){let d=b.data,n=el("article",undefined,"entry");n.append(el("h3",d.series_id.replaceAll("_"," ")),el("p",b.caveat));let e=d.evaluation;n.append(el("p",e.notes||""));for(let r of e.results||[]){n.append(el("p",r.name+" · MAE "+Number(r.mae).toFixed(2)+(r.holdout?" · 2025 holdout error "+Number(r.holdout.error).toFixed(2):"")))}let details=el("details");details.append(el("summary","Source-linked observations and evaluation"),el("pre",JSON.stringify(d,null,2)));details.lastChild.style.whiteSpace="pre-wrap";details.lastChild.style.overflowWrap="anywhere";n.append(details);p.append(n)}}
+function render(){for(let b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",String(b.dataset.tab===tab));let p=$("content");p.replaceChildren();if(tab==="coverage"){coverage(p);return}if(tab==="compare"){compare(p);return}if(tab==="outlook"){outlook(p);return}if(!selected){heading(p,"Select an entity","Search or filter the evidence inventory, then choose an exact entity to inspect its profile, relationships and evidence brief.");return}let e=E.get(selected),d=e.profile;heading(p,e.node.label,kinds[e.node.kind]+" · "+selected);if(d.truncated)p.append(el("p","View limited to the first 20 records and relationships; totals below reflect the selected evidence inventory.","caution"));if(tab==="profile"||tab==="brief"){metrics(p,[["Selected records",d.record_total],["Direct relationships",d.relationship_total],["Shown records",d.records.length]]);if(tab==="brief"){p.append(el("p","Contextual evidence packet — original records and sources, not generated claims. Print to PDF using your browser; the evidence is not approved for publication.","caution"));let b=el("button","Print evidence brief","primary");b.id="print";b.onclick=()=>window.print();p.append(b);p.append(el("h3","Source register"));links(p,e.brief.sources)}for(let r of d.records)record(p,r);if(!d.records.length)p.append(el("p","No matching selected records. This does not establish that no investments exist."));return}heading(p,"One-hop relationship graph",e.graph.edges.length+" of "+e.graph.total_edges+" direct edges. No transitive inference.");let graph=el("div",undefined,"graph"),hub=el("div",e.node.label,"hub"),branches=el("div",undefined,"branches");let nodes=new Map(e.graph.nodes.map(n=>[n.id,n]));for(let x of e.graph.edges){let id=x.subject===selected?x.object:x.subject,n=nodes.get(id),branch=el("div",undefined,"branch");branch.append(el("small",(x.subject===selected?"→ ":"← ")+x.predicate.replaceAll("_"," ")));let target=el(E.has(id)?"button":"span",n.label);if(E.has(id))target.onclick=()=>select(id);branch.append(target);branches.append(branch)}graph.append(hub,branches);p.append(graph);for(let x of e.graph.edges){let n=el("article",undefined,"entry");n.append(el("h3",nodes.get(x.subject).label+" → "+x.predicate.replaceAll("_"," ")+" → "+nodes.get(x.object).label),el("small",x.id));fields(n,x.evidence);links(n,x.sources);p.append(n)}}
+$("snapshot").textContent="Snapshot "+D.snapshot_date+" · "+D.record_count+" canonical technical-candidate records · public baseline "+D.public_release;
+$("identity").textContent="Snapshot SHA-256: "+D.snapshot_sha256+" | Runtime SHA-256: "+D.runtime_sha256;
+$("query").oninput=drawList;$("kind").onchange=drawList;for(let b of document.querySelectorAll("[data-tab]"))b.onclick=()=>{tab=b.dataset.tab;render()};drawList();render();
+</script></body></html>"""
+
+
+def render(engine):
+    encoded = json.dumps(dataset(engine), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return PAGE.replace("__DATA__", encoded, 1)
+
+
+def generate(output):
+    output = Path(output).expanduser().absolute()
+    parent = output.parent.resolve(strict=True)
+    if ROOT.resolve() in (parent, *parent.parents):
+        raise ValueError("Output must be outside the repository or installed runtime")
+    if parent.stat().st_mode & 0o077:
+        raise ValueError("Output directory must be private (0700)")
+    engine = EvidenceEngine()
+    try:
+        page = render(engine)
+    finally:
+        engine.close()
+    with os.fdopen(os.open(parent / output.name, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600), "w", encoding="utf-8") as f:
+        f.write(page)
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    print(generate(parser.parse_args().output))
+
+
+if __name__ == "__main__":
+    main()

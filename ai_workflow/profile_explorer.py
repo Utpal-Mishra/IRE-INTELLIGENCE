@@ -8,7 +8,7 @@ def main():
     engine = EvidenceEngine()
     selected = None
     try:
-        print("Private intelligence explorer. Commands: search QUERY, select ID, profile, relationships, sources, quit")
+        print("Private intelligence explorer. Commands: search QUERY, select ID, profile, relationships, sources, brief, quit")
         while True:
             try:
                 line = input("ire> ").strip()
@@ -26,7 +26,7 @@ def main():
                     result = contextual_evidence(engine, value, "profile")
                     if result["status"] == "profile_candidate":
                         selected = result["data"]["entity"]["id"]
-                elif command in {"profile", "relationships", "sources"} and selected:
+                elif command in {"profile", "relationships", "sources", "brief"} and selected:
                     result = contextual_evidence(engine, selected, command)
                 else:
                     print("Select an exact entity first or use search.")

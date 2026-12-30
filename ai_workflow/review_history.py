@@ -6,6 +6,8 @@ import json
 from .ingestion_store import _identifier
 from .ingestion_sources import digest
 
+MAX_REVIEW_CHAIN = 200
+
 
 def review_chain(store, revision):
     """Return redacted disposition history for an active, current revision.
@@ -18,8 +20,10 @@ def review_chain(store, revision):
         return store._envelope("insufficient_evidence", [])
     rows = store.db.execute(
         "SELECT review_id, previous_review_id, payload, reviewed_at "
-        "FROM reviews WHERE revision=? ORDER BY seq", (revision,)
+        "FROM reviews WHERE revision=? ORDER BY seq LIMIT ?", (revision, MAX_REVIEW_CHAIN + 1)
     ).fetchall()
+    if len(rows) > MAX_REVIEW_CHAIN:
+        raise ValueError("Review chain exceeds inspection bound; manual audit required")
     previous = None
     history = []
     for row in rows:

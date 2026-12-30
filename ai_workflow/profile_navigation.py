@@ -31,13 +31,23 @@ def contextual_evidence(engine, identifier, action, limit=20):
         return profile(engine, identifier, limit)
     if action == "relationships":
         return graph_neighborhood(engine, identifier, limit)
-    if action == "sources":
+    if action in {"sources", "brief"}:
         result = profile(engine, identifier, limit)
         if result["status"] != "profile_candidate":
             return result
         data = result["data"]
         sources = {s["source_id"]: s for row in data["records"] + data["relationships"]
                    for s in row["sources"]}
+        if action == "brief":
+            return engine.envelope("contextual_brief_candidate", {
+                "entity": data["entity"], "records": data["records"],
+                "record_total": data["record_total"],
+                "relationship_total": data["relationship_total"],
+                "sources": [sources[k] for k in sorted(sources)],
+                "truncated": data["truncated"], "claims": [],
+                "validated_forecast": None, "investment_intent": None,
+                "production_ready": False,
+            }, result["caveat"])
         return engine.envelope("contextual_source_candidates", {
             "entity": data["entity"], "sources": [sources[k] for k in sorted(sources)],
             "profile_truncated": data["truncated"], "claims": []})

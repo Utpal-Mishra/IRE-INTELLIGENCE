@@ -62,3 +62,10 @@ class ReviewHistoryTests(unittest.TestCase):
         self.store.latest = "b" * 64
         with self.assertRaises(ValueError):
             review_chain(self.store, self.store.revision)
+
+    def test_chain_bound_fails_closed(self):
+        from ai_workflow.review_history import MAX_REVIEW_CHAIN
+        for _ in range(MAX_REVIEW_CHAIN + 1):
+            self.store.append("reject")
+        with self.assertRaisesRegex(ValueError, "inspection bound"):
+            review_chain(self.store, self.store.revision)

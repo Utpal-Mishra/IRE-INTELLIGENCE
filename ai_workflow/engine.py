@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SNAPSHOT = ROOT / "api/v1/observations.json"
-VERSION = "0.28.0-dev"
+VERSION = "0.30.0-dev"
 STOP = set("a an and are as at be by can could do does for from give how i in is it me of on or please show tell that the this to was were what when where which who will with would ireland irish latest current explain about".split())
 LIMIT = "Local technical candidate; source-specific rights and independent methodology review remain open. No external documents or private records indexed."
 

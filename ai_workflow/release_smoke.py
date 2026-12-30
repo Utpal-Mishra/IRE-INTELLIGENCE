@@ -154,6 +154,34 @@ def _ingestion_smoke(root, expected):
     return {"status":"passed","checks":report["total"],"runtime_sha256":report["runtime_sha256"],
             "snapshot_sha256":report["snapshot_sha256"],"live_feed_requests":0}
 
+def _profile_smoke(root, expected):
+    env = {**os.environ}
+    env.pop("PYTHONPATH", None)
+    env.pop("IRE_MCP_TOKEN", None)
+    result = subprocess.run([sys.executable, "-m", "ai_workflow.profile_eval"],
+                            cwd=root, env=env, capture_output=True, timeout=90, check=True)
+    report = json.loads(result.stdout)
+    require(report["passed"] == report["total"] == 13, "Installed profile MCP parity failed")
+    require(report["snapshot_sha256"] == expected["snapshot_sha256"]
+            and report["runtime_sha256"] == expected["runtime_sha256"], "Profile identity mismatch")
+    with tempfile.TemporaryDirectory(prefix="ire-private-workbench-") as directory:
+        page = Path(directory) / "workbench.html"
+        subprocess.run([sys.executable, "-m", "ai_workflow.private_workbench", "--output", str(page)],
+                       cwd=root, env=env, capture_output=True, timeout=60, check=True)
+        require(page.is_file() and page.stat().st_mode & 0o777 == 0o600, "Private workbench permissions")
+        require(expected["snapshot_sha256"] in page.read_text(), "Workbench snapshot mismatch")
+    session = subprocess.run([sys.executable, "-m", "ai_workflow.profile_research",
+                              "select company:analog-devices", "brief", "sources", "predict", "brief"],
+                             cwd=root, env=env, capture_output=True, timeout=120, check=True)
+    turns = json.loads(session.stdout)
+    require([t["status"] for t in turns] == ["profile_candidate", "contextual_brief_candidate",
+            "contextual_source_candidates", "clarification_required", "clarification_required"],
+            "Installed contextual research mismatch")
+    require(all(t["research_trace"]["runtime_sha256"] == expected["runtime_sha256"]
+                and t["research_trace"]["snapshot_parity"] for t in turns[:3]), "Research transport mismatch")
+    return report | {"offline_workbench_generated": True, "contextual_research_turns": len(turns)}
+
+
 def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline_legacy=False):
     with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
         work=Path(work);local=work/"local"
@@ -171,6 +199,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         orchestration=_orchestration_smoke(path(),current)
         assistant=_assistant_smoke(path(),current)
         ingestion=_ingestion_smoke(path(),current)
+        profiles=_profile_smoke(path(),current)
         rollback(local)
         require(path().name==baseline_commit,"Rollback pointer not restored")
         restored=_process_smoke(path(),base,legacy=baseline_legacy)
@@ -178,7 +207,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
                 "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
                 "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
-                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion}
+                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion,"profiles":profiles}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
