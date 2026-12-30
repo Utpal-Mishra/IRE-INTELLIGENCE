@@ -80,7 +80,8 @@ def score_labels(engine,document):
     cases=document.get("cases")
     if not isinstance(cases,list) or not 1<=len(cases)<=500:
         raise ValueError("Expected 1–500 independently labelled cases")
-    developer={normal(query) for _,query,_,_ in CASES}
+    from .precision_benchmark import developer_queries
+    developer={normal(query) for query in developer_queries()}
     seen=set(); validated=[]
     for row in cases:
         if not isinstance(row,dict) or set(row)!={"query","collection","relevant_ids"}:

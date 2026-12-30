@@ -159,3 +159,7 @@ Explicit research mandates, source-linked dependency-ordered due diligence, read
 ### Private v0.39–v0.40 monitoring and beta operations
 
 Evidence-maintenance queues and explicit local snapshot comparison, read-only monitoring MCP, structured local issue and incident rehearsal with deny-by-default role labels. Actual participant authorization and persistent hosting remain withheld. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V039_V040.md).
+
+### Private v0.41–v0.42 measured intelligence quality
+
+Scope-aware hybrid retrieval, paired developer benchmark, evidence coverage and source portfolio review, unresolved conflict queue and real-MCP decision-task evaluation with independent operator handoff. No external source acquisition or participant access. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V041_V042.md).

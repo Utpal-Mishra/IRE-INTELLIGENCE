@@ -42,7 +42,8 @@ def validate(e,doc):
     if not isinstance(cases,list) or not 25<=len(cases)<=60:
         raise ValueError("Expected 25–60 labelled cases")
     developer={normal(c["question"]) for c in fixtures(e)}
-    developer.update(normal(c[1]) for c in RETRIEVAL_CASES)
+    from .precision_benchmark import developer_queries
+    developer.update(normal(q) for q in developer_queries())
     developer.update(normal(c[1]) for c in ORCHESTRATION_CASES)
     developer.update(normal(t[0]) for _,turns in ASSISTANT_CASES for t in turns)
     seen=set()

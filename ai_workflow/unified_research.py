@@ -9,7 +9,7 @@ from contextlib import AsyncExitStack
 import json
 import sys
 from .engine import EvidenceEngine, check_text
-from . import analytics, models, investment_intelligence as investment, opportunity_intelligence as opportunity, targeting, monitoring
+from . import analytics, models, investment_intelligence as investment, opportunity_intelligence as opportunity, targeting, monitoring, intelligence_quality as iq
 from .profile_views import profile
 from .orchestration import canonical, digest, same
 from .release_identity import identity
@@ -27,6 +27,7 @@ INVENTORIES={
  "investment":("ai_workflow.intelligence_mcp",{"discover_investment_research","get_corporate_financial_intelligence","get_investment_delivery","get_regional_intelligence","get_sector_intelligence"}),
  "targeting":("ai_workflow.targeting_mcp",{"discover_targeting_research","get_targeting_research_queue","get_due_diligence_plan"}),
  "monitoring":("ai_workflow.monitoring_mcp",{"discover_monitoring","get_monitoring_queue","get_monitoring_item"}),
+ "quality":("ai_workflow.quality_mcp",{"get_intelligence_coverage","get_source_review_portfolio","get_evidence_conflict_queue","explain_retrieval"}),
  "opportunity":("ai_workflow.opportunity_mcp",{"discover_opportunity_research","get_opportunity_dossier","compare_conditional_pathways","get_retrospective_holdout"}),
 }
 # All argument keys explicit. No arbitrary MCP invocation accepted.
@@ -43,6 +44,10 @@ ROUTES={
  "due_diligence":("targeting","get_due_diligence_plan",targeting.action_plan,{"name","mandate"},{"targeting_research_only"}),
  "monitor_queue":("monitoring","get_monitoring_queue",monitoring.queue,{"as_of","category"},{"monitor_queue_candidate"}),
  "monitor_item":("monitoring","get_monitoring_item",monitoring.item,{"as_of","alert_id"},{"monitor_item_candidate"}),
+ "coverage_review":("quality","get_intelligence_coverage",iq.coverage,set(),{"coverage_intelligence_candidate"}),
+ "source_portfolio":("quality","get_source_review_portfolio",iq.source_portfolio,set(),{"source_portfolio_candidate"}),
+ "conflict_queue":("quality","get_evidence_conflict_queue",iq.conflicts,set(),{"conflict_review_candidate"}),
+ "retrieval_explanation":("quality","explain_retrieval",iq.explain,{"query","collection"},{"retrieval_explanation_candidate"}),
  "pathways":("opportunity","compare_conditional_pathways",opportunity.pathways,{"horizon","project_shock_pct","capex_shock_pct"},{"conditional_only"}),
  "holdout":("opportunity","get_retrospective_holdout",opportunity.holdout,{"series_id"},{"retrospective_holdout_only"}),
  "outlook":("canonical","run_outlook_scenario",models.outlook_scenario,{"scenario","horizon"},{"conditional_only"}),

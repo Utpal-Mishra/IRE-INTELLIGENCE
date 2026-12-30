@@ -213,7 +213,9 @@ def _assurance_smoke(root, expected):
     require(review["runtime_sha256"]==expected["runtime_sha256"] and review["snapshot_sha256"]==expected["snapshot_sha256"] and review["recorded_approvals"]==0 and review["participant_access_enabled"] is False,"Installed beta review gate failed")
     m=run("ai_workflow.monitoring_eval")
     require(m["passed"]==m["total"] and m["runtime_sha256"]==expected["runtime_sha256"] and m["snapshot_sha256"]==expected["snapshot_sha256"] and m["participant_access_enabled"] is False and m["production_ready"] is False,"Installed monitoring and operations assurance failed")
-    return {"monitoring_operations":m,"controlled_beta":b,"beta_review":review,"unified_research":u,"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
+    d=run("ai_workflow.decision_evaluation",("evaluate",))
+    require(d["passed"]==d["total"] and d["task_passed"]==d["task_total"] and d["runtime_sha256"]==expected["runtime_sha256"] and d["snapshot_sha256"]==expected["snapshot_sha256"] and d["participant_access_enabled"] is False,"Installed decision support assurance failed")
+    return {"decision_evaluation":d,"monitoring_operations":m,"controlled_beta":b,"beta_review":review,"unified_research":u,"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
             "reconciled_records":q["data"]["reconciled_lineage_records"],
             "answer_evaluation":{k:{field:r[k][field],"total":r[k]["total"]} for k,field in (
                 ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))}}
