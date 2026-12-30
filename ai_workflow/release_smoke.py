@@ -204,7 +204,10 @@ def _assurance_smoke(root, expected):
     i=run("ai_workflow.intelligence_eval")
     require(i["passed"]==i["total"] and i["runtime_sha256"]==expected["runtime_sha256"]
             and i["snapshot_sha256"]==expected["snapshot_sha256"],"Installed intelligence parity failed")
-    return {"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
+    u=run("ai_workflow.unified_eval")
+    require(u["passed"]==u["total"] and u["runtime_sha256"]==expected["runtime_sha256"]
+            and u["snapshot_sha256"]==expected["snapshot_sha256"],"Installed unified research parity failed")
+    return {"unified_research":u,"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
             "reconciled_records":q["data"]["reconciled_lineage_records"],
             "answer_evaluation":{k:{field:r[k][field],"total":r[k]["total"]} for k,field in (
                 ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))}}

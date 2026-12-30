@@ -144,3 +144,10 @@ series, matched-cohort delivery tracking, county/region infrastructure research,
 and survey-specific sector views. Run `python -m ai_workflow.intelligence_eval`
 for local MCP parity and see [the stage notes](docs/AI_PRIVATE_DEVELOPMENT_V033_V034.md).
 The public dashboard and evidence snapshot remain unchanged.
+
+### Private v0.35–v0.36 opportunity and unified research
+
+The next private candidate introduces selected opportunity dossiers, separate
+conditional project/capex sensitivities, retrospective holdout checks and an explicit
+multi-MCP research packet. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V035_V036.md).
+Run `python -m ai_workflow.unified_eval` for actual local tool verification.

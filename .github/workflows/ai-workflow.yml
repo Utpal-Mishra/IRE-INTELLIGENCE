@@ -78,6 +78,7 @@ jobs:
       - run: python -m ai_workflow.ingestion_eval > ingestion-evaluation.json
       - run: python -m ai_workflow.profile_eval > profile-evaluation.json
       - run: python -m ai_workflow.evidence_quality > evidence-quality.json
+      - run: python -m ai_workflow.unified_eval > unified-research-evaluation.json
       - run: python -m ai_workflow.intelligence_eval > investment-intelligence-evaluation.json
       - run: python -m ai_workflow.answer_eval > answer-evaluation.json
       - run: python -m ai_workflow.answer_review template > independent-answer-template.json
@@ -98,6 +99,7 @@ jobs:
             ingestion-evaluation.json
             profile-evaluation.json
             evidence-quality.json
+            unified-research-evaluation.json
             investment-intelligence-evaluation.json
             answer-evaluation.json
             independent-answer-template.json
