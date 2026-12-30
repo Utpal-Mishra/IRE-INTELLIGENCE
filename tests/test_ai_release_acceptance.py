@@ -54,7 +54,7 @@ class ReleaseAcceptanceTests(unittest.TestCase):
         self.assertFalse(r["production_ready"])
         self.assertEqual(r["sections"]["source_rights"]["total"],157)
         self.assertEqual(r["sections"]["comparisons"]["total"],17)
-        self.assertEqual(r["sections"]["methodology"]["total"],4)
+        self.assertEqual(r["sections"]["methodology"]["total"],6)
         self.assertEqual(r["sections"]["source_rights"]["recorded_approvals"],0)
         p["source_rights"][0]["decision"]="approved"
         self.assertEqual(evaluate_reviews(self.engine,p)["sections"]["source_rights"]["recorded_approvals"],0)

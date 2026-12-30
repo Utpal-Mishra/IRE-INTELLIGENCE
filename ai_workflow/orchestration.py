@@ -143,8 +143,9 @@ def expected_result(engine, tool, args):
 
 
 def empty_result(engine, runtime_hash, route, trace, status, reason):
+    from .answer_assurance import no_claims_assurance
     return engine.envelope(status, {
-        "orchestration_version": ORCHESTRATION_VERSION, "runtime_sha256": runtime_hash,
+        "assurance":no_claims_assurance(), "orchestration_version": ORCHESTRATION_VERSION, "runtime_sha256": runtime_hash,
         "route": route, "reason": reason, "claims": [], "citations": [],
         "candidates": [], "trace": list(trace), "tool_calls": len(trace),
         "answer": {
@@ -317,12 +318,15 @@ async def execute(engine, plan: Plan, call, *, transport="MCP stdio"):
             raise VerificationError("Runtime changed during execution")
         # Render only canonical typed claims, never user/model-authored prose.
         status = "retrieved_candidates" if candidates else "conditional_comparison" if plan.route=="comparison" else "grounded"
-        return engine.envelope(status,{"orchestration_version":ORCHESTRATION_VERSION,
+        response=engine.envelope(status,{"orchestration_version":ORCHESTRATION_VERSION,
             "runtime_sha256":runtime_hash,"route":plan.route,"reason":None,
             "claims":claims,"citations":citations,"candidates":candidates,"trace":trace,
             "tool_calls":len(trace),"distinct_source_urls":len({c["url"] for c in citations}),
             "answer":"Related evidence candidates only; not a verified answer." if candidates else "\n".join(render_claim(c) for c in claims),
             "production_ready":False,"independent_review":"pending"})
+        from .answer_assurance import verify_answer
+        response["data"]["assurance"]=verify_answer(engine,plan,response)
+        return response
     except Exception:
         # Never echo exception content, arbitrary tool text, or partial claims.
         return empty_result(engine,runtime_hash,plan.route,trace,"verification_failed","verification_failed")

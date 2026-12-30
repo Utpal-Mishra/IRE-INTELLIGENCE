@@ -136,3 +136,34 @@ A local, read-only workflow now indexes selected existing dashboard records with
 
 ### Curated evidence relationships (v0.24.0-dev)
 Read-only exact entity resolution and one-hop relationship traversal over published project, listed-entity, milestone and partnership records. Eight MCP tools including two graph tools; unresolved legacy references remain candidates. Public dashboard stays v0.22.0; no hosted AI service or public copilot. See [relationship implementation and gates](docs/AI_RELATIONSHIPS_V024.md).
+
+### Private v0.33–v0.34 investment research
+
+The combined private development candidate adds source-linked corporate financial
+series, matched-cohort delivery tracking, county/region infrastructure research,
+and survey-specific sector views. Run `python -m ai_workflow.intelligence_eval`
+for local MCP parity and see [the stage notes](docs/AI_PRIVATE_DEVELOPMENT_V033_V034.md).
+The public dashboard and evidence snapshot remain unchanged.
+
+### Private v0.35–v0.36 opportunity and unified research
+
+The next private candidate introduces selected opportunity dossiers, separate
+conditional project/capex sensitivities, retrospective holdout checks and an explicit
+multi-MCP research packet. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V035_V036.md).
+Run `python -m ai_workflow.unified_eval` for actual local tool verification.
+
+### Private v0.37–v0.38 actionable research and controlled beta
+
+Explicit research mandates, source-linked dependency-ordered due diligence, read-only targeting MCP routes, and local controlled-beta rehearsal with independent human gates. Participant access and production promotion remain disabled. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V037_V038.md).
+
+### Private v0.39–v0.40 monitoring and beta operations
+
+Evidence-maintenance queues and explicit local snapshot comparison, read-only monitoring MCP, structured local issue and incident rehearsal with deny-by-default role labels. Actual participant authorization and persistent hosting remain withheld. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V039_V040.md).
+
+### Private v0.41–v0.42 measured intelligence quality
+
+Scope-aware hybrid retrieval, paired developer benchmark, evidence coverage and source portfolio review, unresolved conflict queue and real-MCP decision-task evaluation with independent operator handoff. No external source acquisition or participant access. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V041_V042.md).
+
+### Private v0.43–v0.44 source-checked evidence and independent holdout
+
+Selected published statistics form a separate candidate layer with attribution, explicit vintages and no canonical promotion. CRO open-data resource metadata and normalized local extract validation address financial evidence gaps; no company account rows imported. Two-phase independent-label commitment, question-only prediction and replay-verified scoring support an external reviewer without granting participant access. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V043_V044.md).

@@ -151,10 +151,13 @@ async def execute_model(engine,plan,call,*,transport="MCP stdio"):
         if not same(start,end) or identity()!=runtime_hash:
             raise VerificationError("Runtime changed during execution")
         selected=summary(plan.route,step.args,data)
-        return engine.envelope(status,{"runtime_sha256":runtime_hash,"route":plan.route,
+        response=engine.envelope(status,{"runtime_sha256":runtime_hash,"route":plan.route,
             "reason":None,"claims":[],"citations":[],"candidates":[],"trace":trace,"tool_calls":len(trace),
             "analytical_summary":selected,"model_data":data,"model_references":refs,
             "distinct_source_urls":len(refs),"answer":payload["caveat"],
             "production_ready":False,"independent_review":"pending"})
+        from .answer_assurance import verify_model
+        response["data"]["assurance"]=verify_model(engine,plan,response)
+        return response
     except Exception:
         return empty_result(engine,runtime_hash,plan.route,trace,"verification_failed","verification_failed")

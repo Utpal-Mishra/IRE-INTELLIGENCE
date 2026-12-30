@@ -154,6 +154,74 @@ def _ingestion_smoke(root, expected):
     return {"status":"passed","checks":report["total"],"runtime_sha256":report["runtime_sha256"],
             "snapshot_sha256":report["snapshot_sha256"],"live_feed_requests":0}
 
+def _profile_smoke(root, expected):
+    env = {**os.environ}
+    env.pop("PYTHONPATH", None)
+    env.pop("IRE_MCP_TOKEN", None)
+    result = subprocess.run([sys.executable, "-m", "ai_workflow.profile_eval"],
+                            cwd=root, env=env, capture_output=True, timeout=90, check=True)
+    report = json.loads(result.stdout)
+    require(report["passed"] == report["total"] == 13, "Installed profile MCP parity failed")
+    require(report["snapshot_sha256"] == expected["snapshot_sha256"]
+            and report["runtime_sha256"] == expected["runtime_sha256"], "Profile identity mismatch")
+    with tempfile.TemporaryDirectory(prefix="ire-private-workbench-") as directory:
+        page = Path(directory) / "workbench.html"
+        subprocess.run([sys.executable, "-m", "ai_workflow.private_workbench", "--output", str(page)],
+                       cwd=root, env=env, capture_output=True, timeout=60, check=True)
+        require(page.is_file() and page.stat().st_mode & 0o777 == 0o600, "Private workbench permissions")
+        require(expected["snapshot_sha256"] in page.read_text(), "Workbench snapshot mismatch")
+    session = subprocess.run([sys.executable, "-m", "ai_workflow.profile_research",
+                              "select company:analog-devices", "brief", "sources", "predict", "brief"],
+                             cwd=root, env=env, capture_output=True, timeout=120, check=True)
+    turns = json.loads(session.stdout)
+    require([t["status"] for t in turns] == ["profile_candidate", "contextual_brief_candidate",
+            "contextual_source_candidates", "clarification_required", "clarification_required"],
+            "Installed contextual research mismatch")
+    require(all(t["research_trace"]["runtime_sha256"] == expected["runtime_sha256"]
+                and t["research_trace"]["snapshot_parity"] for t in turns[:3]), "Research transport mismatch")
+    return report | {"offline_workbench_generated": True, "contextual_research_turns": len(turns)}
+
+
+def _assurance_smoke(root, expected):
+    env={**os.environ}
+    env.pop("PYTHONPATH",None)
+    env.pop("IRE_MCP_TOKEN",None)
+    def run(module,args=()):
+        p=subprocess.run([sys.executable,"-m",module,*args],cwd=root,env=env,
+                         capture_output=True,timeout=120,check=True)
+        return json.loads(p.stdout)
+    q=run("ai_workflow.evidence_quality")
+    require(q["status"]=="reconciled_review_required" and q["data"]["issue_counts"]["blocking"]==0,
+            "Installed evidence reconciliation failed")
+    require(q["data"]["runtime_sha256"]==expected["runtime_sha256"]
+            and q["snapshot_sha256"]==expected["snapshot_sha256"],"Installed quality identity mismatch")
+    r=run("ai_workflow.answer_eval",("--smoke",))
+    require(r["runtime_sha256"]==expected["runtime_sha256"] and r["snapshot_sha256"]==expected["snapshot_sha256"],
+            "Installed answer evaluation identity mismatch")
+    require(all(r[k][field]==r[k]["total"] for k,field in (
+        ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))),
+        "Installed answer assurance checks failed")
+    i=run("ai_workflow.intelligence_eval")
+    require(i["passed"]==i["total"] and i["runtime_sha256"]==expected["runtime_sha256"]
+            and i["snapshot_sha256"]==expected["snapshot_sha256"],"Installed intelligence parity failed")
+    u=run("ai_workflow.unified_eval")
+    require(u["passed"]==u["total"] and u["runtime_sha256"]==expected["runtime_sha256"]
+            and u["snapshot_sha256"]==expected["snapshot_sha256"],"Installed unified research parity failed")
+    b=run("ai_workflow.beta_eval")
+    require(b["passed"]==b["total"] and b["runtime_sha256"]==expected["runtime_sha256"] and b["snapshot_sha256"]==expected["snapshot_sha256"] and b["participant_access_enabled"] is False and b["production_ready"] is False,"Installed controlled-beta assurance failed")
+    review=run("ai_workflow.beta_control",("status",))
+    require(review["runtime_sha256"]==expected["runtime_sha256"] and review["snapshot_sha256"]==expected["snapshot_sha256"] and review["recorded_approvals"]==0 and review["participant_access_enabled"] is False,"Installed beta review gate failed")
+    m=run("ai_workflow.monitoring_eval")
+    require(m["passed"]==m["total"] and m["runtime_sha256"]==expected["runtime_sha256"] and m["snapshot_sha256"]==expected["snapshot_sha256"] and m["participant_access_enabled"] is False and m["production_ready"] is False,"Installed monitoring and operations assurance failed")
+    d=run("ai_workflow.decision_evaluation",("evaluate",))
+    require(d["passed"]==d["total"] and d["task_passed"]==d["task_total"] and d["runtime_sha256"]==expected["runtime_sha256"] and d["snapshot_sha256"]==expected["snapshot_sha256"] and d["participant_access_enabled"] is False,"Installed decision support assurance failed")
+    acq=run("ai_workflow.acquisition_eval")
+    require(acq["passed"]==acq["total"] and acq["runtime_sha256"]==expected["runtime_sha256"] and acq["snapshot_sha256"]==expected["snapshot_sha256"] and acq["independent_cases_scored"]==0 and acq["participant_access_enabled"] is False,"Installed candidate acquisition/holdout assurance failed")
+    return {"acquisition_evaluation":acq,"decision_evaluation":d,"monitoring_operations":m,"controlled_beta":b,"beta_review":review,"unified_research":u,"intelligence":i,"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
+            "reconciled_records":q["data"]["reconciled_lineage_records"],
+            "answer_evaluation":{k:{field:r[k][field],"total":r[k]["total"]} for k,field in (
+                ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))}}
+
 def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline_legacy=False):
     with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
         work=Path(work);local=work/"local"
@@ -171,6 +239,8 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         orchestration=_orchestration_smoke(path(),current)
         assistant=_assistant_smoke(path(),current)
         ingestion=_ingestion_smoke(path(),current)
+        profiles=_profile_smoke(path(),current)
+        assurance=_assurance_smoke(path(),current)
         rollback(local)
         require(path().name==baseline_commit,"Rollback pointer not restored")
         restored=_process_smoke(path(),base,legacy=baseline_legacy)
@@ -178,7 +248,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
                 "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
                 "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
-                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion}
+                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion,"profiles":profiles,"assurance":assurance}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

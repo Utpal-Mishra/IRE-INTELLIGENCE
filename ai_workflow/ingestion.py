@@ -54,9 +54,19 @@ def main():
     p.add_argument("--limit", type=int, default=20)
     p = sub.add_parser("queue")
     p.add_argument("--limit", type=int, default=20)
+    p = sub.add_parser("triage")
+    p.add_argument("--state", default="pending")
+    p.add_argument("--limit", type=int, default=20)
+    p.add_argument("--offset", type=int, default=0)
+    p = sub.add_parser("inspect-review")
+    p.add_argument("revision")
     p = sub.add_parser("get")
     p.add_argument("revision")
     p = sub.add_parser("history")
+    p.add_argument("revision")
+    p = sub.add_parser("handoff-preview")
+    p.add_argument("revision")
+    p = sub.add_parser("review-history")
     p.add_argument("revision")
     p = sub.add_parser("event")
     p.add_argument("event_key")
@@ -93,10 +103,22 @@ def main():
                 result = db.search(a.query, a.limit)
             elif a.action == "queue":
                 result = db.queue(a.limit)
+            elif a.action == "triage":
+                from .review_centre import triage
+                result = triage(db, a.state, a.limit, a.offset)
+            elif a.action == "inspect-review":
+                from .review_centre import inspect_review
+                result = inspect_review(db, a.revision)
             elif a.action == "get":
                 result = db.get(a.revision)
             elif a.action == "history":
                 result = db.history(a.revision)
+            elif a.action == "handoff-preview":
+                from .handoff_preview import handoff_preview
+                result = handoff_preview(db, a.revision)
+            elif a.action == "review-history":
+                from .review_history import review_chain
+                result = review_chain(db, a.revision)
             else:
                 result = db.event(a.event_key)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))

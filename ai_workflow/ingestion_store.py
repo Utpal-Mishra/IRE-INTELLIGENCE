@@ -237,6 +237,9 @@ class CandidateStore:
             row = next((r for r in self._current() if r["revision"] == revision), None)
             if row is None:
                 raise ValueError("Revision is stale, unapproved or missing")
+            from .review_history import MAX_REVIEW_CHAIN
+            if self.db.execute("SELECT COUNT(*) FROM reviews WHERE revision=?", (revision,)).fetchone()[0] >= MAX_REVIEW_CHAIN:
+                raise ValueError("Review chain limit reached; manual audit required")
             current = self._review(revision)
             if previous_review_id != (current["review_id"] if current else None):
                 raise ValueError("Review changed; explicit current review ID required to supersede")
