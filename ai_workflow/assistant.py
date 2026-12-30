@@ -181,7 +181,8 @@ def response_notice(engine,runtime,reason):
         "runtime_changed":"Runtime or snapshot identity changed. Start a new verified session.",
     }
     status="context_cleared" if reason=="reset" else "verification_failed" if reason=="runtime_changed" else "clarification_required"
-    return engine.envelope(status,{"runtime_sha256":runtime,"route":"assistant_notice","reason":reason,
+    from .answer_assurance import no_claims_assurance
+    return engine.envelope(status,{"assurance":no_claims_assurance(),"runtime_sha256":runtime,"route":"assistant_notice","reason":reason,
         "claims":[],"citations":[],"candidates":[],"trace":[],"tool_calls":0,"answer":messages[reason],
         "production_ready":False,"independent_review":"pending"})
 
@@ -254,6 +255,8 @@ class AssistantSession:
                 d.pop("model_data",None)
                 d.pop("analytical_summary",None)
                 d["answer"]="Recorded source references for the previous verified request. No source rights or live-source verification is implied."
+                from .answer_assurance import no_claims_assurance
+                d["assurance"]=no_claims_assurance("source_references_only", d["distinct_source_urls"])
             elif result["status"]=="grounded" and plan.route=="exact_indicator" and len(d["claims"])==1:
                 claim=d["claims"][0]
                 eid=claim["evidence_ids"][0]

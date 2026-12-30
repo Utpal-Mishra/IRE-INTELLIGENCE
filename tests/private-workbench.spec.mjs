@@ -35,6 +35,13 @@ test('private offline workbench: search, explicit selection, graph, brief, cover
     await page.getByLabel('Second entity').selectOption({index:1});
     await expect(page.getByRole('table')).toBeVisible();
     await expect(page.getByText('Shared shown sources',{exact:false})).toBeVisible();
+    await page.getByRole('button',{name:'Evidence quality',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Evidence quality & reconciliation'})).toBeVisible();
+    await expect(page.locator('#content')).toContainText('35');
+    await page.getByLabel('Quality issue filter').selectOption('blocking');
+    await expect(page.getByText('0 matching issues',{exact:true})).toBeVisible();
+    await page.getByLabel('Quality issue filter').selectOption('review');
+    await expect(page.getByText('30 matching issues',{exact:true})).toBeVisible();
     await page.getByRole('button',{name:'Conditional outlook',exact:true}).click();
     await page.getByLabel('Scenario',{exact:true}).selectOption('downside');
     await page.getByLabel('Horizon',{exact:true}).selectOption('10');

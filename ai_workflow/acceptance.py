@@ -25,7 +25,7 @@ def review_template(engine):
     return {"schema":1,**bindings(engine),"hosting_policy":"local_private_until_review_complete",
             "source_rights":[decision(s["url"]) for s in r["rights_queue"]],
             "comparisons":[decision(x["group"]) for x in r["comparison_groups"]],
-            "methodology":[decision(k) for k in ("empirical_forecast","allocation","security_privacy","retrieval_quality")],
+            "methodology":[decision(k) for k in ("empirical_forecast","allocation","security_privacy","retrieval_quality","evidence_reconciliation","answer_integrity_and_red_team")],
             "operator_authorization":decision("production_promotion")}
 
 def labels_template(engine):

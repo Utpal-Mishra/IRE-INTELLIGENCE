@@ -182,6 +182,30 @@ def _profile_smoke(root, expected):
     return report | {"offline_workbench_generated": True, "contextual_research_turns": len(turns)}
 
 
+def _assurance_smoke(root, expected):
+    env={**os.environ}
+    env.pop("PYTHONPATH",None)
+    env.pop("IRE_MCP_TOKEN",None)
+    def run(module,args=()):
+        p=subprocess.run([sys.executable,"-m",module,*args],cwd=root,env=env,
+                         capture_output=True,timeout=120,check=True)
+        return json.loads(p.stdout)
+    q=run("ai_workflow.evidence_quality")
+    require(q["status"]=="reconciled_review_required" and q["data"]["issue_counts"]["blocking"]==0,
+            "Installed evidence reconciliation failed")
+    require(q["data"]["runtime_sha256"]==expected["runtime_sha256"]
+            and q["snapshot_sha256"]==expected["snapshot_sha256"],"Installed quality identity mismatch")
+    r=run("ai_workflow.answer_eval",("--smoke",))
+    require(r["runtime_sha256"]==expected["runtime_sha256"] and r["snapshot_sha256"]==expected["snapshot_sha256"],
+            "Installed answer evaluation identity mismatch")
+    require(all(r[k][field]==r[k]["total"] for k,field in (
+        ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))),
+        "Installed answer assurance checks failed")
+    return {"quality_status":q["status"],"issue_counts":q["data"]["issue_counts"],
+            "reconciled_records":q["data"]["reconciled_lineage_records"],
+            "answer_evaluation":{k:{field:r[k][field],"total":r[k]["total"]} for k,field in (
+                ("developer_cases","passed"),("real_mcp_sample","passed"),("response_tampering","rejected"))}}
+
 def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline_legacy=False):
     with tempfile.TemporaryDirectory(prefix="ire-release-drill-") as work:
         work=Path(work);local=work/"local"
@@ -200,6 +224,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         assistant=_assistant_smoke(path(),current)
         ingestion=_ingestion_smoke(path(),current)
         profiles=_profile_smoke(path(),current)
+        assurance=_assurance_smoke(path(),current)
         rollback(local)
         require(path().name==baseline_commit,"Rollback pointer not restored")
         restored=_process_smoke(path(),base,legacy=baseline_legacy)
@@ -207,7 +232,7 @@ def drill(candidate_root,candidate_commit,baseline_root,baseline_commit,baseline
         return {"status":"passed","scope":"ephemeral local-only processes; no persistent host",
                 "baseline_commit":baseline_commit,"candidate_commit":candidate_commit,
                 "baseline_runtime_sha256":base["runtime_sha256"],"candidate_runtime_sha256":current["runtime_sha256"],
-                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion,"profiles":profiles}
+                "baseline":old,"candidate":new,"rollback":restored,"orchestration":orchestration,"assistant":assistant,"ingestion":ingestion,"profiles":profiles,"assurance":assurance}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
