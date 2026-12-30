@@ -163,3 +163,7 @@ Evidence-maintenance queues and explicit local snapshot comparison, read-only mo
 ### Private v0.41–v0.42 measured intelligence quality
 
 Scope-aware hybrid retrieval, paired developer benchmark, evidence coverage and source portfolio review, unresolved conflict queue and real-MCP decision-task evaluation with independent operator handoff. No external source acquisition or participant access. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V041_V042.md).
+
+### Private v0.43–v0.44 source-checked evidence and independent holdout
+
+Selected published statistics form a separate candidate layer with attribution, explicit vintages and no canonical promotion. CRO open-data resource metadata and normalized local extract validation address financial evidence gaps; no company account rows imported. Two-phase independent-label commitment, question-only prediction and replay-verified scoring support an external reviewer without granting participant access. See [stage notes](docs/AI_PRIVATE_DEVELOPMENT_V043_V044.md).
