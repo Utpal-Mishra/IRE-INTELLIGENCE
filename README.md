@@ -136,3 +136,11 @@ A local, read-only workflow now indexes selected existing dashboard records with
 
 ### Curated evidence relationships (v0.24.0-dev)
 Read-only exact entity resolution and one-hop relationship traversal over published project, listed-entity, milestone and partnership records. Eight MCP tools including two graph tools; unresolved legacy references remain candidates. Public dashboard stays v0.22.0; no hosted AI service or public copilot. See [relationship implementation and gates](docs/AI_RELATIONSHIPS_V024.md).
+
+### Private v0.33–v0.34 investment research
+
+The combined private development candidate adds source-linked corporate financial
+series, matched-cohort delivery tracking, county/region infrastructure research,
+and survey-specific sector views. Run `python -m ai_workflow.intelligence_eval`
+for local MCP parity and see [the stage notes](docs/AI_PRIVATE_DEVELOPMENT_V033_V034.md).
+The public dashboard and evidence snapshot remain unchanged.
